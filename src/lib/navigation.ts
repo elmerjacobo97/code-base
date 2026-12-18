@@ -14,6 +14,15 @@ export interface NavGroup {
 	groups: NavGroup[];
 }
 
+export interface HomeSection {
+	label: string;
+	icon: AstroComponent;
+	href: string;
+	description: string;
+	noteCount: number;
+	highlights: NavLink[];
+}
+
 function parentDirectory(id: string): string {
 	return id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '';
 }
@@ -76,4 +85,36 @@ export function findSectionLabel(noteId: string): string | undefined {
 		noteId.startsWith(`${section.directory}/${folder}/`),
 	);
 	return group ? `${section.label} / ${group[0]}` : section.label;
+}
+
+/** Topic sections for the home page, with live note counts and direct jump links. */
+export function buildHomeSections(notes: Note[]): HomeSection[] {
+	return sidebarSections
+		.filter((section) => section.directory !== 'guia')
+		.map((section) => {
+			const group = buildSection(notes, section);
+			const sectionHref = noteHref(section.directory);
+			const topicNotes = flattenSidebar([group]).filter((link) => link.href !== sectionHref);
+
+			const highlights: NavLink[] =
+				group.groups.length > 0
+					? group.groups
+							.filter((subgroup) => subgroup.links.length > 0)
+							.map((subgroup) => ({
+								label: subgroup.label,
+								href: subgroup.links[0].href,
+							}))
+					: topicNotes.length > 0
+						? topicNotes.slice(0, 4)
+						: [{ label: 'Ver introducción', href: sectionHref }];
+
+			return {
+				label: section.label,
+				icon: section.icon,
+				href: sectionHref,
+				description: section.description,
+				noteCount: topicNotes.length,
+				highlights,
+			};
+		});
 }
