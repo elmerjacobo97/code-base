@@ -1,0 +1,489 @@
+---
+import Maximize2 from '@lucide/astro/icons/maximize-2';
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
+import X from '@lucide/astro/icons/x';
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import ZoomOut from '@lucide/astro/icons/zoom-out';
+import Icon from './Icon.astro';
+---
+
+<!-- Cloned into every Mermaid diagram on page load (Markdown output cannot hold components). -->
+<template id="diagram-expand-template">
+	<button type="button" class="diagram-expand" data-diagram-expand aria-label="Ampliar diagrama">
+		<Icon icon={Maximize2} size={15} />
+	</button>
+</template>
+
+<dialog class="diagram-dialog" data-diagram-dialog aria-label="Vista ampliada del diagrama">
+	<div class="diagram-dialog-bar">
+		<span class="u-label">Diagrama</span>
+		<div class="diagram-controls" role="toolbar" aria-label="Controles de zoom">
+			<button
+				type="button"
+				class="diagram-btn"
+				data-zoom-out
+				aria-label="Alejar (-)"
+				title="Alejar (-)"
+			>
+				<Icon icon={ZoomOut} size={15} />
+			</button>
+			<span class="diagram-zoom-level" data-zoom-level aria-live="polite">
+				100%
+			</span>
+			<button
+				type="button"
+				class="diagram-btn"
+				data-zoom-in
+				aria-label="Acercar (+)"
+				title="Acercar (+)"
+			>
+				<Icon icon={ZoomIn} size={15} />
+			</button>
+			<button
+				type="button"
+				class="diagram-btn"
+				data-zoom-reset
+				aria-label="Restablecer vista (0)"
+				title="Restablecer (0)"
+			>
+				<Icon icon={RotateCcw} size={15} />
+			</button>
+			<span class="diagram-divider" aria-hidden="true"></span>
+			<button
+				type="button"
+				class="diagram-btn"
+				data-diagram-close
+				aria-label="Cerrar diagrama (Esc)"
+				title="Cerrar (Esc)"
+			>
+				<Icon icon={X} size={16} />
+			</button>
+		</div>
+	</div>
+	<div class="diagram-stage" data-diagram-stage>
+		<div class="diagram-canvas" data-diagram-canvas></div>
+	</div>
+</dialog>
+
+<script>
+	const diagramSelector = '.prose pre.mermaid';
+	const MIN_SCALE = 0.5;
+	const MAX_SCALE = 4;
+	const STEP = 0.25;
+
+	interface PanZoomState {
+		scale: number;
+		tx: number;
+		ty: number;
+	}
+
+	const state: PanZoomState = { scale: 1, tx: 0, ty: 0 };
+
+	function clampScale(value: number): number {
+		return Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.round(value * 100) / 100));
+	}
+
+	function getDialogElements() {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-diagram-dialog]');
+		if (!dialog) return null;
+		const stage = dialog.querySelector<HTMLDivElement>('[data-diagram-stage]');
+		const canvas = dialog.querySelector<HTMLDivElement>('[data-diagram-canvas]');
+		const level = dialog.querySelector<HTMLSpanElement>('[data-zoom-level]');
+		const zoomIn = dialog.querySelector<HTMLButtonElement>('[data-zoom-in]');
+		const zoomOut = dialog.querySelector<HTMLButtonElement>('[data-zoom-out]');
+		const zoomReset = dialog.querySelector<HTMLButtonElement>('[data-zoom-reset]');
+		if (!stage || !canvas || !level || !zoomIn || !zoomOut || !zoomReset) return null;
+		return { dialog, stage, canvas, level, zoomIn, zoomOut, zoomReset };
+	}
+
+	function applyTransform() {
+		const els = getDialogElements();
+		if (!els) return;
+		els.canvas.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+		els.level.textContent = `${Math.round(state.scale * 100)}%`;
+		els.zoomOut.disabled = state.scale <= MIN_SCALE;
+		els.zoomIn.disabled = state.scale >= MAX_SCALE;
+		els.zoomReset.disabled = state.scale === 1 && state.tx === 0 && state.ty === 0;
+	}
+
+	function resetView() {
+		state.scale = 1;
+		state.tx = 0;
+		state.ty = 0;
+		applyTransform();
+	}
+
+	function zoomAround(nextScale: number, clientX?: number, clientY?: number) {
+		const els = getDialogElements();
+		if (!els) return;
+		const clamped = clampScale(nextScale);
+		if (clamped === state.scale) return;
+
+		const ratio = clamped / state.scale;
+		if (clientX !== undefined && clientY !== undefined) {
+			const rect = els.stage.getBoundingClientRect();
+			const cx = clientX - (rect.left + rect.width / 2);
+			const cy = clientY - (rect.top + rect.height / 2);
+			state.tx = cx - (cx - state.tx) * ratio;
+			state.ty = cy - (cy - state.ty) * ratio;
+		} else {
+			state.tx *= ratio;
+			state.ty *= ratio;
+		}
+
+		state.scale = clamped;
+		applyTransform();
+	}
+
+	function addExpandButtons() {
+		const template = document.querySelector<HTMLTemplateElement>('#diagram-expand-template');
+		if (!template) return;
+
+		for (const pre of document.querySelectorAll<HTMLPreElement>(diagramSelector)) {
+			if (pre.parentElement?.classList.contains('diagram-block')) continue;
+			const wrapper = document.createElement('div');
+			wrapper.className = 'diagram-block';
+			pre.replaceWith(wrapper);
+			wrapper.append(pre, template.content.cloneNode(true));
+		}
+	}
+
+	function bindDialogInteractions() {
+		const els = getDialogElements();
+		if (!els || els.dialog.dataset.bound) return;
+		els.dialog.dataset.bound = 'true';
+
+		const { dialog, stage, canvas } = els;
+		const pointers = new Map<number, { x: number; y: number }>();
+		let lastPinchDist = 0;
+		let lastPinchMid: { x: number; y: number } | null = null;
+
+		dialog.addEventListener('close', () => {
+			pointers.clear();
+			lastPinchDist = 0;
+			lastPinchMid = null;
+			stage.dataset.dragging = 'false';
+			canvas.replaceChildren();
+		});
+
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === '+' || event.key === '=') {
+				event.preventDefault();
+				zoomAround(state.scale + STEP);
+			} else if (event.key === '-' || event.key === '_') {
+				event.preventDefault();
+				zoomAround(state.scale - STEP);
+			} else if (event.key === '0') {
+				event.preventDefault();
+				resetView();
+			}
+		});
+
+		stage.addEventListener(
+			'wheel',
+			(event) => {
+				event.preventDefault();
+				const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+				zoomAround(state.scale * factor, event.clientX, event.clientY);
+			},
+			{ passive: false },
+		);
+
+		stage.addEventListener('dblclick', (event) => {
+			if (state.scale === 1 && state.tx === 0 && state.ty === 0) {
+				zoomAround(2, event.clientX, event.clientY);
+			} else {
+				resetView();
+			}
+		});
+
+		stage.addEventListener('pointerdown', (event) => {
+			if (event.button !== 0 && event.pointerType === 'mouse') return;
+			stage.setPointerCapture(event.pointerId);
+			pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+			stage.dataset.dragging = 'true';
+
+			if (pointers.size === 2) {
+				const [a, b] = [...pointers.values()];
+				lastPinchDist = Math.hypot(b.x - a.x, b.y - a.y);
+				lastPinchMid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+			}
+		});
+
+		stage.addEventListener('pointermove', (event) => {
+			const previous = pointers.get(event.pointerId);
+			if (!previous) return;
+
+			if (pointers.size === 1) {
+				state.tx += event.clientX - previous.x;
+				state.ty += event.clientY - previous.y;
+				pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+				applyTransform();
+				return;
+			}
+
+			pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+			if (pointers.size === 2) {
+				const [a, b] = [...pointers.values()];
+				const dist = Math.hypot(b.x - a.x, b.y - a.y);
+				const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+				if (lastPinchMid) {
+					state.tx += mid.x - lastPinchMid.x;
+					state.ty += mid.y - lastPinchMid.y;
+				}
+				if (lastPinchDist > 0 && dist > 0) {
+					zoomAround(state.scale * (dist / lastPinchDist), mid.x, mid.y);
+				} else {
+					applyTransform();
+				}
+				lastPinchDist = dist;
+				lastPinchMid = mid;
+			}
+		});
+
+		const releasePointer = (event: PointerEvent) => {
+			pointers.delete(event.pointerId);
+			if (pointers.size < 2) {
+				lastPinchDist = 0;
+				lastPinchMid = null;
+			}
+			if (pointers.size === 0) {
+				stage.dataset.dragging = 'false';
+			}
+		};
+
+		stage.addEventListener('pointerup', releasePointer);
+		stage.addEventListener('pointercancel', releasePointer);
+	}
+
+	function openDiagram(button: HTMLButtonElement) {
+		const els = getDialogElements();
+		const sourceSvg = button.parentElement?.querySelector<SVGSVGElement>('pre.mermaid svg');
+		if (!els || !sourceSvg) return;
+
+		const clonedSvg = sourceSvg.cloneNode(true) as SVGSVGElement;
+		// Preserve Mermaid 13's inline --_* CSS variable bindings; only clear max-width.
+		clonedSvg.style.removeProperty('max-width');
+		clonedSvg.removeAttribute('width');
+		clonedSvg.removeAttribute('height');
+
+		const viewBox = clonedSvg.viewBox?.baseVal;
+		if (viewBox && viewBox.width > 0 && viewBox.height > 0) {
+			const targetWidth = Math.round(viewBox.width * 1.45);
+			clonedSvg.style.width = `min(84vw, ${targetWidth}px)`;
+		}
+
+		els.canvas.replaceChildren(clonedSvg);
+		resetView();
+		els.dialog.showModal();
+	}
+
+	function closeDiagram() {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-diagram-dialog]');
+		if (dialog?.open) dialog.close();
+	}
+
+	document.addEventListener('astro:page-load', () => {
+		addExpandButtons();
+		bindDialogInteractions();
+	});
+	document.addEventListener('astro:before-swap', closeDiagram);
+	// astro-mermaid may re-process blocks on swap; keep wrappers intact.
+	document.addEventListener('astro:after-swap', addExpandButtons);
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		const expandButton = event.target.closest<HTMLButtonElement>('[data-diagram-expand]');
+		if (expandButton) {
+			openDiagram(expandButton);
+			return;
+		}
+
+		if (event.target.closest('[data-zoom-in]')) {
+			zoomAround(state.scale + STEP);
+			return;
+		}
+
+		if (event.target.closest('[data-zoom-out]')) {
+			zoomAround(state.scale - STEP);
+			return;
+		}
+
+		if (event.target.closest('[data-zoom-reset]')) {
+			resetView();
+			return;
+		}
+
+		if (event.target.closest('[data-diagram-close]')) {
+			closeDiagram();
+			return;
+		}
+
+		const dialog = event.target.closest<HTMLDialogElement>('[data-diagram-dialog]');
+		if (dialog && event.target === dialog) {
+			closeDiagram();
+		}
+	});
+</script>
+
+<style is:global>
+	.diagram-block {
+		position: relative;
+	}
+
+	.diagram-expand {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-inset);
+		color: var(--color-text-secondary);
+		cursor: pointer;
+		opacity: 0;
+		transition:
+			opacity var(--duration-fast),
+			color var(--duration-fast),
+			border-color var(--duration-fast);
+	}
+
+	.diagram-block:hover .diagram-expand,
+	.diagram-expand:focus-visible {
+		opacity: 1;
+	}
+
+	.diagram-expand:hover {
+		border-color: var(--color-rule-strong);
+		color: var(--color-accent);
+	}
+
+	@media (hover: none) {
+		.diagram-expand {
+			opacity: 1;
+		}
+	}
+
+	html:has(.diagram-dialog[open]) {
+		overflow: hidden;
+		overscroll-behavior: none;
+	}
+
+	.diagram-dialog {
+		width: min(92vw, 72rem);
+		height: min(86dvh, 56rem);
+		max-width: none;
+		max-height: 90dvh;
+		margin: auto;
+		padding: 0;
+		overflow: hidden;
+		overscroll-behavior: contain;
+		border: 1px solid var(--color-rule-strong);
+		border-radius: var(--radius-2xl);
+		background: var(--color-surface-inset);
+		color: var(--color-text);
+	}
+
+	.diagram-dialog[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.diagram-dialog::backdrop {
+		background: color-mix(in srgb, var(--color-canvas) 82%, transparent);
+		backdrop-filter: blur(6px);
+	}
+
+	.diagram-dialog-bar {
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.75rem 1.15rem;
+		border-bottom: 1px solid var(--color-rule);
+		background: var(--color-surface);
+	}
+
+	.diagram-controls {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.diagram-zoom-level {
+		min-width: 3.25rem;
+		color: var(--color-text-secondary);
+		font-family: var(--font-mono);
+		font-size: var(--text-micro);
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.diagram-divider {
+		width: 1px;
+		height: 1.25rem;
+		margin-inline: 0.25rem;
+		background: var(--color-rule);
+	}
+
+	.diagram-btn {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-inset);
+		color: var(--color-text-secondary);
+		cursor: pointer;
+		transition:
+			border-color var(--duration-fast),
+			color var(--duration-fast),
+			opacity var(--duration-fast);
+	}
+
+	.diagram-btn:hover:not(:disabled) {
+		border-color: var(--color-rule-strong);
+		color: var(--color-accent);
+	}
+
+	.diagram-btn:disabled {
+		opacity: 0.35;
+		cursor: not-allowed;
+	}
+
+	.diagram-stage {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		overscroll-behavior: contain;
+		touch-action: none;
+		user-select: none;
+		cursor: grab;
+	}
+
+	.diagram-stage[data-dragging='true'] {
+		cursor: grabbing;
+	}
+
+	.diagram-canvas {
+		display: grid;
+		place-items: center;
+		transform-origin: center center;
+		will-change: transform;
+	}
+
+	.diagram-canvas svg {
+		display: block;
+		height: auto;
+		max-height: 74dvh;
+		pointer-events: none;
+	}
+</style>

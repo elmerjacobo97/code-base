@@ -103,7 +103,7 @@ Corners follow a concentric scale — avoid `9999px` pill radii on buttons, badg
 
 - **Icons:** Lucide via `@lucide/astro`, imported individually (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (default `size: 18`, `strokeWidth: 1.75` from `src/config/icons.ts`). Never use emoji or Unicode symbols as UI icons.
 - **Code blocks:** Shiki (`vesper` dark, `github-light` light) on `--color-surface-inset`. Comment lines beginning with `// Bad` or `// Good` are highlighted with `--color-danger` / `--color-success` by `src/lib/shiki-transformers.ts`.
-- **Diagrams:** Mermaid (`astro-mermaid`) styled with semantic tokens in `src/styles/global.css` so diagrams adapt to dark and light themes automatically.
+- **Diagrams:** Mermaid (`astro-mermaid`) styled uniformly in `src/styles/global.css` across `flowchart`, `sequenceDiagram` and `stateDiagram-v2` (obsidian + bone baseline, subtle bone emphasis on decision diamonds, semantic optional node classes `:::ok`, `:::err`, `:::info`). Prefer `flowchart TD` for chains of 4+ steps so diagrams stay readable inline; `src/components/DiagramZoom.astro` adds a hover-revealed expand button (`Maximize2`) opening a native `<dialog>` lightbox.
 - **Search:** Pagefind Component UI themed exclusively through `--pf-*` CSS variables mapped to semantic tokens.
 
 ## Motion

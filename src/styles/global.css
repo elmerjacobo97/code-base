@@ -292,28 +292,12 @@ kbd {
 
 /* Callouts: Markdown blockquotes. */
 .prose blockquote {
-	position: relative;
 	margin-inline: 0;
 	padding: 1.25rem 1.4rem;
 	border: 1px solid var(--color-rule-strong);
 	border-radius: var(--radius-xl);
 	background: var(--color-surface-inset);
 	color: var(--color-text-secondary);
-}
-
-.prose blockquote::before {
-	content: '';
-	position: absolute;
-	inset-inline: 1.4rem;
-	top: -1px;
-	height: 1px;
-	pointer-events: none;
-	background: linear-gradient(
-		90deg,
-		var(--color-accent),
-		color-mix(in srgb, var(--color-accent) 18%, transparent) 65%,
-		transparent
-	);
 }
 
 .prose blockquote > * {
@@ -420,7 +404,59 @@ kbd {
 	vertical-align: top;
 }
 
-/* ── MERMAID: diagrams follow the design tokens in both themes ──────────── */
+/* ── MERMAID: native Mermaid 13 CSS variables + semantic role accents ───── */
+
+:root {
+	--mermaid-fontFamily: var(--font-sans);
+	--mermaid-fontSize: 13px;
+	--mermaid-background: var(--color-surface-inset);
+	--mermaid-mainBkg: var(--color-surface-raised);
+	--mermaid-nodeBorder: var(--color-rule-strong);
+	--mermaid-nodeTextColor: var(--color-text);
+	--mermaid-primaryTextColor: var(--color-text);
+	--mermaid-textColor: var(--color-text);
+	--mermaid-titleColor: var(--color-accent);
+	--mermaid-strokeWidth: 1.25px;
+	--mermaid-lineColor: var(--color-text-muted);
+	--mermaid-arrowheadColor: var(--color-text-muted);
+	--mermaid-edgeLabelBackground: var(--color-surface-inset);
+	--mermaid-flowchartEdgeLabelBackground: var(--color-surface-inset);
+	--mermaid-flowchartEdgeLabelColor: var(--color-text-secondary);
+	--mermaid-clusterBkg: var(--color-surface);
+	--mermaid-clusterBorder: var(--color-rule);
+	--mermaid-clusterStrokeWidth: 1px;
+	--mermaid-dropShadow: none;
+
+	--mermaid-actorBkg: var(--color-surface-raised);
+	--mermaid-actorBorder: var(--color-rule-strong);
+	--mermaid-actorTextColor: var(--color-text);
+	--mermaid-actorLineColor: var(--color-rule-strong);
+	--mermaid-signalColor: var(--color-text-muted);
+	--mermaid-signalTextColor: var(--color-text-secondary);
+	--mermaid-noteBkgColor: color-mix(
+		in srgb,
+		var(--color-warning) var(--tint-strength),
+		var(--color-surface)
+	);
+	--mermaid-noteBorderColor: color-mix(in srgb, var(--color-warning) 48%, var(--color-rule-strong));
+	--mermaid-noteTextColor: var(--color-text);
+	--mermaid-labelBoxBkgColor: color-mix(
+		in srgb,
+		var(--color-info) var(--tint-strength),
+		var(--color-surface)
+	);
+	--mermaid-labelBoxBorderColor: color-mix(
+		in srgb,
+		var(--color-info) 48%,
+		var(--color-rule-strong)
+	);
+	--mermaid-labelTextColor: var(--color-info);
+	--mermaid-loopTextColor: var(--color-text-secondary);
+
+	--mermaid-stateBkg: var(--color-surface-raised);
+	--mermaid-stateLabelColor: var(--color-text);
+	--mermaid-transitionColor: var(--color-text-muted);
+}
 
 .prose pre.mermaid {
 	display: flex;
@@ -430,37 +466,76 @@ kbd {
 	font-family: var(--font-sans);
 }
 
-.prose pre.mermaid svg :is(.node, .stateGroup, .actor) :is(rect, polygon, circle, path.basic) {
-	fill: var(--color-surface-raised) !important;
-	stroke: var(--color-rule-strong) !important;
+.prose pre.mermaid svg {
+	max-width: 100%;
+	height: auto;
+	user-select: none;
 }
 
-.prose pre.mermaid svg :is(.nodeLabel, .edgeLabel, .label, text, span, p) {
-	color: var(--color-text) !important;
-	fill: var(--color-text) !important;
-	font-family: var(--font-sans) !important;
+.prose pre.mermaid svg ::selection {
+	background: var(--color-accent-fill);
+	color: var(--color-on-accent);
+	fill: var(--color-on-accent);
 }
 
-.prose
-	pre.mermaid
-	svg
-	:is(.flowchart-link, .transition, .messageLine0, .messageLine1, .actor-line) {
-	stroke: var(--color-text-muted) !important;
-}
-
-.prose pre.mermaid svg :is(marker path, .arrowheadPath, .arrowMarkerPath) {
-	fill: var(--color-text-muted) !important;
-	stroke: var(--color-text-muted) !important;
-}
-
-.prose pre.mermaid svg :is(.edgeLabel, .edgeLabel rect, .labelBkg) {
-	background: var(--color-surface-inset) !important;
-	fill: var(--color-surface-inset) !important;
-}
-
-.prose pre.mermaid svg :is(.cluster rect, .note) {
-	fill: var(--color-surface) !important;
+/* Soften edge label pill borders so they blend with the hairline system */
+:is(.prose pre.mermaid, .diagram-stage) svg .edgeLabel rect {
 	stroke: var(--color-rule) !important;
+}
+
+/* Decision diamonds (Mermaid 13 renders them as .node > path): subtle bone accent */
+:is(.prose pre.mermaid, .diagram-stage) svg .node > :is(path, polygon) {
+	fill: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface-raised)) !important;
+	stroke: color-mix(in srgb, var(--color-accent) 52%, var(--color-rule-strong)) !important;
+}
+
+/* State diagram start / end markers */
+:is(.prose pre.mermaid, .diagram-stage) svg :is(.state-start, .state-end) {
+	fill: var(--color-accent) !important;
+	stroke: var(--color-accent) !important;
+}
+
+/* Semantic node classes (:::ok, :::err, :::info) */
+:is(.prose pre.mermaid, .diagram-stage) svg .node.ok > :is(rect, path, polygon, circle) {
+	fill: color-mix(
+		in srgb,
+		var(--color-success) var(--tint-strength),
+		var(--color-surface-raised)
+	) !important;
+	stroke: color-mix(in srgb, var(--color-success) 55%, var(--color-rule-strong)) !important;
+}
+
+:is(.prose pre.mermaid, .diagram-stage) svg .node.ok :is(text, tspan, span, p) {
+	color: var(--color-success) !important;
+	fill: var(--color-success) !important;
+}
+
+:is(.prose pre.mermaid, .diagram-stage) svg .node.err > :is(rect, path, polygon, circle) {
+	fill: color-mix(
+		in srgb,
+		var(--color-danger) var(--tint-strength),
+		var(--color-surface-raised)
+	) !important;
+	stroke: color-mix(in srgb, var(--color-danger) 55%, var(--color-rule-strong)) !important;
+}
+
+:is(.prose pre.mermaid, .diagram-stage) svg .node.err :is(text, tspan, span, p) {
+	color: var(--color-danger) !important;
+	fill: var(--color-danger) !important;
+}
+
+:is(.prose pre.mermaid, .diagram-stage) svg .node.info > :is(rect, path, polygon, circle) {
+	fill: color-mix(
+		in srgb,
+		var(--color-info) var(--tint-strength),
+		var(--color-surface-raised)
+	) !important;
+	stroke: color-mix(in srgb, var(--color-info) 55%, var(--color-rule-strong)) !important;
+}
+
+:is(.prose pre.mermaid, .diagram-stage) svg .node.info :is(text, tspan, span, p) {
+	color: var(--color-info) !important;
+	fill: var(--color-info) !important;
 }
 
 /* ── SEARCH (Pagefind Component UI): its only styling hook is --pf-* ───── */

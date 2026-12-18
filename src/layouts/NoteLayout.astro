@@ -10,6 +10,7 @@ import TableOfContents from '@/components/TableOfContents.astro';
 import NoteMeta from '@/components/NoteMeta.astro';
 import PageNavigation from '@/components/PageNavigation.astro';
 import CodeCopy from '@/components/CodeCopy.astro';
+import DiagramZoom from '@/components/DiagramZoom.astro';
 import { site } from '@/config/site';
 import {
 	buildSidebar,
@@ -83,6 +84,7 @@ const breadcrumbs = [
 		<TableOfContents headings={headings} />
 	</div>
 	<CodeCopy />
+	<DiagramZoom />
 </BaseLayout>
 
 <style>
