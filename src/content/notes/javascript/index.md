@@ -8,6 +8,6 @@ JavaScript es un lenguaje dinámico, de un solo hilo y con un modelo de concurre
 
 ## Ruta recomendada
 
-1. **Fundamentos**: tipos y coerción → scope y closures → `this` → prototipos.
-2. **Asincronía**: event loop → promesas → async/await → errores asíncronos.
-3. **Módulos**: ES Modules, imports y exports.
+1. **Fundamentos**: tipos y coerción → scope y closures → `this` → prototipos → inmutabilidad y colecciones → DOM y eventos → fechas e `Intl`.
+2. **Asincronía**: event loop → promesas → async/await → errores asíncronos → fetch y AbortController.
+3. **Módulos**: ES Modules → tree-shaking y code splitting.

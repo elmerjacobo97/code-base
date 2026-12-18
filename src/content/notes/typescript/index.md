@@ -17,3 +17,8 @@ TypeScript es JavaScript con un sistema de tipos que se comprueba **en compilaci
 3. Genéricos
 4. Utility types
 5. tsconfig
+6. Uniones discriminadas y exhaustividad
+7. Validación en runtime y `satisfies`
+8. Tipos avanzados (`keyof`, mapped, conditional)
+9. Funciones, callbacks y tipado de errores
+10. Módulos, `import type` y declaraciones `.d.ts`
