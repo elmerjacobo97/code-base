@@ -57,7 +57,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'Conceptos',
 		directory: 'conceptos',
 		icon: Layers,
-		description: 'Seguridad, rendimiento, SEO y arquitectura.',
+		description: 'Seguridad, rendimiento, SEO, arquitectura, HTTP y Git.',
 	},
 ];
 
