@@ -1,6 +1,9 @@
+import pkg from '../../package.json' with { type: 'json' };
+
 export const site = {
 	url: 'https://codebase.elmerjacobo.dev',
 	title: 'Code Base',
+	version: pkg.version,
 	description:
 		'Base de conocimiento técnico personal: cómo funcionan JavaScript, TypeScript, Laravel y la ingeniería de software, con ejemplos, errores comunes y checklists para revisar código generado por IA.',
 	tagline: 'La IA escribe código. Tú debes entenderlo.',
