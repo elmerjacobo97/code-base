@@ -9,7 +9,7 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 - New topic folder → add one entry in `src/config/sidebar.ts`.
 - Logic goes in `src/lib/`, markup in `src/components/` and `src/layouts/`, design tokens in `src/styles/global.css`.
 - Import with the `@/` alias (maps to `src/`), except in `astro.config.mjs`.
-- Design system mirrors the portfolio (`/Volumes/T7SHIELD/Projects/portfolio-gsap-v2/DESIGN.md`): obsidian + bone, dark by default, concentric radii (`--radius-md/lg/xl/2xl`). Extended with status tokens `--color-success/danger/warning/info`.
+- Design system is documented in `DESIGN.md` (obsidian + bone, dark by default, concentric radii `--radius-md/lg/xl/2xl`, status tokens `--color-success/danger/warning/info`).
 - Components use semantic tokens (`--color-*`), never raw scales (`--ink-*`, `--bone-*`).
 - Icons: Lucide via `@lucide/astro`, imported per icon (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (stroke 1.75). No emoji or Unicode symbols as icons.
 - Fonts: Geist Pixel for all text and diagrams, Geist Mono for code.

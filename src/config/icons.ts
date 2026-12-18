@@ -1,4 +1,4 @@
-/** Matches the portfolio: Lucide with slightly lighter strokes. */
+/** Lucide icon defaults (see DESIGN.md). */
 export const iconDefaults = {
 	size: 18,
 	strokeWidth: 1.75,

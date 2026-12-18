@@ -1,0 +1,113 @@
+---
+version: 1.0.0
+name: Code Base Design System
+description: Dark-default technical editorial system for a personal knowledge base — warm obsidian + bone palette, semantic status tokens, Geist Pixel + Geist Mono typography, concentric radii, and hairline border discipline.
+---
+
+## Overview
+
+Code Base uses a **dark-default technical editorial system** built for long-form reading and fast scanning: an obsidian canvas (`#0a0a09`), subtle tonal surface elevation (`#0f0f0e`, `#141413`, `#1a1a18`), warm chalk typography (`#f3f0e8`), a single bone accent (`#e8dcc0`), and muted status hues (`success`, `danger`, `warning`, `info`) for note levels, callouts, and `// Good` / `// Bad` code diffs.
+
+An explicit light theme (`:root[data-theme='light']`) preserves the same semantic structure, contrast hierarchy, typography, and geometry.
+
+All CSS custom properties live in `src/styles/global.css`. Components must consume semantic tokens (`--color-*`), never raw scale tokens (`--ink-*`, `--chalk-*`, `--bone-*`, `--sage-*`, `--clay-*`, `--ochre-*`, `--steel-*`).
+
+## Color System
+
+### Semantic tokens (dark default vs light theme)
+
+| Token                    | Dark (`:root`) | Light (`data-theme='light'`) | Role                                              |
+| ------------------------ | -------------- | ---------------------------- | ------------------------------------------------- |
+| `--color-canvas`         | `#0a0a09`      | `#f3f0e8`                    | Page background                                   |
+| `--color-surface-inset`  | `#0f0f0e`      | `#e8e4da`                    | Cards, sidebar, code blocks, callouts, search     |
+| `--color-surface`        | `#141413`      | `#dfdbd0`                    | Interactive hover surface, nested containers      |
+| `--color-surface-raised` | `#1a1a18`      | `#ffffff`                    | Icon wells, Mermaid nodes, raised states          |
+| `--color-rule`           | `#282825`      | `#d5d1c5`                    | Hairline borders and structural dividers          |
+| `--color-rule-strong`    | `#3e3e39`      | `#999589`                    | Button borders, hover borders, table headers      |
+| `--color-text`           | `#f3f0e8`      | `#0a0a09`                    | Primary headings and strong text                  |
+| `--color-text-secondary` | `#c8c5bc`      | `#26251f`                    | Body prose, lead paragraphs                       |
+| `--color-text-muted`     | `#8c897f`      | `#57554e`                    | Metadata, eyebrows, labels, inactive nav links    |
+| `--color-accent`         | `#e8dcc0`      | `#0a0a09`                    | Active nav links, icons, inline code, links hover |
+| `--color-accent-fill`    | `#e8dcc0`      | `#0a0a09`                    | Primary button fill, text selection fill          |
+| `--color-on-accent`      | `#0a0a09`      | `#f3f0e8`                    | Text on `--color-accent-fill`                     |
+
+### Status tokens
+
+| Token             | Dark      | Light     | Role                                           |
+| ----------------- | --------- | --------- | ---------------------------------------------- |
+| `--color-success` | `#a3b88c` | `#3f6b35` | `fundamento` level badge, `// Good` code lines |
+| `--color-danger`  | `#e08a6d` | `#a63d24` | `// Bad` code lines, errors                    |
+| `--color-warning` | `#e0b866` | `#85600f` | `avanzado` level badge                         |
+| `--color-info`    | `#93b4c8` | `#2f5f7a` | `intermedio` level badge                       |
+
+Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `color-mix(in srgb, <tone> var(--tint-strength), ...)`.
+
+### Canvas discipline
+
+- Keep the canvas clean — no grid overlays or background textures.
+- A single subtle radial wash (`.ambient`) may ground top-level hero sections.
+- Interactive containers may use the subtle top hairline highlight (`.sheen`).
+
+## Typography
+
+Two companion self-hosted Geist typefaces (`src/styles/fonts.css`):
+
+- **Display & UI (`--font-display`, `--font-sans`):** `Geist Pixel` for all headings, prose, labels, buttons, navigation, and Mermaid diagrams.
+- **Technical Mono (`--font-mono`):** `Geist Mono` for code blocks, inline `<code>`, `<kbd>`, version tags, and tabular counts (`font-variant-numeric: tabular-nums`).
+
+| Token            | Size                                 | Role                                                             |
+| ---------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| `--text-display` | `clamp(2.75rem, 7vw, 6rem)`          | Home hero `<h1>`                                                 |
+| `--text-h1`      | `clamp(2rem, 4vw, 3.25rem)`          | Note page `<h1>`                                                 |
+| `--text-h2`      | `clamp(1.375rem, 2.2vw, 1.875rem)`   | Prose `<h2>`, Home section headings                              |
+| `--text-h3`      | `clamp(1.125rem, 1.45vw, 1.375rem)`  | Section card titles                                              |
+| `--text-lead`    | `clamp(1.0625rem, 1.5vw, 1.3125rem)` | Taglines and note descriptions                                   |
+| `--text-body`    | `clamp(0.9375rem, 1vw, 1.0625rem)`   | Standard prose (`line-height: 1.65`)                             |
+| `--text-meta`    | `0.8125rem` (13px)                   | Buttons, quick links, prose `<h3>` (`--tracking-meta: 0.12em`)   |
+| `--text-micro`   | `0.6875rem` (11px)                   | Eyebrows, badges, dates, footer meta (`--tracking-micro: 0.2em`) |
+
+## Concentric Radius Hierarchy
+
+Corners follow a concentric scale — avoid `9999px` pill radii on buttons, badges, or cards:
+
+| Token          | Value  | Usage                                                            |
+| -------------- | ------ | ---------------------------------------------------------------- |
+| `--radius-2xl` | `16px` | Major cards, topic panels, prev/next nav cards, unified strips   |
+| `--radius-xl`  | `12px` | Nested containers, code blocks, callouts, icon wells, stat rails |
+| `--radius-lg`  | `8px`  | Buttons, quick links, nav controls, search inputs                |
+| `--radius-md`  | `6px`  | Compact chips, level/tag badges, inline code, `<kbd>`            |
+
+## Border & Surface Discipline
+
+- Separate major bands with a single hairline `1px solid var(--color-rule)` rule.
+- Containers own a single `1px solid var(--color-rule)` border without drop shadows.
+- Grids of adjacent cells inside a single container (such as stats rails or horizontal strips) use `gap: 1px; background: var(--color-rule)` so internal dividers never double up across responsive breakpoints.
+
+## Layout & Breakpoints
+
+| Token                | Value                        | Role                                                 |
+| -------------------- | ---------------------------- | ---------------------------------------------------- |
+| `--header-height`    | `4rem`                       | Sticky top bar                                       |
+| `--local-nav-height` | `3rem`                       | Mobile bar (`Menú` + `En esta página`) below `60rem` |
+| `--sidebar-width`    | `20rem`                      | Persistent left navigation sidebar                   |
+| `--toc-width`        | `15rem`                      | Right "En esta página" TOC aside                     |
+| `--content-width`    | `46rem`                      | Maximum reading measure for note prose               |
+| `--page-width`       | `80rem`                      | Maximum container width on Home and standalone pages |
+| `--gutter`           | `clamp(1rem, 3.2vw, 2.5rem)` | Horizontal page padding                              |
+
+- `>= 80rem`: 3-column note layout (sidebar + prose + TOC aside).
+- `60rem`–`80rem`: 2-column layout (sidebar + prose; TOC hidden from aside).
+- `< 60rem`: single-column layout; sidebar becomes a slide-over drawer triggered by `LocalNav`.
+
+## Icons, Code, Diagrams & Search
+
+- **Icons:** Lucide via `@lucide/astro`, imported individually (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (default `size: 18`, `strokeWidth: 1.75` from `src/config/icons.ts`). Never use emoji or Unicode symbols as UI icons.
+- **Code blocks:** Shiki (`vesper` dark, `github-light` light) on `--color-surface-inset`. Comment lines beginning with `// Bad` or `// Good` are highlighted with `--color-danger` / `--color-success` by `src/lib/shiki-transformers.ts`.
+- **Diagrams:** Mermaid (`astro-mermaid`) styled with semantic tokens in `src/styles/global.css` so diagrams adapt to dark and light themes automatically.
+- **Search:** Pagefind Component UI themed exclusively through `--pf-*` CSS variables mapped to semantic tokens.
+
+## Motion
+
+- Easing: `--ease-motion: cubic-bezier(0.22, 1, 0.36, 1)`.
+- Fast micro-interactions: `--duration-fast: 200ms` (hover borders, links, chevrons, copy state).
+- Reduced motion: `@media (prefers-reduced-motion: reduce)` collapses transition durations to `0.001ms`.

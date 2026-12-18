@@ -54,7 +54,7 @@ Flujo de datos: `notes/*.md` → colección `notes` (validada con `schemas/note.
 - **Diagramas**: bloques ` ```mermaid ` renderizados por `astro-mermaid`.
 - **Código**: Shiki con temas `github-light` / `vesper`. Las líneas `// Bad` y `// Good` se resaltan en rojo/verde.
 - **Iconos**: [Lucide](https://lucide.dev) (`@lucide/astro`) a través de `components/Icon.astro`.
-- **Diseño**: tokens en `styles/global.css`, derivados del portfolio (obsidiana + hueso, oscuro por defecto) y ampliados con colores de estado (`success`, `danger`, `warning`, `info`).
+- **Diseño**: sistema de diseño propio documentado en `DESIGN.md` y tokens en `styles/global.css` (obsidiana + hueso, oscuro por defecto, colores de estado `success`, `danger`, `warning`, `info`).
 
 ## SEO y motores de IA
 
