@@ -14,12 +14,12 @@ Un **Form Request** es una clase que valida (y autoriza) una petición **antes**
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
-  A["Petición"] --> B["authorize()"]
-  B -- "false" --> X["403"]
-  B -- "true" --> C["rules()"]
-  C -- "falla" --> Y["Redirect con errores o 422 JSON"]
-  C -- "pasa" --> D["Controlador recibe el request validado"]
+flowchart TD
+  A["Petición"] --> B{"authorize()"}
+  B -- "false" --> X["403 Forbidden"]:::err
+  B -- "true" --> C{"rules()"}
+  C -- "falla" --> Y["Redirect con errores o 422 JSON"]:::err
+  C -- "pasa" --> D["Controlador recibe el request validado"]:::ok
 ```
 
 `$request->validated()` devuelve **solo** los campos que tienen reglas. Todo lo demás que envió el cliente se descarta.

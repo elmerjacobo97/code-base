@@ -14,9 +14,9 @@ JavaScript ejecuta tu código en **un solo hilo**. El **event loop** es el mecan
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
   CS["Call stack<br/>(código síncrono)"] -- "fetch, setTimeout, eventos" --> API["APIs del entorno<br/>(navegador / Node)"]
-  API -- "promesa resuelta" --> MQ["Cola de microtasks<br/>(then, await, queueMicrotask)"]
+  API -- "promesa resuelta" --> MQ["Cola de microtasks<br/>(then, await, queueMicrotask)"]:::info
   API -- "timer, evento, I/O" --> TQ["Cola de tasks<br/>(setTimeout, click)"]
   MQ -- "1º: todas" --> CS
   TQ -- "2º: una por vuelta" --> CS

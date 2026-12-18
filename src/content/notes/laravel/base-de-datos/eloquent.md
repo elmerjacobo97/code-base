@@ -14,11 +14,11 @@ order: 2
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Order::where('status', 'paid')"] --> B["Query builder"]
   B --> C["SQL: select * from orders where status = ?"]
   C --> D["Filas"]
-  D --> E["Collection de modelos Order"]
+  D --> E["Collection de modelos Order"]:::ok
 ```
 
 - **Convenciones**: el modelo `Order` usa la tabla `orders` y la clave `id`; `created_at` y `updated_at` se gestionan solos.

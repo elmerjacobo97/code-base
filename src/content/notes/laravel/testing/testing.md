@@ -16,11 +16,11 @@ Laravel incluye herramientas de primera clase para escribir **Feature tests** (p
 En un Feature test, Laravel simula la petición HTTP completa en memoria (sin levantar un servidor web) pasando por el router, middleware, Form Request, controlador y base de datos de pruebas. El trait `RefreshDatabase` ejecuta las migraciones una sola vez y envuelve cada test en una transacción SQL que se revierte al finalizar, manteniendo la suite rápida y aislada.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Test: actingAs(user) + postJson()"] --> B["Router + Middleware + FormRequest"]
   B --> C["Controller + DB (transacción)"]
-  C --> D["Fakes<br/>Queue / Http / Mail"]
-  D --> E["Assertions<br/>status, JSON, DB, Queue"]
+  C --> D["Fakes<br/>Queue / Http / Mail"]:::info
+  D --> E["Assertions<br/>status, JSON, DB, Queue"]:::ok
   E --> F["Rollback automático"]
 ```
 

@@ -16,11 +16,11 @@ El **router** de Laravel mapea una URL y un verbo HTTP a una acción (normalment
 Las rutas web viven en `routes/web.php` (con sesión, cookies y protección CSRF) y las de API en `routes/api.php` (stateless, con prefijo `/api`). Cuando el nombre del segmento `{post}` coincide con el parámetro tipado `Post $post` del controlador, el middleware `SubstituteBindings` consulta la base de datos antes de ejecutar tu método.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["GET /users/7/posts/mi-slug"] --> B["Router empareja patrón"]
-  B --> C["SubstituteBindings<br/>resuelve User y Post"]
-  C -- "No existe o no pertenece al user" --> D["404 Not Found"]
-  C -- "Válido" --> E["PostController::show(User, Post)"]
+  B --> C{"SubstituteBindings<br/>resuelve User y Post"}
+  C -- "No existe o no pertenece al user" --> D["404 Not Found"]:::err
+  C -- "Válido" --> E["PostController::show(User, Post)"]:::ok
 ```
 
 Si la ruta enlaza un modelo hijo usando una clave personalizada (`{post:slug}`) o encadena `->scopeBindings()`, Laravel verifica que el hijo **pertenezca** al padre (`$user->posts()`). Sin esto, cualquiera podría pedir `/users/7/posts/99` aunque el post `99` sea de otro usuario.

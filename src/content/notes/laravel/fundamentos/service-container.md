@@ -16,12 +16,12 @@ El **Service Container** es el contenedor de inversión de control (IoC) de Lara
 Cuando una ruta apunta a un controlador o se ejecuta un job, Laravel pide la clase al container. Si sus parámetros son clases concretas, los resuelve de forma recursiva (**zero-configuration resolution**). Si son interfaces o valores primitivos, consulta los bindings registrados o los **atributos contextuales**.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Controller::__construct(PaymentGateway)"] --> B["Service Container"]
   B --> C{"¿Binding o atributo?"}
   C -- "Interfaz → StripeGateway" --> D["Instancia o reutiliza según ciclo"]
   C -- "Clase concreta" --> E["Resuelve dependencias por reflexión"]
-  D --> F["Inyecta en el controlador"]
+  D --> F["Inyecta en el controlador"]:::ok
   E --> F
 ```
 

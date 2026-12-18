@@ -16,14 +16,14 @@ La **autenticación** identifica quién hace la petición HTTP. Laravel gestiona
 Un **guard** define cómo se autentica cada petición y un **provider** cómo se recupera el usuario (normalmente el modelo `User`).
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Cliente"] --> B{"Tipo de cliente"}
   B -- "Web / SPA mismo dominio" --> C["Cookie de sesión HttpOnly + CSRF"]
   B -- "App móvil / API externa" --> D["Authorization: Bearer token"]
-  C --> E["middleware auth / auth:sanctum"]
+  C --> E{"middleware auth / auth:sanctum"}
   D --> E
-  E -- "Válido" --> F["$request->user()"]
-  E -- "Inválido" --> G["401 Unauthorized / Login"]
+  E -- "Válido" --> F["$request->user()"]:::ok
+  E -- "Inválido" --> G["401 Unauthorized / Login"]:::err
 ```
 
 Sanctum guarda solo el **hash SHA-256** del token en la tabla `personal_access_tokens`. El valor en texto plano (`$token->plainTextToken`) solo existe en el instante en que se crea.

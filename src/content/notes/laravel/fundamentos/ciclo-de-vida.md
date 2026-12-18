@@ -16,13 +16,13 @@ El **ciclo de vida** describe el camino exacto de cada petición HTTP en Laravel
 En PHP tradicional (PHP-FPM) cada petición arranca y destruye la aplicación en memoria. Entender el orden de arranque evita bugs sutiles como leer configuración antes de que exista o registrar rutas en el lugar equivocado.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["public/index.php"] --> B["bootstrap/app.php"]
   B --> C["Bootstrappers<br/>env, config, errores"]
   C --> D["Service Providers<br/>register() → boot()"]
   D --> E["Middleware global y de ruta"]
   E --> F["Router → Controller"]
-  F --> G["Response"]
+  F --> G["Response"]:::ok
 ```
 
 El paso clave son los **Service Providers** (declarados en `bootstrap/providers.php`):

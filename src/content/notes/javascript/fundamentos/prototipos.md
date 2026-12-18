@@ -14,11 +14,11 @@ En JavaScript cada objeto tiene un enlace interno a otro objeto: su **prototipo*
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
   admin["admin<br/>{ name: 'Ana' }"] -- "[[Prototype]]" --> AP["Admin.prototype<br/>ban()"]
   AP -- "[[Prototype]]" --> UP["User.prototype<br/>greet()"]
   UP -- "[[Prototype]]" --> OP["Object.prototype<br/>toString()"]
-  OP -- "[[Prototype]]" --> N[null]
+  OP -- "[[Prototype]]" --> N["null"]
 ```
 
 `admin.greet()` no existe en `admin`, así que JS recorre la **cadena de prototipos** hasta encontrarlo en `User.prototype`. Los métodos se comparten entre todas las instancias; los datos viven en cada instancia.

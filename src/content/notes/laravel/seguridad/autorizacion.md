@@ -14,11 +14,11 @@ order: 2
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Usuario autenticado"] --> B["can('update', $post)"]
-  B --> C["PostPolicy::update(User, Post)"]
-  C -- "true" --> D["Continúa"]
-  C -- "false" --> E["403 Forbidden"]
+  B --> C{"PostPolicy::update(User, Post)"}
+  C -- "true" --> D["Continúa"]:::ok
+  C -- "false" --> E["403 Forbidden"]:::err
 ```
 
 - Laravel descubre la policy por convención: `App\Models\Post` → `App\Policies\PostPolicy`.

@@ -14,11 +14,11 @@ Una **migración** es un archivo PHP que describe un cambio en el esquema (crear
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["database/migrations/*.php"] --> B["php artisan migrate"]
   B --> C{"¿Está en la tabla migrations?"}
   C -- "Sí" --> D["Se salta"]
-  C -- "No" --> E["Ejecuta up() y la registra"]
+  C -- "No" --> E["Ejecuta up() y la registra"]:::ok
 ```
 
 - Se ejecutan en orden por el **timestamp** del nombre del archivo.

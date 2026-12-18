@@ -16,12 +16,12 @@ Un **middleware** es una capa que envuelve la ejecución de una ruta para inspec
 El pipeline de middleware funciona como capas concéntricas alrededor del controlador. Cada clase recibe `$request` y una clausura `$next` que delega a la siguiente capa.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Request"] --> B["Middleware global<br/>CORS, proxies"]
   B --> C["Grupo web / api<br/>sesión, CSRF, throttle"]
   C --> D["Middleware de ruta<br/>auth, subscribed"]
   D --> E["Controller"]
-  E --> F["Respuesta de vuelta por las capas"]
+  E --> F["Respuesta de vuelta por las capas"]:::ok
 ```
 
 Desde Laravel 11 no existe `app/Http/Kernel.php`: el registro global, los grupos (`web`, `api`) y los alias se configuran en `bootstrap/app.php` dentro de `withMiddleware()`.
