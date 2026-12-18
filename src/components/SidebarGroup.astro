@@ -1,0 +1,140 @@
+---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import type { NavGroup } from '@/lib/navigation';
+import Icon from './Icon.astro';
+import SidebarGroup from './SidebarGroup.astro';
+
+interface Props {
+	group: NavGroup;
+	currentHref: string;
+	isNested?: boolean;
+}
+
+const { group, currentHref, isNested = false } = Astro.props;
+---
+
+{isNested ? (
+	<div class="subgroup">
+		<p class="subgroup-label u-label">{group.label}</p>
+		<ul>
+			{group.links.map((link) => (
+				<li>
+					<a href={link.href} aria-current={link.href === currentHref ? 'page' : undefined}>
+						{link.label}
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+) : (
+	<details class="group" open>
+		<summary>
+			{group.icon && <Icon icon={group.icon} size={16} class="group-icon" />}
+			<span class="group-label">{group.label}</span>
+			<Icon icon={ChevronDown} size={16} class="chevron" />
+		</summary>
+		<ul>
+			{group.links.map((link) => (
+				<li>
+					<a href={link.href} aria-current={link.href === currentHref ? 'page' : undefined}>
+						{link.label}
+					</a>
+				</li>
+			))}
+		</ul>
+		{group.groups.map((subgroup) => (
+			<SidebarGroup group={subgroup} currentHref={currentHref} isNested />
+		))}
+	</details>
+)}
+
+<style>
+	/* Flat list like the Vue docs: divider between sections, no tree lines. */
+	.group {
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--color-rule);
+	}
+
+	.group:first-of-type {
+		border-top: none;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.25rem 0;
+		color: var(--color-text);
+		font-size: 0.95rem;
+		font-weight: 700;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.group-label {
+		flex: 1;
+	}
+
+	summary :global(.group-icon) {
+		color: var(--color-accent);
+	}
+
+	summary :global(.chevron) {
+		color: var(--color-text-muted);
+		transition: transform var(--duration-fast) var(--ease-motion);
+	}
+
+	.group:not([open]) > summary :global(.chevron) {
+		transform: rotate(-90deg);
+	}
+
+	ul {
+		margin: 0.35rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.subgroup {
+		margin-top: 1rem;
+	}
+
+	.subgroup-label {
+		margin: 0 0 0.25rem;
+		padding-left: 1.6rem;
+	}
+
+	a {
+		position: relative;
+		display: block;
+		padding: 0.35rem 0 0.35rem 1.6rem;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		line-height: 1.45;
+		text-decoration: none;
+		transition: color var(--duration-fast);
+	}
+
+	a:hover {
+		color: var(--color-text);
+	}
+
+	a[aria-current='page'] {
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+
+	a[aria-current='page']::before {
+		content: '';
+		position: absolute;
+		top: 0.55rem;
+		bottom: 0.55rem;
+		left: 0.5rem;
+		width: 2px;
+		border-radius: 2px;
+		background: var(--color-accent);
+	}
+</style>

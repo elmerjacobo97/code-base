@@ -1,0 +1,47 @@
+---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="control" data-theme-toggle aria-label="Cambiar tema claro/oscuro">
+	<Icon icon={Sun} class="icon-sun" />
+	<Icon icon={Moon} class="icon-moon" />
+</button>
+
+<script>
+	// Delegated on document: the button is replaced on every ClientRouter navigation.
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+		const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = nextTheme;
+		localStorage.setItem('theme', nextTheme);
+	});
+</script>
+
+<style>
+	.control {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-inset);
+		color: var(--color-text-secondary);
+		cursor: pointer;
+		transition:
+			color var(--duration-fast),
+			border-color var(--duration-fast);
+	}
+
+	.control:hover {
+		border-color: var(--color-rule-strong);
+		color: var(--color-text);
+	}
+
+	:global([data-theme='dark']) .control :global(.icon-moon),
+	:global([data-theme='light']) .control :global(.icon-sun) {
+		display: none;
+	}
+</style>

@@ -1,0 +1,19 @@
+---
+import type { AstroComponent } from '@lucide/astro';
+import { iconDefaults } from '@/config/icons';
+
+interface Props {
+	icon: AstroComponent;
+	size?: number;
+	class?: string;
+}
+
+const { icon: LucideIcon, size = iconDefaults.size, class: className } = Astro.props;
+---
+
+<LucideIcon
+	size={size}
+	stroke-width={iconDefaults.strokeWidth}
+	class={className}
+	aria-hidden="true"
+/>

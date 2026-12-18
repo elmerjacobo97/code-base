@@ -1,0 +1,66 @@
+---
+import SquareTerminal from '@lucide/astro/icons/square-terminal';
+import { site } from '@/config/site';
+import Icon from './Icon.astro';
+import Search from './Search.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="header">
+	<a href="/" class="brand">
+		<Icon icon={SquareTerminal} size={22} />
+		<span>{site.title}</span>
+	</a>
+	<div class="header-actions">
+		<Search />
+		<ThemeToggle />
+	</div>
+</header>
+
+<style>
+	.header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		height: var(--header-height);
+		padding: 0 var(--gutter);
+		border-bottom: 1px solid var(--color-rule);
+		background: color-mix(in srgb, var(--color-canvas) 85%, transparent);
+		backdrop-filter: blur(12px);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--color-text);
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.brand :global(svg) {
+		color: var(--color-accent);
+	}
+
+	.header-actions {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.5rem;
+	}
+
+	@media (max-width: 40rem) {
+		.brand span {
+			display: none;
+		}
+	}
+</style>

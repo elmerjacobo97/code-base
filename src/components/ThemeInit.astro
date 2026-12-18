@@ -1,0 +1,13 @@
+---
+// Runs before paint to avoid a flash of the wrong theme. Dark is the default.
+// ClientRouter replaces <html> attributes on navigation, so the theme is re-applied after each swap.
+---
+
+<script is:inline>
+	function applyStoredTheme() {
+		document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'dark';
+	}
+
+	applyStoredTheme();
+	document.addEventListener('astro:after-swap', applyStoredTheme);
+</script>

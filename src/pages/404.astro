@@ -1,0 +1,109 @@
+---
+import FileQuestionMark from '@lucide/astro/icons/file-question-mark';
+import House from '@lucide/astro/icons/house';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Card from '@/components/Card.astro';
+import Icon from '@/components/Icon.astro';
+import { sidebarSections } from '@/config/sidebar';
+import { noteHref } from '@/lib/notes';
+---
+
+<BaseLayout title="Página no encontrada" description="Esta página no existe." noindex>
+	<Header />
+	<main class="not-found ambient">
+		<div class="intro">
+			<span class="icon-well">
+				<Icon icon={FileQuestionMark} size={28} />
+			</span>
+			<p class="u-label">Error 404</p>
+			<h1>Esta nota no existe (todavía)</h1>
+			<p class="hint">
+				Puede que la URL haya cambiado. Busca con <kbd>⌘K</kbd> o empieza por una sección.
+			</p>
+			<a href="/" class="button">
+				<Icon icon={House} size={16} /> Volver al inicio
+			</a>
+		</div>
+		<div class="grid">
+			{sidebarSections.map((section) => (
+				<Card icon={section.icon} title={section.label} href={noteHref(section.directory)}>
+					{section.description}
+				</Card>
+			))}
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.not-found {
+		max-width: var(--page-width);
+		margin-inline: auto;
+		padding: clamp(4rem, 10vw, 7rem) var(--gutter) 6rem;
+	}
+
+	.intro {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 4rem;
+		text-align: center;
+	}
+
+	.icon-well {
+		display: grid;
+		place-items: center;
+		width: 4rem;
+		height: 4rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-2xl);
+		background: var(--color-surface-inset);
+		color: var(--color-accent);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: var(--text-h1);
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+	}
+
+	.hint {
+		max-width: 40ch;
+		margin: 0 0 1rem;
+		color: var(--color-text-muted);
+	}
+
+	kbd {
+		padding: 0.1rem 0.4rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		font-size: 0.8em;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1.1rem;
+		border: 1px solid var(--color-rule-strong);
+		border-radius: var(--radius-lg);
+		color: var(--color-text);
+		font-size: var(--text-meta);
+		letter-spacing: var(--tracking-meta);
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.button:hover {
+		border-color: var(--color-accent);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+</style>

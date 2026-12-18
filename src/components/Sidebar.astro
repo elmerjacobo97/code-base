@@ -1,0 +1,137 @@
+---
+import X from '@lucide/astro/icons/x';
+import type { NavGroup } from '@/lib/navigation';
+import Icon from './Icon.astro';
+import SidebarGroup from './SidebarGroup.astro';
+
+interface Props {
+	groups: NavGroup[];
+	currentHref: string;
+}
+
+const { groups, currentHref } = Astro.props;
+---
+
+<nav id="sidebar" class="sidebar" aria-label="Contenido" data-sidebar transition:persist="sidebar">
+	<div class="drawer-header">
+		<span class="u-label">Contenido</span>
+		<button type="button" class="drawer-close" data-menu-close aria-label="Cerrar menú">
+			<Icon icon={X} />
+		</button>
+	</div>
+	{groups.map((group) => (
+		<SidebarGroup group={group} currentHref={currentHref} />
+	))}
+</nav>
+<div class="scrim" data-menu-close aria-hidden="true"></div>
+
+<script>
+	// The sidebar persists across navigations (keeps open groups). Astro only keeps its
+	// scroll when the browser supports moveBefore(); elsewhere (Safari, Firefox) moving
+	// the element resets it, so the position is saved before the swap and restored after.
+	let sidebarScrollTop = 0;
+
+	document.addEventListener('astro:before-swap', () => {
+		sidebarScrollTop = document.querySelector('[data-sidebar]')?.scrollTop ?? 0;
+	});
+
+	document.addEventListener('astro:after-swap', () => {
+		const sidebar = document.querySelector('[data-sidebar]');
+		if (sidebar) sidebar.scrollTop = sidebarScrollTop;
+	});
+
+	// Its server-rendered active link must be synced on the client.
+	document.addEventListener('astro:page-load', () => {
+		document.querySelectorAll<HTMLAnchorElement>('[data-sidebar] a').forEach((link) => {
+			if (link.getAttribute('href') === location.pathname)
+				link.setAttribute('aria-current', 'page');
+			else link.removeAttribute('aria-current');
+		});
+	});
+</script>
+
+<style>
+	.sidebar {
+		position: sticky;
+		top: var(--header-height);
+		height: calc(100vh - var(--header-height));
+		overflow-y: auto;
+		padding: 1.5rem 2rem 6rem;
+		border-right: 1px solid var(--color-rule);
+		background: var(--color-surface-inset);
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-rule-strong) transparent;
+	}
+
+	.drawer-header,
+	.scrim {
+		display: none;
+	}
+
+	/* Below 60rem the sidebar becomes a drawer over the page (Vue docs pattern). */
+	@media (max-width: 60rem) {
+		.sidebar {
+			position: fixed;
+			inset: 0 auto 0 0;
+			z-index: 40;
+			width: min(var(--sidebar-width), 85vw);
+			height: 100dvh;
+			padding-top: 0;
+			transform: translateX(-100%);
+			visibility: hidden;
+			transition:
+				transform 300ms var(--ease-motion),
+				visibility 0s 300ms;
+		}
+
+		.drawer-header {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: var(--header-height);
+			margin-bottom: 0.5rem;
+			background: var(--color-surface-inset);
+		}
+
+		.drawer-close {
+			display: grid;
+			place-items: center;
+			width: 2.25rem;
+			height: 2.25rem;
+			border: 1px solid var(--color-rule);
+			border-radius: var(--radius-lg);
+			background: none;
+			color: var(--color-text-muted);
+			cursor: pointer;
+		}
+
+		.scrim {
+			position: fixed;
+			inset: 0;
+			z-index: 35;
+			display: block;
+			background: color-mix(in srgb, var(--ink-950) 60%, transparent);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 300ms var(--ease-motion);
+		}
+
+		:global(body[data-menu-open]) {
+			overflow: hidden;
+		}
+
+		:global(body[data-menu-open]) .sidebar {
+			transform: none;
+			visibility: visible;
+			transition: transform 300ms var(--ease-motion);
+		}
+
+		:global(body[data-menu-open]) .scrim {
+			opacity: 1;
+			pointer-events: auto;
+		}
+	}
+</style>

@@ -1,0 +1,123 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import LocalNav from '@/components/LocalNav.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import TableOfContents from '@/components/TableOfContents.astro';
+import NoteMeta from '@/components/NoteMeta.astro';
+import PageNavigation from '@/components/PageNavigation.astro';
+import {
+	buildSidebar,
+	findAdjacentLinks,
+	findSection,
+	findSectionLabel,
+	flattenSidebar,
+} from '@/lib/navigation';
+import { getNotes, noteHref, type Note } from '@/lib/notes';
+import { noteJsonLd, ogImagePath } from '@/lib/seo';
+
+interface Props {
+	note: Note;
+	headings: MarkdownHeading[];
+}
+
+const { note, headings } = Astro.props;
+const currentHref = noteHref(note.id);
+const sidebarGroups = buildSidebar(await getNotes());
+const { previous, next } = findAdjacentLinks(flattenSidebar(sidebarGroups), currentHref);
+const sectionLabel = findSectionLabel(note.id);
+const section = findSection(note.id);
+const breadcrumbs = [
+	{ name: 'Inicio', path: '/' },
+	...(section && section.directory !== note.id
+		? [{ name: section.label, path: noteHref(section.directory) }]
+		: []),
+	{ name: note.data.title, path: currentHref },
+];
+---
+
+<BaseLayout
+	title={note.data.title}
+	description={note.data.description}
+	ogImage={ogImagePath(note.id)}
+	type="article"
+	modifiedOn={note.data.updatedOn}
+	jsonLd={noteJsonLd(note, breadcrumbs)}
+>
+	<Header />
+	<LocalNav headings={headings} />
+	<div class="note-layout">
+		<Sidebar groups={sidebarGroups} currentHref={currentHref} />
+		<main class="note-main">
+			<article data-pagefind-body>
+				<header class="note-header">
+					{sectionLabel && <p class="breadcrumb u-label">{sectionLabel}</p>}
+					<h1>{note.data.title}</h1>
+					<p class="lead">{note.data.description}</p>
+					<NoteMeta data={note.data} />
+				</header>
+				<div class="prose">
+					<slot />
+				</div>
+			</article>
+			<PageNavigation previous={previous} next={next} />
+		</main>
+		<TableOfContents headings={headings} />
+	</div>
+</BaseLayout>
+
+<style>
+	.note-layout {
+		display: grid;
+		grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+	}
+
+	.note-main {
+		padding: 3rem clamp(1.5rem, 4vw, 4rem) 6rem;
+	}
+
+	.note-header {
+		max-width: var(--content-width);
+		padding-bottom: 2rem;
+	}
+
+	.breadcrumb {
+		margin: 0 0 1rem;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: var(--text-h1);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+	}
+
+	.lead {
+		margin: 0 0 1.5rem;
+		color: var(--color-text-secondary);
+		font-size: var(--text-lead);
+		line-height: 1.52;
+	}
+
+	@media (max-width: 80rem) {
+		.note-layout {
+			grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+		}
+
+		.note-layout > :global(.toc) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 60rem) {
+		.note-layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.note-main {
+			padding: 2rem var(--gutter) 4rem;
+		}
+	}
+</style>

@@ -1,0 +1,28 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import monoFontUrl from '@/fonts/geist-mono/GeistMonoVF.woff2?url';
+import pixelFontUrl from '@/fonts/geist-pixel/GeistPixelVF.woff2?url';
+import ThemeInit from '@/components/ThemeInit.astro';
+import SeoHead, { type SeoProps } from '@/components/SeoHead.astro';
+import { site } from '@/config/site';
+
+type Props = SeoProps;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead {...Astro.props} />
+		<!-- Preload to avoid font swaps (and so Mermaid measures labels with the final font). -->
+		<link rel="preload" href={pixelFontUrl} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={monoFontUrl} as="font" type="font/woff2" crossorigin />
+		<ThemeInit />
+		<ClientRouter />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

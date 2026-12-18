@@ -1,0 +1,32 @@
+{
+	"name": "code-base",
+	"type": "module",
+	"version": "1.0.0",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build && pagefind --site dist",
+		"preview": "astro preview",
+		"check": "astro check",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"astro": "astro"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "^3.7.8",
+		"@lucide/astro": "^1.94.0",
+		"@resvg/resvg-js": "^2.6.2",
+		"astro": "^7.3.6",
+		"astro-mermaid": "^2.2.2",
+		"mermaid": "^13.0.0",
+		"satori": "^0.67.0",
+		"sharp": "^0.35.3"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"pagefind": "^1.6.0",
+		"prettier": "^3.10.3",
+		"prettier-plugin-astro": "^1.1.2",
+		"shiki": "4.6.1",
+		"typescript": "^6.0.3"
+	}
+}

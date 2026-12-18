@@ -1,0 +1,475 @@
+@import './fonts.css';
+
+/*
+ * Design system derived from the portfolio (obsidian + bone, Geist Pixel/Mono,
+ * concentric radii), extended with semantic status colors for a technical manual.
+ * Components consume semantic aliases only, never the raw scales.
+ */
+:root {
+	/* ── RAW SCALES ─────────────────────────────────────────────────────── */
+	--ink-950: #0a0a09;
+	--ink-900: #0f0f0e;
+	--ink-850: #141413;
+	--ink-800: #1a1a18;
+	--ink-700: #282825;
+	--ink-600: #3e3e39;
+
+	--chalk-50: #f3f0e8;
+	--chalk-200: #c8c5bc;
+	--chalk-400: #8c897f;
+	--chalk-600: #57554e;
+
+	--bone-300: #f6f0e0;
+	--bone-500: #e8dcc0;
+	--bone-700: #a39678;
+	--bone-800: #3d372a;
+
+	/* Extension: muted, warm-leaning status hues that sit beside the bone accent. */
+	--sage-400: #a3b88c;
+	--sage-700: #3f6b35;
+	--clay-400: #e08a6d;
+	--clay-700: #a63d24;
+	--ochre-400: #e0b866;
+	--ochre-700: #85600f;
+	--steel-400: #93b4c8;
+	--steel-700: #2f5f7a;
+
+	/* ── SEMANTIC (dark, default) ───────────────────────────────────────── */
+	--color-canvas: var(--ink-950);
+	--color-surface-inset: var(--ink-900);
+	--color-surface: var(--ink-850);
+	--color-surface-raised: var(--ink-800);
+	--color-rule: var(--ink-700);
+	--color-rule-strong: var(--ink-600);
+	--color-text: var(--chalk-50);
+	--color-text-secondary: var(--chalk-200);
+	--color-text-muted: var(--chalk-400);
+	--color-accent: var(--bone-500);
+	--color-accent-fill: var(--bone-500);
+	--color-on-accent: var(--ink-950);
+
+	--color-success: var(--sage-400);
+	--color-danger: var(--clay-400);
+	--color-warning: var(--ochre-400);
+	--color-info: var(--steel-400);
+	--tint-strength: 12%;
+
+	/* ── TYPE ───────────────────────────────────────────────────────────── */
+	--font-display: 'Geist Pixel', ui-monospace, 'SF Mono', monospace;
+	--font-sans: 'Geist Pixel', ui-monospace, 'SF Mono', monospace;
+	--font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+
+	--text-display: clamp(2.75rem, 7vw, 6rem);
+	--text-h1: clamp(2rem, 4vw, 3.25rem);
+	--text-h2: clamp(1.375rem, 2.2vw, 1.875rem);
+	--text-h3: clamp(1.125rem, 1.45vw, 1.375rem);
+	--text-lead: clamp(1.0625rem, 1.5vw, 1.3125rem);
+	--text-body: clamp(0.9375rem, 1vw, 1.0625rem);
+	--text-meta: 0.8125rem;
+	--text-micro: 0.6875rem;
+	--tracking-meta: 0.12em;
+	--tracking-micro: 0.2em;
+
+	/* ── SHAPE (concentric radii) ───────────────────────────────────────── */
+	--radius-md: 6px; /* tags, kbd, inline code */
+	--radius-lg: 8px; /* buttons, nav links, controls */
+	--radius-xl: 12px; /* nested containers, code blocks, callouts */
+	--radius-2xl: 16px; /* cards, dialogs */
+
+	/* ── LAYOUT ─────────────────────────────────────────────────────────── */
+	/* Breakpoints (media queries can't read variables): sidebar >= 60rem, TOC >= 80rem. */
+	--header-height: 4rem;
+	--local-nav-height: 3rem;
+	--sidebar-width: 20rem;
+	--toc-width: 15rem;
+	--content-width: 46rem;
+	--page-width: 80rem;
+	--gutter: clamp(1rem, 3.2vw, 2.5rem);
+
+	/* ── MOTION ─────────────────────────────────────────────────────────── */
+	--ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+	--duration-fast: 200ms;
+
+	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	--color-canvas: #f3f0e8;
+	--color-surface-inset: #e8e4da;
+	--color-surface: #dfdbd0;
+	--color-surface-raised: #ffffff;
+	--color-rule: #d5d1c5;
+	--color-rule-strong: #999589;
+	--color-text: #0a0a09;
+	--color-text-secondary: #26251f;
+	--color-text-muted: #57554e;
+	--color-accent: #0a0a09;
+	--color-accent-fill: #0a0a09;
+	--color-on-accent: #f3f0e8;
+
+	--color-success: var(--sage-700);
+	--color-danger: var(--clay-700);
+	--color-warning: var(--ochre-700);
+	--color-info: var(--steel-700);
+	--tint-strength: 10%;
+
+	color-scheme: light;
+}
+
+/* ── BASE ───────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--color-canvas);
+	scroll-padding-top: calc(var(--header-height) + 1.5rem);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	margin: 0;
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	font-size: var(--text-body);
+	line-height: 1.65;
+	caret-color: var(--color-accent);
+}
+
+:is(h1, h2, h3, h4) {
+	font-family: var(--font-display);
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+}
+
+code,
+pre,
+kbd {
+	font-family: var(--font-mono);
+}
+
+::selection {
+	background: var(--color-accent-fill);
+	color: var(--color-on-accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+	html {
+		scroll-padding-top: calc(var(--header-height) + var(--local-nav-height) + 1rem);
+	}
+}
+
+/* Eyebrow / index rail. */
+.u-label {
+	font-size: var(--text-micro);
+	letter-spacing: var(--tracking-micro);
+	line-height: 1.35;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+/* Subtle top ambient light, used behind heroes. */
+.ambient {
+	background-image: radial-gradient(
+		ellipse 75% 50% at 50% -12%,
+		color-mix(in srgb, var(--color-accent) 9%, transparent),
+		transparent 72%
+	);
+}
+
+/* Hairline sheen on the top edge of interactive cards. */
+.sheen {
+	position: relative;
+}
+
+.sheen::before {
+	content: '';
+	position: absolute;
+	inset-inline: 12%;
+	top: 0;
+	height: 1px;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		color-mix(in srgb, var(--color-accent) 38%, transparent),
+		transparent
+	);
+	opacity: 0;
+	transition: opacity var(--duration-fast) var(--ease-motion);
+}
+
+.sheen:is(:hover, :focus-within)::before {
+	opacity: 1;
+}
+
+/* ── PROSE (rendered Markdown) ──────────────────────────────────────────── */
+
+.prose {
+	max-width: var(--content-width);
+	color: var(--color-text-secondary);
+}
+
+.prose > * + * {
+	margin-top: 1.25rem;
+}
+
+.prose h2 {
+	margin-top: 3.5rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--color-rule);
+	color: var(--color-text);
+	font-size: var(--text-h2);
+	font-weight: 700;
+	line-height: 1.16;
+	letter-spacing: -0.02em;
+}
+
+.prose h3 {
+	margin-top: 2.5rem;
+	color: var(--color-text);
+	font-size: var(--text-meta);
+	letter-spacing: var(--tracking-meta);
+	text-transform: uppercase;
+}
+
+.prose strong {
+	color: var(--color-text);
+	font-weight: 600;
+}
+
+.prose a {
+	color: var(--color-text);
+	text-decoration: underline;
+	text-decoration-color: var(--color-accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	transition: color var(--duration-fast);
+}
+
+.prose a:hover {
+	color: var(--color-accent);
+}
+
+.prose :is(ul, ol) {
+	padding-left: 1.4rem;
+}
+
+.prose li + li {
+	margin-top: 0.5rem;
+}
+
+.prose li::marker {
+	color: var(--color-accent);
+}
+
+/* Checklists ("Al revisar código de IA"). */
+.prose li:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-left: -1.4rem;
+}
+
+.prose input[type='checkbox'] {
+	accent-color: var(--color-accent);
+	margin-right: 0.5rem;
+}
+
+/* Callouts: Markdown blockquotes. */
+.prose blockquote {
+	margin-inline: 0;
+	padding: 1rem 1.25rem;
+	border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--color-rule));
+	border-left: 3px solid var(--color-warning);
+	border-radius: var(--radius-xl);
+	background: color-mix(
+		in srgb,
+		var(--color-warning) var(--tint-strength),
+		var(--color-surface-inset)
+	);
+}
+
+.prose blockquote > * {
+	margin: 0;
+}
+
+.prose blockquote > * + * {
+	margin-top: 0.5rem;
+}
+
+.prose blockquote strong:first-child {
+	color: var(--color-warning);
+}
+
+.prose :not(pre) > code {
+	padding: 0.1em 0.4em;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-md);
+	background: var(--color-surface-inset);
+	color: var(--color-accent);
+	font-size: 0.85em;
+}
+
+.prose pre {
+	overflow-x: auto;
+	padding: 1.25rem 1.5rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-xl);
+	/* Shiki sets an inline background; keep the site's inset surface. */
+	background: var(--color-surface-inset) !important;
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+
+/* Shiki emits both palettes; dark is the default theme. */
+.prose pre.astro-code span {
+	color: var(--shiki-dark);
+}
+
+:root[data-theme='light'] .prose pre.astro-code span {
+	color: var(--shiki-light);
+}
+
+/* "// Bad" and "// Good" comment lines, tagged by src/lib/shiki-transformers.ts. */
+.prose pre .line.is-bad,
+.prose pre .line.is-good {
+	display: inline-block;
+	width: calc(100% + 3rem);
+	margin-inline: -1.5rem;
+	padding-inline: calc(1.5rem - 3px) 1.5rem;
+	border-left: 3px solid;
+}
+
+.prose pre .line.is-bad {
+	border-color: var(--color-danger);
+	background: color-mix(in srgb, var(--color-danger) var(--tint-strength), transparent);
+}
+
+.prose pre .line.is-good {
+	border-color: var(--color-success);
+	background: color-mix(in srgb, var(--color-success) var(--tint-strength), transparent);
+}
+
+.prose pre .line.is-bad span {
+	color: var(--color-danger) !important;
+}
+
+.prose pre .line.is-good span {
+	color: var(--color-success) !important;
+}
+
+.prose table {
+	display: block;
+	width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.prose th {
+	padding: 0.5rem 1rem 0.5rem 0;
+	border-bottom: 1px solid var(--color-rule-strong);
+	color: var(--color-text-muted);
+	font-size: var(--text-micro);
+	font-weight: 400;
+	letter-spacing: var(--tracking-meta);
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.prose td {
+	padding: 0.6rem 1rem 0.6rem 0;
+	border-bottom: 1px solid var(--color-rule);
+	vertical-align: top;
+}
+
+/* ── MERMAID: diagrams follow the design tokens in both themes ──────────── */
+
+.prose pre.mermaid {
+	display: flex;
+	justify-content: center;
+	padding: 2rem 1.5rem;
+	background: var(--color-surface-inset) !important;
+	font-family: var(--font-sans);
+}
+
+.prose pre.mermaid svg :is(.node, .stateGroup, .actor) :is(rect, polygon, circle, path.basic) {
+	fill: var(--color-surface-raised) !important;
+	stroke: var(--color-rule-strong) !important;
+}
+
+.prose pre.mermaid svg :is(.nodeLabel, .edgeLabel, .label, text, span, p) {
+	color: var(--color-text) !important;
+	fill: var(--color-text) !important;
+	font-family: var(--font-sans) !important;
+}
+
+.prose
+	pre.mermaid
+	svg
+	:is(.flowchart-link, .transition, .messageLine0, .messageLine1, .actor-line) {
+	stroke: var(--color-text-muted) !important;
+}
+
+.prose pre.mermaid svg :is(marker path, .arrowheadPath, .arrowMarkerPath) {
+	fill: var(--color-text-muted) !important;
+	stroke: var(--color-text-muted) !important;
+}
+
+.prose pre.mermaid svg :is(.edgeLabel, .edgeLabel rect, .labelBkg) {
+	background: var(--color-surface-inset) !important;
+	fill: var(--color-surface-inset) !important;
+}
+
+.prose pre.mermaid svg :is(.cluster rect, .note) {
+	fill: var(--color-surface) !important;
+	stroke: var(--color-rule) !important;
+}
+
+/* ── SEARCH (Pagefind Component UI): its only styling hook is --pf-* ───── */
+
+/* [data-theme] adds specificity: Pagefind's own :root defaults load later. */
+:root[data-theme] {
+	--pf-font: var(--font-sans);
+	--pf-text: var(--color-text);
+	--pf-text-secondary: var(--color-text-secondary);
+	--pf-text-muted: var(--color-text-muted);
+	--pf-background: var(--color-surface-inset);
+	--pf-border: var(--color-rule);
+	--pf-border-focus: var(--color-accent);
+	--pf-hover: var(--color-surface-raised);
+	--pf-mark: var(--color-accent);
+	--pf-skeleton: var(--color-surface);
+	--pf-skeleton-shine: var(--color-surface-raised);
+	--pf-outline-focus: var(--color-accent);
+	--pf-error-text: var(--color-danger);
+	--pf-modal-backdrop: color-mix(in srgb, var(--ink-950) 70%, transparent);
+	--pf-modal-max-width: 44rem;
+	--pf-border-radius: var(--radius-lg);
+	--pf-input-height: 2.25rem;
+	--pf-summary-font-size: var(--text-micro);
+	--pf-result-title-font-size: 0.95rem;
+	--pf-result-excerpt-font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.001ms !important;
+	}
+}

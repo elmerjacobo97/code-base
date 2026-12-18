@@ -1,0 +1,40 @@
+---
+import type { MarkdownHeading } from 'astro';
+import TextAlignStart from '@lucide/astro/icons/text-align-start';
+import { getTocHeadings } from '@/lib/toc';
+import Icon from './Icon.astro';
+import TocList from './TocList.astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const tocHeadings = getTocHeadings(Astro.props.headings);
+---
+
+{tocHeadings.length > 0 && (
+	<aside class="toc" aria-label="En esta página">
+		<p class="toc-title u-label">
+			<Icon icon={TextAlignStart} size={14} />
+			En esta página
+		</p>
+		<TocList headings={tocHeadings} />
+	</aside>
+)}
+
+<style>
+	.toc {
+		position: sticky;
+		top: var(--header-height);
+		max-height: calc(100vh - var(--header-height));
+		overflow-y: auto;
+		padding: 3rem 1.5rem 2rem 1rem;
+	}
+
+	.toc-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+	}
+</style>

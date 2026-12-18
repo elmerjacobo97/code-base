@@ -1,0 +1,192 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Bot from '@lucide/astro/icons/bot';
+import BookOpen from '@lucide/astro/icons/book-open';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
+import Workflow from '@lucide/astro/icons/workflow';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Card from '@/components/Card.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/config/site';
+import { sidebarSections } from '@/config/sidebar';
+import { noteHref } from '@/lib/notes';
+import { websiteJsonLd } from '@/lib/seo';
+
+const features = [
+	{
+		icon: Workflow,
+		title: 'Cómo funciona',
+		body: 'El mecanismo interno, con diagramas cuando ayudan a verlo.',
+	},
+	{
+		icon: CircleCheck,
+		title: 'Uso correcto',
+		body: 'Ejemplos mínimos e idiomáticos, y casos reales.',
+	},
+	{
+		icon: TriangleExclamationPoint,
+		title: 'Errores comunes',
+		body: 'Lo que sale mal, lado a lado con la solución.',
+	},
+	{
+		icon: Bot,
+		title: 'Revisar código de IA',
+		body: 'Un checklist por tema para validar lo que genera la IA.',
+	},
+];
+
+const topicSections = sidebarSections.filter((section) => section.directory !== 'guia');
+const indexLabel = (position: number) => String(position + 1).padStart(2, '0');
+---
+
+<BaseLayout jsonLd={websiteJsonLd()}>
+	<Header />
+	<main>
+		<section class="hero ambient">
+			<div class="page">
+				<p class="u-label">Manual técnico personal</p>
+				<h1>{site.title}</h1>
+				<p class="tagline">{site.tagline}</p>
+				<div class="actions">
+					<a class="button primary" href="/javascript/">
+						Empezar por JavaScript <Icon icon={ArrowRight} size={16} />
+					</a>
+					<a class="button" href="/guia/como-usar-este-manual/">
+						<Icon icon={BookOpen} size={16} /> Cómo está organizado
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="page block">
+			<header class="block-header">
+				<span class="u-label">01</span>
+				<h2>Qué encontrarás en cada nota</h2>
+			</header>
+			<div class="grid">
+				{features.map((feature) => (
+					<Card icon={feature.icon} title={feature.title}>
+						{feature.body}
+					</Card>
+				))}
+			</div>
+		</section>
+
+		<section class="page block">
+			<header class="block-header">
+				<span class="u-label">02</span>
+				<h2>Secciones</h2>
+			</header>
+			<div class="grid">
+				{topicSections.map((section, position) => (
+					<Card
+						icon={section.icon}
+						title={section.label}
+						href={noteHref(section.directory)}
+						eyebrow={indexLabel(position)}
+					>
+						{section.description}
+					</Card>
+				))}
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.page {
+		max-width: var(--page-width);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+
+	.hero {
+		padding-block: clamp(5rem, 12vw, 9rem) clamp(4rem, 8vw, 6rem);
+		border-bottom: 1px solid var(--color-rule);
+	}
+
+	h1 {
+		margin: 1rem 0 0;
+		font-size: var(--text-display);
+		font-weight: 700;
+		line-height: 0.98;
+		letter-spacing: -0.025em;
+		text-transform: uppercase;
+	}
+
+	.tagline {
+		max-width: 36ch;
+		margin: 1.5rem 0 2.5rem;
+		color: var(--color-text-secondary);
+		font-size: var(--text-lead);
+		line-height: 1.52;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1.1rem;
+		border: 1px solid var(--color-rule-strong);
+		border-radius: var(--radius-lg);
+		color: var(--color-text);
+		font-size: var(--text-meta);
+		letter-spacing: var(--tracking-meta);
+		text-decoration: none;
+		text-transform: uppercase;
+		transition:
+			border-color var(--duration-fast),
+			background-color var(--duration-fast);
+	}
+
+	.button:hover {
+		border-color: var(--color-accent);
+	}
+
+	.primary {
+		border-color: var(--color-accent-fill);
+		background: var(--color-accent-fill);
+		color: var(--color-on-accent);
+	}
+
+	.primary:hover {
+		background: color-mix(in srgb, var(--color-accent-fill) 88%, var(--color-text));
+	}
+
+	.block {
+		padding-block: clamp(4rem, 8vw, 6rem) 0;
+	}
+
+	.block:last-child {
+		padding-bottom: 8rem;
+	}
+
+	.block-header {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: var(--text-h1);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+	}
+</style>

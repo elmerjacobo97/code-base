@@ -1,0 +1,96 @@
+---
+import type { AstroComponent } from '@lucide/astro';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Icon from './Icon.astro';
+
+interface Props {
+	title: string;
+	icon: AstroComponent;
+	href?: string;
+	eyebrow?: string;
+}
+
+const { title, icon, href, eyebrow } = Astro.props;
+const Element = href ? 'a' : 'div';
+---
+
+<Element class:list={['card', 'sheen', { link: href }]} href={href}>
+	<div class="card-top">
+		<span class="icon-well">
+			<Icon icon={icon} size={20} />
+		</span>
+		{eyebrow && <span class="u-label">{eyebrow}</span>}
+		{href && <Icon icon={ArrowUpRight} size={18} class="card-arrow" />}
+	</div>
+	<p class="card-title">{title}</p>
+	<p class="card-body">
+		<slot />
+	</p>
+</Element>
+
+<style>
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1.5rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-2xl);
+		background: var(--color-surface-inset);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color var(--duration-fast),
+			background-color var(--duration-fast);
+	}
+
+	.link:hover {
+		border-color: var(--color-rule-strong);
+		background: var(--color-surface);
+	}
+
+	.card-top {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.icon-well {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface-raised);
+		color: var(--color-accent);
+	}
+
+	.card-top :global(.card-arrow) {
+		margin-left: auto;
+		color: var(--color-text-muted);
+		transition:
+			color var(--duration-fast),
+			transform var(--duration-fast) var(--ease-motion);
+	}
+
+	.link:hover :global(.card-arrow) {
+		color: var(--color-accent);
+		transform: translate(2px, -2px);
+	}
+
+	.card-title {
+		margin: 0;
+		font-size: var(--text-h3);
+		font-weight: 700;
+		line-height: 1.28;
+		letter-spacing: -0.015em;
+	}
+
+	.card-body {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.95rem;
+	}
+</style>

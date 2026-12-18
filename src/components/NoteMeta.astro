@@ -1,0 +1,93 @@
+---
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
+import Hash from '@lucide/astro/icons/hash';
+import Signal from '@lucide/astro/icons/signal';
+import { noteLevelTones } from '@/config/content';
+import { site } from '@/config/site';
+import type { Note } from '@/lib/notes';
+import Icon from './Icon.astro';
+
+interface Props {
+	data: Note['data'];
+}
+
+const { level, tags, updatedOn } = Astro.props.data;
+const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
+	dateStyle: 'long',
+	timeZone: 'UTC',
+});
+---
+
+{(level || tags.length > 0 || updatedOn) && (
+	<div class="note-meta">
+		{level && (
+			<span class:list={['chip', 'level', `tone-${noteLevelTones[level]}`]}>
+				<Icon icon={Signal} size={13} />
+				{level}
+			</span>
+		)}
+		{tags.map((tag) => (
+			<span class="chip">
+				<Icon icon={Hash} size={12} />
+				{tag}
+			</span>
+		))}
+		{updatedOn && (
+			<time datetime={updatedOn.toISOString()}>
+				<Icon icon={CalendarCheck} size={13} />
+				Revisado {updatedOnLabel}
+			</time>
+		)}
+	</div>
+)}
+
+<style>
+	.note-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--text-micro);
+		letter-spacing: var(--tracking-meta);
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+	}
+
+	.chip,
+	time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.chip {
+		padding: 0.25rem 0.55rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-inset);
+	}
+
+	.level {
+		--tone: var(--color-accent);
+		border-color: color-mix(in srgb, var(--tone) 40%, var(--color-rule));
+		background: color-mix(in srgb, var(--tone) var(--tint-strength), var(--color-surface-inset));
+		color: var(--tone);
+		font-weight: 700;
+	}
+
+	.tone-success {
+		--tone: var(--color-success);
+	}
+
+	.tone-info {
+		--tone: var(--color-info);
+	}
+
+	.tone-warning {
+		--tone: var(--color-warning);
+	}
+
+	time {
+		margin-left: auto;
+	}
+</style>

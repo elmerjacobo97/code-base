@@ -1,0 +1,77 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import type { NavLink } from '@/lib/navigation';
+import Icon from './Icon.astro';
+
+interface Props {
+	previous?: NavLink;
+	next?: NavLink;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav class="page-navigation" aria-label="Navegación entre notas">
+	{previous && (
+		<a href={previous.href} rel="prev" class="sheen">
+			<span class="u-label">
+				<Icon icon={ArrowLeft} size={14} /> Anterior
+			</span>
+			<span class="title">{previous.label}</span>
+		</a>
+	)}
+	{next && (
+		<a href={next.href} rel="next" class="next sheen">
+			<span class="u-label">
+				Siguiente <Icon icon={ArrowRight} size={14} />
+			</span>
+			<span class="title">{next.label}</span>
+		</a>
+	)}
+</nav>
+
+<style>
+	.page-navigation {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		max-width: var(--content-width);
+		margin-top: 5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-rule);
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.25rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-2xl);
+		background: var(--color-surface-inset);
+		text-decoration: none;
+		transition: border-color var(--duration-fast);
+	}
+
+	a:hover {
+		border-color: var(--color-rule-strong);
+	}
+
+	.u-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.next {
+		grid-column: 2;
+		align-items: flex-end;
+		text-align: right;
+	}
+
+	.title {
+		color: var(--color-text);
+		font-weight: 700;
+	}
+</style>
