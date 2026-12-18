@@ -3,6 +3,7 @@ import BookOpen from '@lucide/astro/icons/book-open';
 import Braces from '@lucide/astro/icons/braces';
 import FileType from '@lucide/astro/icons/file-type';
 import Layers from '@lucide/astro/icons/layers';
+import Server from '@lucide/astro/icons/server';
 
 export interface SidebarSection {
 	label: string;
@@ -38,6 +39,19 @@ export const sidebarSections: SidebarSection[] = [
 		directory: 'typescript',
 		icon: FileType,
 		description: 'Tipos, narrowing, genéricos, utility types y tsconfig.',
+	},
+	{
+		label: 'Laravel',
+		directory: 'laravel',
+		icon: Server,
+		description: 'Ciclo de vida, service container, Eloquent, seguridad, colas y testing en PHP.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Base de datos', 'base-de-datos'],
+			['Seguridad', 'seguridad'],
+			['Colas', 'colas'],
+			['Testing', 'testing'],
+		],
 	},
 	{
 		label: 'Conceptos',
