@@ -1,0 +1,112 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import Icon from './Icon.astro';
+---
+
+<!-- Cloned into every highlighted code block on page load (Markdown output cannot hold components). -->
+<template id="code-copy-template">
+	<button type="button" class="code-copy" data-code-copy aria-label="Copiar código">
+		<Icon icon={Copy} size={16} class="icon-copy" />
+		<Icon icon={Check} size={16} class="icon-check" />
+	</button>
+</template>
+
+<script>
+	import { codeCopyFeedbackMs } from '@/config/content';
+
+	const codeBlockSelector = '.prose pre.astro-code';
+
+	function addCopyButtons() {
+		const template = document.querySelector<HTMLTemplateElement>('#code-copy-template');
+		if (!template) return;
+
+		for (const pre of document.querySelectorAll<HTMLPreElement>(codeBlockSelector)) {
+			if (pre.parentElement?.classList.contains('code-block')) continue;
+			const wrapper = document.createElement('div');
+			wrapper.className = 'code-block';
+			pre.replaceWith(wrapper);
+			wrapper.append(pre, template.content.cloneNode(true));
+		}
+	}
+
+	async function copyCode(button: HTMLButtonElement) {
+		const code = button.parentElement?.querySelector('pre code');
+		if (!code) return;
+		try {
+			await navigator.clipboard.writeText(code.textContent ?? '');
+		} catch {
+			return;
+		}
+		button.dataset.copied = '';
+		button.setAttribute('aria-label', 'Copiado');
+		setTimeout(() => {
+			delete button.dataset.copied;
+			button.setAttribute('aria-label', 'Copiar código');
+		}, codeCopyFeedbackMs);
+	}
+
+	document.addEventListener('astro:page-load', addCopyButtons);
+	// Delegated on document: buttons are recreated on every ClientRouter navigation.
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+		const button = event.target.closest<HTMLButtonElement>('[data-code-copy]');
+		if (button) copyCode(button);
+	});
+</script>
+
+<style is:global>
+	.code-block {
+		position: relative;
+	}
+
+	.code-copy {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-inset);
+		color: var(--color-text-secondary);
+		cursor: pointer;
+		opacity: 0;
+		transition:
+			opacity var(--duration-fast),
+			color var(--duration-fast),
+			border-color var(--duration-fast);
+	}
+
+	.code-block:hover .code-copy,
+	.code-copy:focus-visible,
+	.code-copy[data-copied] {
+		opacity: 1;
+	}
+
+	.code-copy:hover {
+		border-color: var(--color-rule-strong);
+		color: var(--color-text);
+	}
+
+	.code-copy[data-copied] {
+		color: var(--color-success);
+	}
+
+	.code-copy .icon-check,
+	.code-copy[data-copied] .icon-copy {
+		display: none;
+	}
+
+	.code-copy[data-copied] .icon-check {
+		display: block;
+	}
+
+	@media (hover: none) {
+		.code-copy {
+			opacity: 1;
+		}
+	}
+</style>

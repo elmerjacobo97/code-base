@@ -8,3 +8,6 @@ export const noteLevelTones: Record<NoteLevel, 'success' | 'info' | 'warning'> =
 	intermedio: 'info',
 	avanzado: 'warning',
 };
+
+/** How long the code copy button shows its "copied" state. */
+export const codeCopyFeedbackMs = 2000;
