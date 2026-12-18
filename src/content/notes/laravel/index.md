@@ -8,7 +8,7 @@ Laravel es un framework web de **PHP** basado en convención sobre configuració
 
 > **Laravel moderno (11–13) frente a código legacy**
 >
-> Gran parte del código que genera la IA todavía sigue la estructura de Laravel 10 (`app/Http/Kernel.php`, `RouteServiceProvider`, cuatro traits en cada job o `$casts` como propiedad). Desde Laravel 11 la configuración del núcleo vive en `bootstrap/app.php` y `bootstrap/providers.php`, los modelos usan `casts()` y atributos PHP (`#[Fillable]`, `#[Hidden]`, `#[Scope]`), y el container admite atributos contextuales (`#[Config]`, `#[CurrentUser]`, `#[Bind]`). Las notas de esta sección usan Laravel 13 como referencia.
+> Mucho código generado por IA sigue la estructura antigua de Laravel 10 (`Kernel.php`, `RouteServiceProvider` o `$casts` como propiedad). Desde Laravel 11 el núcleo se configura en `bootstrap/app.php` y los modelos y el container usan `casts()` y atributos PHP. Esta sección toma Laravel 13 como referencia.
 
 ## Ruta recomendada
 

@@ -1,8 +1,8 @@
 @import './fonts.css';
 
 /*
- * Design system derived from the portfolio (obsidian + bone, Geist Pixel/Mono,
- * concentric radii), extended with semantic status colors for a technical manual.
+ * Design system tokens (see DESIGN.md): obsidian + bone, Geist Pixel/Mono,
+ * concentric radii, and semantic status colors for a technical manual.
  * Components consume semantic aliases only, never the raw scales.
  */
 :root {
@@ -292,15 +292,27 @@ kbd {
 
 /* Callouts: Markdown blockquotes. */
 .prose blockquote {
+	position: relative;
 	margin-inline: 0;
-	padding: 1rem 1.25rem;
-	border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--color-rule));
-	border-left: 3px solid var(--color-warning);
+	padding: 1.25rem 1.4rem;
+	border: 1px solid var(--color-rule-strong);
 	border-radius: var(--radius-xl);
-	background: color-mix(
-		in srgb,
-		var(--color-warning) var(--tint-strength),
-		var(--color-surface-inset)
+	background: var(--color-surface-inset);
+	color: var(--color-text-secondary);
+}
+
+.prose blockquote::before {
+	content: '';
+	position: absolute;
+	inset-inline: 1.4rem;
+	top: -1px;
+	height: 1px;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		var(--color-accent),
+		color-mix(in srgb, var(--color-accent) 18%, transparent) 65%,
+		transparent
 	);
 }
 
@@ -309,11 +321,19 @@ kbd {
 }
 
 .prose blockquote > * + * {
-	margin-top: 0.5rem;
+	margin-top: 0.6rem;
 }
 
-.prose blockquote strong:first-child {
-	color: var(--color-warning);
+.prose blockquote > p:first-child > strong:only-child {
+	display: block;
+	color: var(--color-accent);
+	font-size: var(--text-meta);
+	letter-spacing: var(--tracking-meta);
+	text-transform: uppercase;
+}
+
+.prose blockquote :not(pre) > code {
+	background: var(--color-surface);
 }
 
 .prose :not(pre) > code {
@@ -323,6 +343,9 @@ kbd {
 	background: var(--color-surface-inset);
 	color: var(--color-accent);
 	font-size: 0.85em;
+	overflow-wrap: break-word;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
 .prose pre {

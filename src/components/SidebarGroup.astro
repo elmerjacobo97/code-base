@@ -11,6 +11,15 @@ interface Props {
 }
 
 const { group, currentHref, isNested = false } = Astro.props;
+
+function containsHref(item: NavGroup, href: string): boolean {
+	return (
+		item.links.some((link) => link.href === href) ||
+		item.groups.some((subgroup) => containsHref(subgroup, href))
+	);
+}
+
+const isOpen = !isNested && containsHref(group, currentHref);
 ---
 
 {isNested ? (
@@ -27,7 +36,7 @@ const { group, currentHref, isNested = false } = Astro.props;
 		</ul>
 	</div>
 ) : (
-	<details class="group" open>
+	<details class="group" open={isOpen}>
 		<summary>
 			{group.icon && <Icon icon={group.icon} size={16} class="group-icon" />}
 			<span class="group-label">{group.label}</span>
