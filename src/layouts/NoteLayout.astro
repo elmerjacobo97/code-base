@@ -1,13 +1,16 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
 import BaseLayout from './BaseLayout.astro';
 import Header from '@/components/Header.astro';
+import Icon from '@/components/Icon.astro';
 import LocalNav from '@/components/LocalNav.astro';
 import Sidebar from '@/components/Sidebar.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import NoteMeta from '@/components/NoteMeta.astro';
 import PageNavigation from '@/components/PageNavigation.astro';
 import CodeCopy from '@/components/CodeCopy.astro';
+import { site } from '@/config/site';
 import {
 	buildSidebar,
 	findAdjacentLinks,
@@ -29,6 +32,11 @@ const sidebarGroups = buildSidebar(await getNotes());
 const { previous, next } = findAdjacentLinks(flattenSidebar(sidebarGroups), currentHref);
 const sectionLabel = findSectionLabel(note.id);
 const section = findSection(note.id);
+const updatedOn = note.data.updatedOn;
+const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
+	dateStyle: 'long',
+	timeZone: 'UTC',
+});
 const breadcrumbs = [
 	{ name: 'Inicio', path: '/' },
 	...(section && section.directory !== note.id
@@ -43,7 +51,7 @@ const breadcrumbs = [
 	description={note.data.description}
 	ogImage={ogImagePath(note.id)}
 	type="article"
-	modifiedOn={note.data.updatedOn}
+	modifiedOn={updatedOn}
 	jsonLd={noteJsonLd(note, breadcrumbs)}
 >
 	<Header />
@@ -62,6 +70,14 @@ const breadcrumbs = [
 					<slot />
 				</div>
 			</article>
+			{updatedOn && (
+				<p class="note-updated">
+					<time datetime={updatedOn.toISOString()}>
+						<Icon icon={CalendarCheck} size={13} />
+						Revisado {updatedOnLabel}
+					</time>
+				</p>
+			)}
 			<PageNavigation previous={previous} next={next} />
 		</main>
 		<TableOfContents headings={headings} />
@@ -101,6 +117,27 @@ const breadcrumbs = [
 		color: var(--color-text-secondary);
 		font-size: var(--text-lead);
 		line-height: 1.52;
+	}
+
+	.note-updated {
+		display: flex;
+		justify-content: flex-end;
+		max-width: var(--content-width);
+		margin: 3.5rem 0 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-micro);
+		letter-spacing: var(--tracking-meta);
+		text-transform: uppercase;
+	}
+
+	.note-updated time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.note-updated + :global(.page-navigation) {
+		margin-top: 1rem;
 	}
 
 	@media (max-width: 80rem) {

@@ -1,9 +1,7 @@
 ---
-import CalendarCheck from '@lucide/astro/icons/calendar-check';
 import Hash from '@lucide/astro/icons/hash';
 import Signal from '@lucide/astro/icons/signal';
 import { noteLevelTones } from '@/config/content';
-import { site } from '@/config/site';
 import type { Note } from '@/lib/notes';
 import Icon from './Icon.astro';
 
@@ -11,14 +9,10 @@ interface Props {
 	data: Note['data'];
 }
 
-const { level, tags, updatedOn } = Astro.props.data;
-const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
-	dateStyle: 'long',
-	timeZone: 'UTC',
-});
+const { level, tags } = Astro.props.data;
 ---
 
-{(level || tags.length > 0 || updatedOn) && (
+{(level || tags.length > 0) && (
 	<div class="note-meta">
 		{level && (
 			<span class:list={['chip', 'level', `tone-${noteLevelTones[level]}`]}>
@@ -32,12 +26,6 @@ const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
 				{tag}
 			</span>
 		))}
-		{updatedOn && (
-			<time datetime={updatedOn.toISOString()}>
-				<Icon icon={CalendarCheck} size={13} />
-				Revisado {updatedOnLabel}
-			</time>
-		)}
 	</div>
 )}
 
@@ -53,14 +41,10 @@ const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
 		color: var(--color-text-muted);
 	}
 
-	.chip,
-	time {
+	.chip {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-	}
-
-	.chip {
 		padding: 0.25rem 0.55rem;
 		border: 1px solid var(--color-rule);
 		border-radius: var(--radius-md);
@@ -85,9 +69,5 @@ const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
 
 	.tone-warning {
 		--tone: var(--color-warning);
-	}
-
-	time {
-		margin-left: auto;
 	}
 </style>
