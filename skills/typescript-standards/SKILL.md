@@ -17,7 +17,7 @@ Opinionated TypeScript writing and review standards distilled from [Code Base](h
 - **No unsafe escape hatches:** never introduce `any`, silencing `as` / `as unknown as`, `!` non-null assertions, or `@ts-ignore`. If blocked by a real third-party type bug, use `@ts-expect-error` with an explanation.
 - **Validate untrusted boundaries at runtime:** never trust `res.json() as T`, `JSON.parse(...) as T`, `getJson<T>`, or `process.env.KEY!`. Use the repo's existing validator (Zod, Valibot, ArkType…); if none is installed, propose Zod. Derive static types from the schema (`z.infer`) instead of duplicating types.
 - **Safe errors & serialization:** treat `catch (error)` as `unknown`, chain original errors via `{ cause: error }`, never return raw `error.stack` or `error.cause` to HTTP clients, and never rely on `Omit<T, 'secret'>` to hide sensitive fields at runtime (select fields explicitly when serializing).
-- **Strict compiler & clean module boundaries:** keep `strict: true` (never loosen `tsconfig.json` to silence errors), use `import type` / `export type`, and never add wildcard `declare module '*'`.
+- **Strict compiler & clean module boundaries:** keep `strict: true` and `verbatimModuleSyntax: true` (never loosen `tsconfig.json` to silence errors; recommend `noUncheckedIndexedAccess: true` when setting up or tightening `tsconfig.json`), use `import type` / `export type`, and never add wildcard `declare module '*'`.
 
 ## Day-to-day conventions (preferred defaults)
 
