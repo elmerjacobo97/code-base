@@ -1,4 +1,5 @@
 import { site } from '@/config/site';
+import { skillPacks } from '@/config/skills';
 import { buildSidebar, flattenSidebar } from './navigation';
 import { noteHref, type Note } from './notes';
 import { absoluteUrl } from './seo';
@@ -22,11 +23,16 @@ export function buildLlmsIndex(notes: Note[]): string {
 			);
 		return [`## ${group.label}`, '', ...links, ''].join('\n');
 	});
+	const ruleLinks = skillPacks.map(
+		(pack) =>
+			`- [Reglas de ${pack.label}](${absoluteUrl(`/rules/${pack.section}.md`)}): ${pack.summary}`,
+	);
 	return [
 		...header(),
 		...sections,
 		'## Optional',
 		'',
+		...ruleLinks,
 		`- [Contenido completo](${absoluteUrl('/llms-full.txt')}): todas las notas en Markdown en un solo archivo.`,
 		'',
 	].join('\n');

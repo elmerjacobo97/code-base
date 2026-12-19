@@ -1,0 +1,23 @@
+export interface SkillPack {
+	/** Section folder inside src/content/notes/ and slug for /rules/<section>.md. */
+	section: string;
+	/** Human-readable section name. */
+	label: string;
+	/** Directory name inside skills/. */
+	skillName: string;
+	/** Short summary shown in llms.txt. */
+	summary: string;
+}
+
+/**
+ * Sections distilled into agent rule packs (/rules/<section>.md and skills/<skillName>/references/rules.md).
+ * Add an entry here as each section reaches enough actionable rules.
+ */
+export const skillPacks: readonly SkillPack[] = [
+	{
+		section: 'typescript',
+		label: 'TypeScript',
+		skillName: 'typescript-standards',
+		summary: 'Buenas prácticas, seguridad y checklists de revisión de TypeScript para agentes.',
+	},
+];

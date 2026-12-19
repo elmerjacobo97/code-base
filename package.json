@@ -1,12 +1,14 @@
 {
 	"name": "code-base",
 	"type": "module",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build && pagefind --site dist",
 		"preview": "astro preview",
 		"check": "astro check",
+		"skills:sync": "node scripts/sync-skills.ts",
+		"skills:check": "node scripts/sync-skills.ts --check",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"astro": "astro"
