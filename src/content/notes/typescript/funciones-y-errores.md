@@ -74,6 +74,7 @@ const banner = findElement('.banner'); // Element | null
 
 - En callbacks usa `() => void` (no `() => undefined`): permite pasar arrow functions concisas (`() => list.push(x)`) sin errores artificiales.
 - Prefiere parámetros con uniones (`number | string`) frente a sobrecargas cuando el tipo de retorno no dependa del parámetro.
+- Aplica un enfoque híbrido de errores: usa `throw` con `Error` y `{ cause }` por defecto, y reserva una unión discriminada (`{ ok: true; data: T } | { ok: false; error: E }`) para fallos esperados de negocio (pagos, permisos, validación).
 - Encadena siempre el error original con `new Error('contexto', { cause: error })` para no perder el stack trace real en producción.
 - Crea subclases de `Error` (`class HttpError extends Error`) solo cuando el llamador necesite distinguirlas con `instanceof` o leer metadatos estructurados (`status`, `code`).
 

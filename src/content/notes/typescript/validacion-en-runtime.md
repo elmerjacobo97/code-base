@@ -83,6 +83,7 @@ export const env = parsed.data;
 ## Buenas prácticas
 
 - Trata cualquier `JSON.parse()`, `response.json()`, `process.env`, query param o mensaje de `postMessage` como `unknown` hasta que pase por un validador o type guard.
+- Respeta el validador que ya use el repositorio (Zod, Valibot, ArkType…); si no hay ninguno, propón Zod y deriva los tipos desde el schema (`z.infer`).
 - Usa `safeParse()` cuando el fallo es un flujo esperado (entrada de usuario o respuesta de API) y `parse()` cuando el fallo debe abortar el proceso (arranque).
 - Prefiere `satisfies` sobre anotaciones amplias (`: Record<string, ...>`) y sobre aserciones (`as`).
 

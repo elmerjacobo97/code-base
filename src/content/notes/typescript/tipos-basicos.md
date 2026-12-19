@@ -57,10 +57,12 @@ function renderResult(result: ApiResult<User[]>) {
 
 ## Buenas prácticas
 
-- Deja que TypeScript infiera variables locales; anota parámetros y retornos de funciones exportadas.
+- Deja que TypeScript infiera variables locales y funciones internas; anota parámetros y retornos de funciones exportadas.
 - Usa `unknown` en lugar de `any` para datos de origen incierto.
 - Usa uniones de literales (`'admin' | 'editor'`) en lugar de `string` genérico.
-- `interface` para formas de objetos extensibles; `type` para uniones, intersecciones y alias. Elige uno por convención y sé consistente.
+- Usa `type` por defecto para todo; reserva `interface` para _module augmentation_ o contratos extensibles de clases (evita _declaration merging_ accidental).
+- Prefiere `undefined` en tu código propio y acepta `null` solo en fronteras externas (DB, APIs JSON, DOM).
+- Usa `readonly` en estructuras compartidas o de configuración para evitar mutaciones accidentales, sin añadir ruido en variables internas triviales.
 
 ## Errores comunes
 
