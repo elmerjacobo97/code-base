@@ -3,9 +3,11 @@ import type { ShikiTransformer } from 'shiki';
 const lineMarkers = [
 	{ prefix: '// Bad', className: 'is-bad' },
 	{ prefix: '// Good', className: 'is-good' },
+	{ prefix: '# Bad', className: 'is-bad' },
+	{ prefix: '# Good', className: 'is-good' },
 ];
 
-/** Highlights "// Bad ..." and "// Good ..." comment lines in code examples. */
+/** Highlights "// Bad", "// Good", "# Bad", and "# Good" comment lines in code examples. */
 export const markBadAndGoodLines: ShikiTransformer = {
 	name: 'mark-bad-and-good-lines',
 	line(node, lineNumber) {
