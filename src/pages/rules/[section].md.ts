@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { site } from '@/config/site';
-import { skillPacks, type SkillPack } from '@/config/skills';
+import { type SkillPack, skillPacks } from '@/config/skills';
 import { getNotes, noteHref } from '@/lib/notes';
 import { buildRulesDocument } from '@/lib/rules';
 import { absoluteUrl } from '@/lib/seo';

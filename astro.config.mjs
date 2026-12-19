@@ -1,7 +1,9 @@
 // @ts-check
+
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import mermaid from 'astro-mermaid';
-import sitemap from '@astrojs/sitemap';
 import { site } from './src/config/site.ts';
 import { markBadAndGoodLines } from './src/lib/shiki-transformers.ts';
 
@@ -12,6 +14,9 @@ export default defineConfig({
 	site: site.url,
 	// Matches the generated /path/index.html files and the canonical URLs.
 	trailingSlash: 'always',
+	vite: {
+		plugins: [tailwindcss()],
+	},
 	integrations: [
 		// Colors come from design tokens in src/styles/global.css; only the font is set here.
 		mermaid({

@@ -9,8 +9,10 @@
 		"check": "astro check",
 		"skills:sync": "node scripts/sync-skills.ts",
 		"skills:check": "node scripts/sync-skills.ts --check",
-		"format": "prettier --write .",
-		"format:check": "prettier --check .",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"lint": "biome lint .",
+		"lint:fix": "biome check --write .",
 		"astro": "astro"
 	},
 	"dependencies": {
@@ -25,10 +27,11 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "^2.6.11",
+		"@tailwindcss/vite": "^4.3.5",
 		"pagefind": "^1.6.0",
-		"prettier": "^3.10.3",
-		"prettier-plugin-astro": "^1.1.2",
 		"shiki": "4.6.1",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3"
 	}
 }

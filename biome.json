@@ -1,0 +1,72 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": true,
+		"includes": ["**", "!dist", "!.astro", "!public", "!pnpm-lock.yaml"]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"lineWidth": 100
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single"
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"markdown": {
+		"analyzeEmbeds": false,
+		"formatter": {
+			"enabled": false
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"tailwind": {
+		"stylesheet": "./src/styles/global.css",
+		"attributes": ["class", "class:list"]
+	},
+	"linter": {
+		"enabled": true,
+		"domains": {
+			"astro": "recommended",
+			"tailwind": "recommended"
+		},
+		"rules": {
+			"preset": "recommended",
+			"nursery": {
+				"useTailwindSortedClasses": "error",
+				"noTailwindConflictingClasses": "error",
+				"noTailwindLegacyUtilities": "error",
+				"useTailwindShorthandClasses": "warn",
+				"useTailwindVariablesShorthand": "warn"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["src/styles/global.css"],
+			"linter": {
+				"rules": {
+					"complexity": {
+						"noImportantStyles": "off"
+					}
+				}
+			}
+		}
+	]
+}
