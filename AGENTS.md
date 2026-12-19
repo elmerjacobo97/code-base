@@ -19,14 +19,17 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 - Navigation uses `<ClientRouter />` (no full reloads). Bundled `<script>`s run once: attach listeners with event delegation on `document` or inside `astro:page-load`. The sidebar is `transition:persist`; its scroll is saved/restored around swaps (browsers without `moveBefore()` reset it) and its active link is synced client-side. Do not persist the Pagefind search components (they break when moved).
 
 - SEO lives in `SeoHead.astro` + `src/lib/seo.ts`; site URL and author in `src/config/site.ts`. New page types must pass `title`, `description` and, if relevant, `jsonLd` / `ogImage` to `BaseLayout`.
-- Generated files (`/og/*.png`, `/icons/*.png`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`) are endpoints in `src/pages/`; never commit them to `public/`.
+- Generated files (`/og/*.png`, `/icons/*.png`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rules/<section>.md`, `site.webmanifest`) are endpoints in `src/pages/`; never commit them to `public/`.
+- Agent skills live in `skills/<name>/SKILL.md` (installable via `npx skills@latest add elmerjacobo97/code-base`). Distilled `references/rules.md` files and `/rules/<section>.md` endpoints are configured in `src/config/skills.ts` and built from notes via `src/lib/rules.ts` (`pnpm skills:sync` / `pnpm skills:check`).
 
 ## Development
 
 ```
 pnpm dev        # dev server (search only works after build)
-pnpm check      # types + frontmatter
-pnpm build      # static build + Pagefind index
+pnpm check        # types + frontmatter
+pnpm skills:sync  # regenerate skills/*/references/rules.md from notes
+pnpm skills:check # verify skill rules are in sync with notes
+pnpm build        # static build + Pagefind index
 pnpm preview    # serve the build
 pnpm format     # Prettier
 ```

@@ -8,14 +8,30 @@ Construido con [Astro](https://astro.build) (sin frameworks de UI). Contenido en
 
 ## Comandos
 
-| Comando        | Acción                                            |
-| -------------- | ------------------------------------------------- |
-| `pnpm install` | Instala dependencias                              |
-| `pnpm dev`     | Servidor local en `localhost:4321` (sin búsqueda) |
-| `pnpm check`   | Valida tipos y frontmatter de las notas           |
-| `pnpm build`   | Build estático en `dist/` + índice de búsqueda    |
-| `pnpm preview` | Sirve el build localmente (con búsqueda)          |
-| `pnpm format`  | Formatea con Prettier                             |
+| Comando             | Acción                                                  |
+| ------------------- | ------------------------------------------------------- |
+| `pnpm install`      | Instala dependencias                                    |
+| `pnpm dev`          | Servidor local en `localhost:4321` (sin búsqueda)       |
+| `pnpm check`        | Valida tipos y frontmatter de las notas                 |
+| `pnpm skills:sync`  | Regenera `skills/*/references/rules.md` desde las notas |
+| `pnpm skills:check` | Verifica que las reglas de las skills estén al día      |
+| `pnpm build`        | Build estático en `dist/` + índice de búsqueda          |
+| `pnpm preview`      | Sirve el build localmente (con búsqueda)                |
+| `pnpm format`       | Formatea con Prettier                                   |
+
+## Skills para agentes
+
+Las reglas prácticas de cada sección (buenas prácticas, seguridad/rendimiento y checklists de revisión) se destilan automáticamente desde las notas para que agentes como Claude Code, Codex, OpenCode o Cursor apliquen el mismo criterio al escribir y revisar código sin cargar las explicaciones pedagógicas del manual.
+
+```bash
+npx skills@latest add elmerjacobo97/code-base
+```
+
+| Skill                  | Alcance                                                          | Reglas web             |
+| ---------------------- | ---------------------------------------------------------------- | ---------------------- |
+| `typescript-standards` | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json` | `/rules/typescript.md` |
+
+Cada skill incluye su copia local en `skills/<nombre>/references/rules.md` para funcionar offline, y el sitio publica el mismo Markdown en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
 
 ## Arquitectura
 
@@ -26,6 +42,7 @@ src/
     sidebar.ts         # sidebar sections (label, icon, description, groups)
     icons.ts           # icon size and stroke defaults
     content.ts         # allowed note levels
+    skills.ts          # sections distilled into agent skills and /rules/*.md
   content/
     schemas/note.ts    # frontmatter schema for notes (Zod)
     notes/             # Markdown content only, no logic
@@ -33,6 +50,7 @@ src/
   lib/
     notes.ts           # load, sort and link notes
     navigation.ts      # sidebar tree, breadcrumbs, previous/next links
+    rules.ts           # distill actionable rules/checklists for agents
     shiki-transformers.ts # highlight // Bad and // Good lines
     toc.ts             # headings shown in "En esta página"
   layouts/
@@ -42,9 +60,12 @@ src/
   pages/
     index.astro        # home
     [...slug].astro    # one page per note
+    rules/[section].md.ts # distilled rules endpoint for agents
     404.astro
   styles/              # global.css (tokens, prose) + fonts.css (@font-face)
   fonts/               # Geist Pixel (UI and text) + Geist Mono (code), OFL
+skills/                # installable agent skills (npx skills@latest add ...)
+scripts/sync-skills.ts # regenerates skills/*/references/rules.md from notes
 templates/note.md      # template for new notes
 ```
 
@@ -64,7 +85,7 @@ Todo se genera en el build a partir de `src/config/site.ts` y `src/config/seo.ts
 - **Imágenes OG**: una PNG 1200×630 por nota en `/og/<nota>.png`, generada con Satori + resvg (`lib/og-image.ts`) con las mismas fuentes y paleta del sitio.
 - **Datos estructurados**: JSON-LD `WebSite` en la portada; `TechArticle` + `BreadcrumbList` en cada nota (`lib/seo.ts`).
 - **Indexación**: `sitemap-index.xml` (`@astrojs/sitemap`) y `robots.txt`, que permite de forma explícita los crawlers de IA.
-- **Motores de IA**: `llms.txt` (índice en orden de lectura) y `llms-full.txt` (todas las notas en Markdown), según [llmstxt.org](https://llmstxt.org).
+- **Motores de IA**: `llms.txt` (índice en orden de lectura), `llms-full.txt` (todas las notas en Markdown) y `/rules/<sección>.md` (reglas destiladas para agentes), según [llmstxt.org](https://llmstxt.org).
 - **Iconos**: `public/icon.svg` es la fuente única; `/icons/{180,192,512}.png` y `site.webmanifest` se generan a partir de ella.
 
 ## Añadir contenido
