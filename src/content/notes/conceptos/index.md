@@ -13,3 +13,4 @@ Temas independientes del lenguaje o framework que marcan la diferencia al diseñ
 3. **SEO técnico**: renderizado, metadatos, URLs canónicas, sitemaps y JSON-LD.
 4. **Arquitectura y diseño**: separación de responsabilidades, cohesión, composición y cuándo evitar abstracciones.
 5. **HTTP y diseño de APIs**: métodos, idempotencia, códigos de estado, paginación y rate limiting.
+6. **Formateo, linting y análisis estático**: formateadores vs. linters vs. type checkers, Biome, Oxlint, Prettier, Pint y automatización en CI.
