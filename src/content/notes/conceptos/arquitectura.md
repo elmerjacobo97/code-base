@@ -73,6 +73,7 @@ export class OrderFulfillment {
 - **Empuja el I/O hacia los bordes**: recibe datos ya cargados en funciones puras de dominio y devuelve resultados; deja las consultas y llamadas de red en la capa de aplicación/infraestructura.
 - **Organiza por funcionalidad (feature/vertical slice)** cuando el proyecto crezca: mantener juntos el controlador, la validación, los tests y el servicio de `billing/` facilita navegar y borrar código obsoleto.
 - **Dependencias en una sola dirección**: la capa HTTP/UI conoce la lógica de negocio; la lógica de negocio nunca debe importar `Request`, `Response` ni componentes de UI.
+- **Código legible antes que "listo"**: usa _early returns_ para evitar anidación profunda, funciones enfocadas y nombres explícitos orientados al dominio (`approveInvoice`, `retryableError`) en lugar de genéricos (`handleData`, `processItem`).
 
 ## Errores comunes
 

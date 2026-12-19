@@ -98,7 +98,8 @@ Laravel genera rutas como `/api/v1/projects/{project}/tasks/{task}` y garantiza 
 - Pon nombre (`->name(...)`) a las rutas y genera URLs con `route()` o `to_route()`: evita rutas hardcodeadas repartidas por vistas y controladores.
 - Usa `Route::resource()` / `Route::apiResource()` para CRUD estándar y controladores **invokables** (`__invoke`) cuando una acción no encaja en CRUD (como publicar, exportar o cancelar).
 - Evita closures en archivos de rutas de producción: `php artisan route:cache` falla si hay rutas basadas en closures.
-- Mantén los controladores delgados: reciben la petición, autorizan, delegan la lógica de negocio a una clase Action/Service y devuelven la respuesta.
+- Mantén los controladores delgados: reciben la petición (Form Request), autorizan (Policy), delegan la lógica de negocio a **Action classes** (`app/Actions/`, una acción por clase usando Eloquent directo sin capa Repository innecesaria) y devuelven la respuesta.
+- En endpoints JSON, serializa siempre con **API Resources** (`JsonResource` + `whenLoaded()`) para fijar el contrato y evitar fugas de columnas o N+1.
 
 ## Errores comunes
 

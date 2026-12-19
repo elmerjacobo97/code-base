@@ -27,10 +27,12 @@ Las reglas prácticas de cada sección (buenas prácticas, seguridad/rendimiento
 npx skills@latest add elmerjacobo97/code-base
 ```
 
-| Skill                  | Alcance                                                          | Reglas web             |
-| ---------------------- | ---------------------------------------------------------------- | ---------------------- |
-| `javascript-standards` | Runtime JS/Web en `.js`/`.mjs` y lógica runtime de `.ts`/`.tsx`  | `/rules/javascript.md` |
-| `typescript-standards` | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json` | `/rules/typescript.md` |
+| Skill                   | Alcance                                                          | Reglas web             |
+| ----------------------- | ---------------------------------------------------------------- | ---------------------- |
+| `javascript-standards`  | Runtime JS/Web en `.js`/`.mjs` y lógica runtime de `.ts`/`.tsx`  | `/rules/javascript.md` |
+| `typescript-standards`  | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json` | `/rules/typescript.md` |
+| `laravel-standards`     | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests  | `/rules/laravel.md`    |
+| `engineering-standards` | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO   | `/rules/conceptos.md`  |
 
 Cada skill incluye su copia local en `skills/<nombre>/references/rules.md` para funcionar offline, y el sitio publica el mismo Markdown en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
 

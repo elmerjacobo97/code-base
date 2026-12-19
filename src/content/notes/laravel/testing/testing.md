@@ -102,6 +102,7 @@ test('updating a post validates required fields', function (): void {
 
 ## Buenas prácticas
 
+- Respeta el runner configurado en `composer.json` (**Pest** o **PHPUnit**); en proyectos nuevos, propón **Pest**.
 - Prioriza **Feature tests** para endpoints y flujos de negocio: prueban rutas, middleware, validación, Policies y SQL real en un solo paso. Reserva Unit tests para cálculos o reglas de dominio puras.
 - Activa `Http::preventStrayRequests()` en tus tests (o en `TestCase::setUp()`) para fallar inmediatamente si algún código intenta hacer una petición HTTP real por accidente.
 - Usa **Model Factories** con estados expresivos (`Order::factory()->paid()->create()`) en lugar de construir arrays manuales duplicados en cada test.

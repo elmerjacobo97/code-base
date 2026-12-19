@@ -86,7 +86,7 @@ Retry-After: 30
 - Nunca uses `GET` para operaciones que modifican estado (crear, borrar, cerrar sesión): los bots, prefetches del navegador y enlaces compartidos disparan `GET` automáticamente.
 - Distingue siempre **`401`** (no estás autenticado) de **`403`** (estás autenticado, pero no tienes permiso).
 - Usa **claves de idempotencia** (`Idempotency-Key`) en operaciones críticas con `POST` (cobros, envíos, creación de pedidos) para que un reintento por red lenta no duplique la acción.
-- Aplica límites explícitos de página (`limit` máximo, por ejemplo `100`) y devuelve siempre un contrato uniforme en los errores.
+- Aplica límites explícitos de página (`limit` máximo, por ejemplo `100`) y usa un contrato de error uniforme en toda la API (RFC 9457 _Problem Details_ o `{ error: { code, message, requestId } }`).
 
 ## Errores comunes
 

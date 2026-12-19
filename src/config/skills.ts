@@ -27,4 +27,18 @@ export const skillPacks: readonly SkillPack[] = [
 		skillName: 'typescript-standards',
 		summary: 'Buenas prácticas, seguridad y checklists de revisión de TypeScript para agentes.',
 	},
+	{
+		section: 'laravel',
+		label: 'Laravel',
+		skillName: 'laravel-standards',
+		summary:
+			'Buenas prácticas, seguridad y checklists de Laravel (PHP): Eloquent, transacciones, Policies, Form Requests, Sanctum, colas y testing.',
+	},
+	{
+		section: 'conceptos',
+		label: 'Ingeniería web',
+		skillName: 'engineering-standards',
+		summary:
+			'Arquitectura, código limpio, diseño de APIs HTTP, seguridad web (OWASP), rendimiento/caché y SEO técnico para cualquier stack.',
+	},
 ];

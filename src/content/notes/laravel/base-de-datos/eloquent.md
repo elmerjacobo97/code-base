@@ -70,9 +70,9 @@ $recentPaidOrders = Order::paid()
 
 ## Buenas prácticas
 
-- Declara siempre `#[Fillable]` con la lista exacta de campos que el usuario puede enviar.
+- Declara siempre la lista exacta de campos asignables (`#[Fillable]` en Laravel 13+ o `protected $fillable` en Laravel 11–12, según `composer.json`) y oculta campos sensibles (`#[Hidden]` / `$hidden`).
 - Pasa a `create()`/`update()` solo `$request->validated()`, nunca `$request->all()`.
-- Usa enums con cast en lugar de strings mágicos para estados.
+- Usa Backed Enums con cast en lugar de strings mágicos para estados.
 - Activa el modo estricto en desarrollo para detectar errores pronto:
 
 ```php

@@ -99,6 +99,7 @@ Para casos sencillos puedes evitar ese código en el provider usando `#[Storage(
 
 ## Buenas prácticas
 
+- Usa PHP moderno estricto en tus clases: `declare(strict_types=1);`, tipos explícitos en parámetros, retornos y propiedades, Backed Enums y clases `readonly` / DTOs cuando aporten claridad.
 - Prefiere **inyección por constructor** frente a llamar `app(MyService::class)` dentro de métodos: hace explícitas las dependencias y facilita el testing.
 - Usa `scoped()` (o `#[Scoped]`) en lugar de `singleton()` para cualquier servicio que guarde estado de la petición, usuario o tenant actual.
 - Las **Facades** son cómodas en controladores y rutas, pero en servicios de dominio suele convenir inyectar interfaces o usar atributos (`#[Config]`, `#[Log]`) para mantener las dependencias claras.
