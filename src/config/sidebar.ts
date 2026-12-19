@@ -1,6 +1,7 @@
 import type { AstroComponent } from '@lucide/astro';
 import BookOpen from '@lucide/astro/icons/book-open';
 import Braces from '@lucide/astro/icons/braces';
+import Database from '@lucide/astro/icons/database';
 import FileType from '@lucide/astro/icons/file-type';
 import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
@@ -77,6 +78,18 @@ export const sidebarSections: SidebarSection[] = [
 			['Seguridad', 'seguridad'],
 			['Colas', 'colas'],
 			['Testing', 'testing'],
+		],
+	},
+	{
+		label: 'PostgreSQL',
+		directory: 'postgresql',
+		icon: Database,
+		description:
+			'Modelado, tipos, índices, EXPLAIN ANALYZE, transacciones, JSONB, migraciones seguras, RLS y pooling.',
+		groups: [
+			['Modelado y consultas', 'fundamentos'],
+			['Rendimiento e índices', 'rendimiento'],
+			['Operación y seguridad', 'operacion'],
 		],
 	},
 	{

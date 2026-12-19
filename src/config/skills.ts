@@ -49,6 +49,13 @@ export const skillPacks: readonly SkillPack[] = [
 			'Buenas prácticas, seguridad y checklists de Laravel (PHP): Eloquent, transacciones, Policies, Form Requests, Sanctum, colas y testing.',
 	},
 	{
+		section: 'postgresql',
+		label: 'PostgreSQL',
+		skillName: 'postgres-standards',
+		summary:
+			'Estándares de PostgreSQL: modelado, tipos, índices, EXPLAIN ANALYZE, transacciones/locks, migraciones sin downtime, RLS y pooling.',
+	},
+	{
 		section: 'conceptos',
 		label: 'Ingeniería web',
 		skillName: 'engineering-standards',
