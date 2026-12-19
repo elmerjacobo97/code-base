@@ -10,7 +10,7 @@ Code Base uses a **dark-default technical editorial system** built for long-form
 
 An explicit light theme (`:root[data-theme='light']`) preserves the same semantic structure, contrast hierarchy, typography, and geometry.
 
-All CSS custom properties live in `src/styles/global.css`. Components must consume semantic tokens (`--color-*`), never raw scale tokens (`--ink-*`, `--chalk-*`, `--bone-*`, `--sage-*`, `--clay-*`, `--ochre-*`, `--steel-*`).
+All CSS custom properties and Tailwind CSS v4 `@theme` tokens live in `src/styles/global.css`. Components consume semantic Tailwind utilities (`bg-canvas`, `text-foreground`, `text-secondary`, `text-muted`, `border-rule`, etc.), never raw scale tokens (`--ink-*`, `--chalk-*`, `--bone-*`, `--sage-*`, `--clay-*`, `--ochre-*`, `--steel-*`).
 
 ## Color System
 
@@ -24,9 +24,9 @@ All CSS custom properties live in `src/styles/global.css`. Components must consu
 | `--color-surface-raised` | `#1a1a18`      | `#ffffff`                    | Icon wells, Mermaid nodes, raised states          |
 | `--color-rule`           | `#282825`      | `#d5d1c5`                    | Hairline borders and structural dividers          |
 | `--color-rule-strong`    | `#3e3e39`      | `#999589`                    | Button borders, hover borders, table headers      |
-| `--color-text`           | `#f3f0e8`      | `#0a0a09`                    | Primary headings and strong text                  |
-| `--color-text-secondary` | `#c8c5bc`      | `#26251f`                    | Body prose, lead paragraphs                       |
-| `--color-text-muted`     | `#8c897f`      | `#57554e`                    | Metadata, eyebrows, labels, inactive nav links    |
+| `--color-foreground`     | `#f3f0e8`      | `#0a0a09`                    | Primary headings and strong text                  |
+| `--color-secondary`      | `#c8c5bc`      | `#26251f`                    | Body prose, lead paragraphs                       |
+| `--color-muted`          | `#8c897f`      | `#57554e`                    | Metadata, eyebrows, labels, inactive nav links    |
 | `--color-accent`         | `#e8dcc0`      | `#0a0a09`                    | Active nav links, icons, inline code, links hover |
 | `--color-accent-fill`    | `#e8dcc0`      | `#0a0a09`                    | Primary button fill, text selection fill          |
 | `--color-on-accent`      | `#0a0a09`      | `#f3f0e8`                    | Text on `--color-accent-fill`                     |
@@ -85,29 +85,29 @@ Corners follow a concentric scale — avoid `9999px` pill radii on buttons, badg
 
 ## Layout & Breakpoints
 
-| Token                | Value                        | Role                                                 |
-| -------------------- | ---------------------------- | ---------------------------------------------------- |
-| `--header-height`    | `4rem`                       | Sticky top bar                                       |
-| `--local-nav-height` | `3rem`                       | Mobile bar (`Menú` + `En esta página`) below `60rem` |
-| `--sidebar-width`    | `20rem`                      | Persistent left navigation sidebar                   |
-| `--toc-width`        | `15rem`                      | Right "En esta página" TOC aside                     |
-| `--content-width`    | `46rem`                      | Maximum reading measure for note prose               |
-| `--page-width`       | `80rem`                      | Maximum container width on Home and standalone pages |
-| `--gutter`           | `clamp(1rem, 3.2vw, 2.5rem)` | Horizontal page padding                              |
+| Token                  | Value                        | Role                                                  |
+| ---------------------- | ---------------------------- | ----------------------------------------------------- |
+| `--spacing-header`     | `4rem`                       | Sticky top bar (`h-header`, `top-header`)             |
+| `--spacing-local-nav`  | `3rem`                       | Mobile bar (`Menú` + `En esta página`) below `lg`     |
+| `--spacing-sidebar`    | `20rem`                      | Persistent left navigation sidebar                    |
+| `--spacing-toc`        | `15rem`                      | Right "En esta página" TOC aside                      |
+| `--container-content`  | `46rem`                      | Maximum reading measure for note prose (`max-w-content`) |
+| `--container-page`     | `80rem`                      | Maximum container width on Home/standalone (`max-w-page`) |
+| `--spacing-gutter`     | `clamp(1rem, 3.2vw, 2.5rem)` | Horizontal page padding (`px-gutter`)                 |
 
-- `>= 80rem`: 3-column note layout (sidebar + prose + TOC aside).
-- `60rem`–`80rem`: 2-column layout (sidebar + prose; TOC hidden from aside).
-- `< 60rem`: single-column layout; sidebar becomes a slide-over drawer triggered by `LocalNav`.
+- `xl` (`>= 80rem`): 3-column note layout (sidebar + prose + TOC aside).
+- `lg`–`xl` (`64rem`–`80rem`): 2-column layout (sidebar + prose; TOC hidden from aside).
+- `< lg` (`< 64rem`): single-column layout; sidebar becomes a slide-over drawer triggered by `LocalNav`.
 
 ## Icons, Code, Diagrams & Search
 
 - **Icons:** Lucide via `@lucide/astro`, imported individually (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (default `size: 18`, `strokeWidth: 1.75` from `src/config/icons.ts`). Never use emoji or Unicode symbols as UI icons.
 - **Code blocks:** Shiki (`vesper` dark, `github-light` light) on `--color-surface-inset`. Comment lines beginning with `// Bad` or `// Good` are highlighted with `--color-danger` / `--color-success` by `src/lib/shiki-transformers.ts`.
 - **Diagrams:** Mermaid (`astro-mermaid`) styled uniformly in `src/styles/global.css` across `flowchart`, `sequenceDiagram` and `stateDiagram-v2` (obsidian + bone baseline, subtle bone emphasis on decision diamonds, semantic optional node classes `:::ok`, `:::err`, `:::info`). Prefer `flowchart TD` for chains of 4+ steps so diagrams stay readable inline; `src/components/DiagramZoom.astro` adds a hover-revealed expand button (`Maximize2`) opening a native `<dialog>` lightbox.
-- **Search:** Pagefind Component UI themed exclusively through `--pf-*` CSS variables mapped to semantic tokens.
+- **Search:** Native `<dialog>` modal (`src/components/Search.astro`) styled with Tailwind semantic utilities and powered by Pagefind's headless JS API (`/pagefind/pagefind.js`), with recent searches persisted in `localStorage` and keyboard navigation (`⌘K`, `↑`/`↓`, `↵`, `Esc`).
 
 ## Motion
 
 - Easing: `--ease-motion: cubic-bezier(0.22, 1, 0.36, 1)`.
-- Fast micro-interactions: `--duration-fast: 200ms` (hover borders, links, chevrons, copy state).
+- Fast micro-interactions: `--default-transition-duration: 200ms` (hover borders, links, chevrons, copy state).
 - Reduced motion: `@media (prefers-reduced-motion: reduce)` collapses transition durations to `0.001ms`.

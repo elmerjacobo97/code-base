@@ -9,13 +9,13 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 - New topic folder → add one entry in `src/config/sidebar.ts`.
 - Logic goes in `src/lib/`, markup in `src/components/` and `src/layouts/`, design tokens in `src/styles/global.css`.
 - Import with the `@/` alias (maps to `src/`), except in `astro.config.mjs`.
-- Design system is documented in `DESIGN.md` (obsidian + bone, dark by default, concentric radii `--radius-md/lg/xl/2xl`, status tokens `--color-success/danger/warning/info`).
-- Components use semantic tokens (`--color-*`), never raw scales (`--ink-*`, `--bone-*`).
+- Design system is documented in `DESIGN.md` (obsidian + bone, dark by default, concentric radii `--radius-md/lg/xl/2xl`, status tokens `--color-success/danger/warning/info`), styled with Tailwind CSS v4 (`@tailwindcss/vite`) and `@theme static` in `src/styles/global.css`.
+- Components use Tailwind semantic utilities (`bg-canvas`, `bg-surface`, `text-foreground`, `text-secondary`, `text-muted`, `border-rule`, `text-accent`, etc.) instead of component `<style>` blocks or raw scales (`--ink-*`, `--bone-*`). Native CSS in `src/styles/global.css` is reserved strictly for `@font-face`, theme tokens, minimal `@layer base`, `@utility` (`ambient`, `sheen`, `scrollbar-thin`), Markdown `.prose`, Shiki, and Mermaid.
 - Icons: Lucide via `@lucide/astro`, imported per icon (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (stroke 1.75). No emoji or Unicode symbols as icons.
 - Fonts: Geist Pixel for all text and diagrams, Geist Mono for code.
 - Code examples: start comment lines with `// Bad` or `// Good`; `src/lib/shiki-transformers.ts` highlights them in red/green.
 - Diagrams: ```mermaid code blocks (rendered client-side by `astro-mermaid`, which re-renders on `astro:after-swap`).
-- Layout follows the Vue docs pattern: 20rem sidebar; below 60rem it becomes a drawer opened from `LocalNav` (Menú + "En esta página"); the TOC aside shows from 80rem.
+- Layout follows the Vue docs pattern with standard Tailwind breakpoints: 20rem sidebar; below `lg` (`64rem`) it becomes a drawer opened from `LocalNav` (Menú + "En esta página"); the TOC aside shows from `xl` (`80rem`).
 - Navigation uses `<ClientRouter />` (no full reloads). Bundled `<script>`s run once: attach listeners with event delegation on `document` or inside `astro:page-load`. The sidebar is `transition:persist`; its scroll is saved/restored around swaps (browsers without `moveBefore()` reset it) and its active link is synced client-side. Do not persist the Pagefind search components (they break when moved).
 
 - SEO lives in `SeoHead.astro` + `src/lib/seo.ts`; site URL and author in `src/config/site.ts`. New page types must pass `title`, `description` and, if relevant, `jsonLd` / `ogImage` to `BaseLayout`.
@@ -31,7 +31,9 @@ pnpm skills:sync  # regenerate skills/*/references/rules.md from notes
 pnpm skills:check # verify skill rules are in sync with notes
 pnpm build        # static build + Pagefind index
 pnpm preview    # serve the build
-pnpm format     # Prettier
+pnpm format       # Biome formatter
+pnpm lint         # Biome linter (Astro + Tailwind rules)
+pnpm lint:fix     # Biome check --write (format + lint + Tailwind class sort)
 ```
 
 ## Git
