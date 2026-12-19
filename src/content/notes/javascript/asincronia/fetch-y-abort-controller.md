@@ -75,7 +75,7 @@ async function searchCatalog(query) {
 - Comprueba siempre `response.ok` antes de llamar a `response.json()` (un `502` suele devolver HTML, provocando un `SyntaxError` confuso si intentas parsearlo como JSON).
 - Define siempre un timeout (`AbortSignal.timeout(ms)`) en llamadas a APIs externas o backends propios.
 - Usa `AbortSignal.any([userSignal, AbortSignal.timeout(8000)])` cuando necesites combinar cancelación manual (al desmontar un componente) con timeout.
-- Codifica parámetros de query con `URLSearchParams` o `encodeURIComponent`, nunca por concatenación directa.
+- Codifica URLs y parámetros de query con `new URL()` + `URLSearchParams` (o `encodeURIComponent`), nunca por concatenación directa.
 
 ## Errores comunes
 

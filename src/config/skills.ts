@@ -15,6 +15,13 @@ export interface SkillPack {
  */
 export const skillPacks: readonly SkillPack[] = [
 	{
+		section: 'javascript',
+		label: 'JavaScript',
+		skillName: 'javascript-standards',
+		summary:
+			'Buenas prácticas, seguridad y checklists de runtime JavaScript/Web (async, fetch, DOM, fechas, colecciones y módulos) para agentes.',
+	},
+	{
 		section: 'typescript',
 		label: 'TypeScript',
 		skillName: 'typescript-standards',

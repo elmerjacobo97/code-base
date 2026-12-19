@@ -82,6 +82,7 @@ function loop() {
 
 - Un hilo bloqueado empeora el **INP** (Interaction to Next Paint) de Core Web Vitals.
 - En Node.js, un cálculo síncrono pesado bloquea **todas** las peticiones del servidor, no solo una.
+- **ReDoS**: nunca construyas `new RegExp(userInput)` sin escapar caracteres especiales ni uses regex con cuantificadores anidados sobre entrada externa; un input malicioso puede congelar el event loop.
 - Usa la pestaña Performance de DevTools para encontrar "long tasks".
 
 ## Al revisar código de IA

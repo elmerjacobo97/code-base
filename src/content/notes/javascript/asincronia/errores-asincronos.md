@@ -98,7 +98,7 @@ throw new NotFoundError('User');
 ## Seguridad y rendimiento
 
 - Nunca devuelvas `error.message` o el stack trace al cliente en producción: puede filtrar rutas, consultas SQL o secretos.
-- Limita los reintentos y usa espera exponencial para no agravar la caída de un servicio.
+- Limita los reintentos, usa espera exponencial con jitter y **reintenta solo operaciones idempotentes** (`GET`/lecturas o peticiones con _idempotency key_, nunca un `POST` de creación o pago sin protección).
 
 ## Al revisar código de IA
 

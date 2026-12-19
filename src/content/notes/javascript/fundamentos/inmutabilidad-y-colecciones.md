@@ -58,6 +58,7 @@ const visibleOrders = orders
 ## Buenas prácticas
 
 - Prefiere `toSorted()`, `toReversed()` y `toSpliced()` en lugar de `sort()`, `reverse()` y `splice()` cuando no quieras alterar el origen.
+- Usa `map` y `filter` para transformaciones simples, `for...of` cuando haya `await`, `return` temprano o lógica multi-paso, y `Object.groupBy()` o `Map` en lugar de `reduce` complejos.
 - Usa `structuredClone()` para copias profundas de datos serializables (mantiene `Date`, `Map`, `Set`, `RegExp`; lanza error si hay funciones o nodos DOM).
 - Usa `Set` para membresía (`has`) y deduplicación; usa `Map` cuando las claves son dinámicas, no son strings o se añaden/eliminan con frecuencia.
 

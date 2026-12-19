@@ -93,6 +93,7 @@ useEffect(() => {
 
 ## Seguridad y rendimiento
 
+- Nunca uses `eval()`, `new Function()` ni `setTimeout("código")` con strings: permiten ejecución arbitraria de código y rompen optimizaciones del motor.
 - Un closure mantiene vivas en memoria las variables que referencia. Si guardas closures en listeners o caches globales sin limpiarlos, provocas **fugas de memoria**.
 - Elimina listeners (`removeEventListener`) y temporizadores al desmontar componentes.
 
