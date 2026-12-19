@@ -1,8 +1,13 @@
-import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { ogImageSize } from '@/config/seo';
 import { site } from '@/config/site';
+
+const CACHE_DIR = 'node_modules/.cache/code-base-og';
+const CACHE_VERSION = 'v1';
 
 // Same palette and fonts as the site (src/styles/global.css), resolved for the generator.
 const colors = {
@@ -138,11 +143,53 @@ function layout({ title, description, eyebrow, level }: OgImageContent): Node {
 }
 
 // Copied into a plain ArrayBuffer-backed array so it is a valid Response body.
+// Satori converts all text to SVG <path> nodes (and icon.svg has no <text>), so
+// skipping system font discovery avoids scanning OS fonts on every PNG.
+const resvgBaseOptions = { font: { loadSystemFonts: false } } as const;
+const cacheDirReady = mkdir(CACHE_DIR, { recursive: true }).catch(() => undefined);
+
+function cachePath(key: unknown): string {
+	const hash = createHash('sha256')
+		.update(JSON.stringify([CACHE_VERSION, key]))
+		.digest('hex')
+		.slice(0, 24);
+	return join(CACHE_DIR, `${hash}.png`);
+}
+
+async function cachedPng(
+	key: unknown,
+	render: () => Promise<Uint8Array<ArrayBuffer>>,
+): Promise<Uint8Array<ArrayBuffer>> {
+	const path = cachePath(key);
+	try {
+		return new Uint8Array(await readFile(path));
+	} catch {
+		const png = await render();
+		await cacheDirReady;
+		await writeFile(path, png).catch(() => undefined);
+		return png;
+	}
+}
+
 export async function renderOgImage(content: OgImageContent): Promise<Uint8Array<ArrayBuffer>> {
-	const svg = await satori(layout(content) as never, { ...ogImageSize, fonts: await fontsPromise });
-	return new Uint8Array(new Resvg(svg).render().asPng());
+	return cachedPng(
+		['og', ogImageSize, site.title, site.url, site.author.name, content],
+		async () => {
+			const svg = await satori(layout(content) as never, {
+				...ogImageSize,
+				fonts: await fontsPromise,
+			});
+			return new Uint8Array(new Resvg(svg, resvgBaseOptions).render().asPng());
+		},
+	);
 }
 
 export async function rasterizeSvg(svg: string, size: number): Promise<Uint8Array<ArrayBuffer>> {
-	return new Uint8Array(new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng());
+	return cachedPng(['icon', size, svg], async () => {
+		return new Uint8Array(
+			new Resvg(svg, { ...resvgBaseOptions, fitTo: { mode: 'width', value: size } })
+				.render()
+				.asPng(),
+		);
+	});
 }
