@@ -2,6 +2,7 @@ import type { AstroComponent } from '@lucide/astro';
 import BookOpen from '@lucide/astro/icons/book-open';
 import Braces from '@lucide/astro/icons/braces';
 import FileType from '@lucide/astro/icons/file-type';
+import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
 import Server from '@lucide/astro/icons/server';
 
@@ -54,10 +55,23 @@ export const sidebarSections: SidebarSection[] = [
 		],
 	},
 	{
+		label: 'Git',
+		directory: 'git',
+		icon: GitBranch,
+		description:
+			'Modelo interno, commits atómicos, ramas, rebase, rescate del historial, worktrees y seguridad.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Integración', 'integracion'],
+			['Rescate y depuración', 'rescate'],
+			['Productividad y seguridad', 'avanzado'],
+		],
+	},
+	{
 		label: 'Conceptos',
 		directory: 'conceptos',
 		icon: Layers,
-		description: 'Seguridad, rendimiento, SEO, arquitectura, HTTP y Git.',
+		description: 'Seguridad, rendimiento, SEO, arquitectura y HTTP.',
 	},
 ];
 
