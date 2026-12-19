@@ -3,44 +3,29 @@ import type { MarkdownHeading } from 'astro';
 
 interface Props {
 	headings: MarkdownHeading[];
+	/** When inside the full-height TOC rail, share its left border instead of drawing a second one. */
+	flushBorder?: boolean;
 }
 
-const { headings } = Astro.props;
+const { headings, flushBorder = false } = Astro.props;
+
+const baseLinkClasses =
+	'block border-l-2 border-transparent py-1.5 text-[0.85rem] leading-[1.4] text-muted no-underline transition-colors hover:border-l-rule-strong hover:text-foreground aria-[current=location]:border-l-accent aria-[current=location]:font-bold aria-[current=location]:text-accent';
+
+function linkIndentClasses(depth: number): string {
+	if (flushBorder) return depth === 3 ? 'ml-0 pl-8' : 'ml-0 pl-5';
+	return depth === 3 ? '-ml-px pl-6.5' : '-ml-px pl-3.5';
+}
 ---
 
-<ul class="toc-list">
-	{headings.map((heading) => (
-		<li class:list={{ nested: heading.depth === 3 }}>
-			<a href={`#${heading.slug}`}>{heading.text}</a>
-		</li>
-	))}
+<ul class:list={['m-0 list-none p-0', !flushBorder && 'border-l border-rule']} data-toc-list>
+	{
+		headings.map((heading) => (
+			<li>
+				<a href={`#${heading.slug}`} class:list={[baseLinkClasses, linkIndentClasses(heading.depth)]}>
+					{heading.text}
+				</a>
+			</li>
+		))
+	}
 </ul>
-
-<style>
-	.toc-list {
-		margin: 0;
-		padding: 0;
-		border-left: 1px solid var(--color-rule);
-		list-style: none;
-	}
-
-	a {
-		display: block;
-		margin-left: -1px;
-		padding: 0.3rem 0 0.3rem 0.85rem;
-		border-left: 1px solid transparent;
-		color: var(--color-text-muted);
-		font-size: 0.85rem;
-		text-decoration: none;
-		transition: color var(--duration-fast);
-	}
-
-	.nested a {
-		padding-left: 1.6rem;
-	}
-
-	a:hover {
-		border-left-color: var(--color-accent);
-		color: var(--color-text);
-	}
-</style>

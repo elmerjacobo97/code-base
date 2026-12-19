@@ -1,6 +1,6 @@
 ---
-import type { MarkdownHeading } from 'astro';
 import TextAlignStart from '@lucide/astro/icons/text-align-start';
+import type { MarkdownHeading } from 'astro';
 import { getTocHeadings } from '@/lib/toc';
 import Icon from './Icon.astro';
 import TocList from './TocList.astro';
@@ -12,29 +12,132 @@ interface Props {
 const tocHeadings = getTocHeadings(Astro.props.headings);
 ---
 
-{tocHeadings.length > 0 && (
-	<aside class="toc" aria-label="En esta página">
-		<p class="toc-title u-label">
-			<Icon icon={TextAlignStart} size={14} />
-			En esta página
-		</p>
-		<TocList headings={tocHeadings} />
-	</aside>
-)}
+{
+	
+	tocHeadings.length > 0 && (
+		<aside
+			aria-label="En esta página"
+			data-toc
+			class="sticky top-header hidden h-[calc(100vh-var(--spacing-header))] scrollbar-thin overflow-y-auto border-l border-rule py-8 pr-6 xl:block"
+		>
+			<p class="mb-4 flex items-center gap-2 pl-5 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+				<Icon icon={TextAlignStart} size={14} />
+				En esta página
+			</p>
+			<TocList headings={tocHeadings} flushBorder />
+		</aside>
+	)
+}
 
-<style>
-	.toc {
-		position: sticky;
-		top: var(--header-height);
-		max-height: calc(100vh - var(--header-height));
-		overflow-y: auto;
-		padding: 3rem 1.5rem 2rem 1rem;
+<script>
+	let tocController: AbortController | null = null;
+
+	function initTocSpy() {
+		tocController?.abort();
+
+		const lists = [...document.querySelectorAll<HTMLElement>('[data-toc-list]')];
+		if (lists.length === 0) return;
+
+		const links = lists.flatMap((list) => [
+			...list.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+		]);
+		if (links.length === 0) return;
+
+		const seen = new Set<string>();
+		const headings: HTMLElement[] = [];
+		for (const link of links) {
+			const slug = link.getAttribute('href')?.slice(1);
+			if (!slug || seen.has(slug)) continue;
+			seen.add(slug);
+			const target = document.getElementById(slug);
+			if (target) headings.push(target);
+		}
+		if (headings.length === 0) return;
+
+		tocController = new AbortController();
+		const { signal } = tocController;
+		const desktopToc = document.querySelector<HTMLElement>('[data-toc]');
+		let activeSlug = '';
+		let rafId = 0;
+
+		function getActivationOffset(): number {
+			const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
+			const localNav = document.querySelector<HTMLElement>('[data-local-nav]');
+			const localNavHeight = localNav ? localNav.getBoundingClientRect().height : 0;
+			return headerHeight + localNavHeight + 48;
+		}
+
+		function setActive(slug: string) {
+			if (slug === activeSlug) return;
+			activeSlug = slug;
+
+			for (const link of links) {
+				if (link.getAttribute('href') === `#${slug}`) {
+					link.setAttribute('aria-current', 'location');
+				} else {
+					link.removeAttribute('aria-current');
+				}
+			}
+
+			if (desktopToc) {
+				const activeLink = desktopToc.querySelector<HTMLAnchorElement>(
+					`a[href="#${CSS.escape(slug)}"]`,
+				);
+				if (activeLink) {
+					const tocRect = desktopToc.getBoundingClientRect();
+					const linkRect = activeLink.getBoundingClientRect();
+					if (linkRect.top < tocRect.top + 32 || linkRect.bottom > tocRect.bottom - 32) {
+						activeLink.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+					}
+				}
+			}
+		}
+
+		function updateActive() {
+			rafId = 0;
+			const { scrollY, innerHeight } = window;
+			const maxScroll = document.documentElement.scrollHeight - innerHeight;
+
+			if (scrollY <= 16) {
+				setActive(headings[0].id);
+				return;
+			}
+
+			if (maxScroll > 0 && scrollY >= maxScroll - 8) {
+				setActive(headings[headings.length - 1].id);
+				return;
+			}
+
+			const offset = getActivationOffset();
+			let current = headings[0].id;
+			for (const heading of headings) {
+				if (heading.getBoundingClientRect().top <= offset) {
+					current = heading.id;
+				} else {
+					break;
+				}
+			}
+			setActive(current);
+		}
+
+		function scheduleUpdate() {
+			if (!rafId) rafId = requestAnimationFrame(updateActive);
+		}
+
+		window.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
+		window.addEventListener('resize', scheduleUpdate, { passive: true, signal });
+		window.addEventListener('hashchange', scheduleUpdate, { signal });
+		signal.addEventListener('abort', () => {
+			if (rafId) cancelAnimationFrame(rafId);
+		});
+
+		updateActive();
 	}
 
-	.toc-title {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0 0 1rem;
-	}
-</style>
+	document.addEventListener('astro:before-swap', () => {
+		tocController?.abort();
+		tocController = null;
+	});
+
+	document.addEventListener('astro:page-load', initTocSpy);
+</script>

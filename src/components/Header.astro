@@ -6,61 +6,18 @@ import Search from './Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header class="header">
-	<a href="/" class="brand">
-		<Icon icon={SquareTerminal} size={22} />
-		<span>{site.title}</span>
+<header
+	class="sticky top-0 z-20 flex h-header items-center gap-4 border-b border-rule bg-canvas/85 px-gutter backdrop-blur-md"
+>
+	<a
+		href="/"
+		class="flex items-center gap-2.5 font-display text-[1.15rem] font-bold tracking-[0.02em] whitespace-nowrap text-foreground uppercase no-underline"
+	>
+		<Icon icon={SquareTerminal} size={22} class="shrink-0 text-accent" />
+		<span class="hidden sm:inline">{site.title}</span>
 	</a>
-	<div class="header-actions">
+	<div class="flex flex-1 items-center justify-end gap-2">
 		<Search />
 		<ThemeToggle />
 	</div>
 </header>
-
-<style>
-	.header {
-		position: sticky;
-		top: 0;
-		z-index: 20;
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		height: var(--header-height);
-		padding: 0 var(--gutter);
-		border-bottom: 1px solid var(--color-rule);
-		background: color-mix(in srgb, var(--color-canvas) 85%, transparent);
-		backdrop-filter: blur(12px);
-	}
-
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		color: var(--color-text);
-		font-family: var(--font-display);
-		font-size: 1.15rem;
-		font-weight: 700;
-		letter-spacing: 0.02em;
-		text-decoration: none;
-		text-transform: uppercase;
-		white-space: nowrap;
-	}
-
-	.brand :global(svg) {
-		color: var(--color-accent);
-	}
-
-	.header-actions {
-		display: flex;
-		flex: 1;
-		align-items: center;
-		justify-content: flex-end;
-		gap: 0.5rem;
-	}
-
-	@media (max-width: 40rem) {
-		.brand span {
-			display: none;
-		}
-	}
-</style>

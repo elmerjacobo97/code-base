@@ -1,7 +1,7 @@
 ---
-import type { MarkdownHeading } from 'astro';
 import ChevronRight from '@lucide/astro/icons/chevron-right';
 import TextAlignStart from '@lucide/astro/icons/text-align-start';
+import type { MarkdownHeading } from 'astro';
 import { getTocHeadings } from '@/lib/toc';
 import Icon from './Icon.astro';
 import TocList from './TocList.astro';
@@ -14,10 +14,13 @@ const tocHeadings = getTocHeadings(Astro.props.headings);
 ---
 
 <!-- Mobile/tablet bar below the header: opens the sidebar drawer and the page outline. -->
-<div class="local-nav">
+<div
+	data-local-nav
+	class="sticky top-header z-15 flex h-local-nav items-center justify-between border-b border-rule bg-canvas/92 px-gutter backdrop-blur-md lg:hidden"
+>
 	<button
 		type="button"
-		class="menu-button"
+		class="inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent py-1 text-meta text-secondary transition-colors hover:text-foreground"
 		data-menu-toggle
 		aria-expanded="false"
 		aria-controls="sidebar"
@@ -25,17 +28,23 @@ const tocHeadings = getTocHeadings(Astro.props.headings);
 		<Icon icon={TextAlignStart} size={16} />
 		Menú
 	</button>
-	{tocHeadings.length > 0 && (
-		<details class="outline" data-outline>
-			<summary>
-				En esta página
-				<Icon icon={ChevronRight} size={14} class="outline-chevron" />
-			</summary>
-			<div class="outline-panel">
-				<TocList headings={tocHeadings} />
-			</div>
-		</details>
-	)}
+	{
+		tocHeadings.length > 0 && (
+			<details class="group/outline" data-outline>
+				<summary class="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-meta text-secondary transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+					En esta página
+					<Icon
+						icon={ChevronRight}
+						size={14}
+						class="transition-transform ease-motion group-open/outline:rotate-90 motion-reduce:transition-none"
+					/>
+				</summary>
+				<div class="absolute top-[calc(100%+0.5rem)] right-gutter max-h-[60vh] w-[min(20rem,calc(100vw-2*var(--spacing-gutter)))] overflow-y-auto rounded-xl border border-rule bg-surface-inset p-4 shadow-[0_16px_48px_color-mix(in_srgb,var(--ink-950)_40%,transparent)]">
+					<TocList headings={tocHeadings} />
+				</div>
+			</details>
+		)
+	}
 </div>
 
 <script>
@@ -61,74 +70,3 @@ const tocHeadings = getTocHeadings(Astro.props.headings);
 		if (event.key === 'Escape' && document.body.hasAttribute('data-menu-open')) setMenuOpen(false);
 	});
 </script>
-
-<style>
-	.local-nav {
-		display: none;
-	}
-
-	@media (max-width: 60rem) {
-		.local-nav {
-			position: sticky;
-			top: var(--header-height);
-			z-index: 15;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			height: var(--local-nav-height);
-			padding: 0 var(--gutter);
-			border-bottom: 1px solid var(--color-rule);
-			background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
-			backdrop-filter: blur(12px);
-		}
-	}
-
-	.menu-button,
-	summary {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.25rem 0;
-		border: none;
-		background: none;
-		color: var(--color-text-secondary);
-		font: inherit;
-		font-size: var(--text-meta);
-		cursor: pointer;
-	}
-
-	.menu-button:hover,
-	summary:hover {
-		color: var(--color-text);
-	}
-
-	summary {
-		list-style: none;
-	}
-
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.outline :global(.outline-chevron) {
-		transition: transform var(--duration-fast) var(--ease-motion);
-	}
-
-	.outline[open] :global(.outline-chevron) {
-		transform: rotate(90deg);
-	}
-
-	.outline-panel {
-		position: absolute;
-		top: calc(100% + 0.5rem);
-		right: var(--gutter);
-		width: min(20rem, calc(100vw - 2 * var(--gutter)));
-		max-height: 60vh;
-		overflow-y: auto;
-		padding: 1rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface-inset);
-		box-shadow: 0 16px 48px color-mix(in srgb, var(--ink-950) 40%, transparent);
-	}
-</style>

@@ -4,9 +4,14 @@ import Sun from '@lucide/astro/icons/sun';
 import Icon from './Icon.astro';
 ---
 
-<button type="button" class="control" data-theme-toggle aria-label="Cambiar tema claro/oscuro">
-	<Icon icon={Sun} class="icon-sun" />
-	<Icon icon={Moon} class="icon-moon" />
+<button
+	type="button"
+	class="grid size-9 cursor-pointer place-items-center rounded-lg border border-rule bg-surface-inset text-secondary transition-colors hover:border-rule-strong hover:text-foreground"
+	data-theme-toggle
+	aria-label="Cambiar tema claro/oscuro"
+>
+	<Icon icon={Sun} class="light:hidden" />
+	<Icon icon={Moon} class="hidden light:block" />
 </button>
 
 <script>
@@ -18,30 +23,3 @@ import Icon from './Icon.astro';
 		localStorage.setItem('theme', nextTheme);
 	});
 </script>
-
-<style>
-	.control {
-		display: grid;
-		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface-inset);
-		color: var(--color-text-secondary);
-		cursor: pointer;
-		transition:
-			color var(--duration-fast),
-			border-color var(--duration-fast);
-	}
-
-	.control:hover {
-		border-color: var(--color-rule-strong);
-		color: var(--color-text);
-	}
-
-	:global([data-theme='dark']) .control :global(.icon-moon),
-	:global([data-theme='light']) .control :global(.icon-sun) {
-		display: none;
-	}
-</style>

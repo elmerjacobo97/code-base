@@ -7,71 +7,40 @@ import Icon from './Icon.astro';
 interface Props {
 	previous?: NavLink;
 	next?: NavLink;
+	compact?: boolean;
 }
 
-const { previous, next } = Astro.props;
+const { previous, next, compact = false } = Astro.props;
+
+const cardClasses =
+	'sheen flex flex-col gap-1.5 rounded-2xl border border-rule bg-surface-inset p-5 no-underline transition-colors hover:border-rule-strong';
 ---
 
-<nav class="page-navigation" aria-label="Navegación entre notas">
-	{previous && (
-		<a href={previous.href} rel="prev" class="sheen">
-			<span class="u-label">
-				<Icon icon={ArrowLeft} size={14} /> Anterior
-			</span>
-			<span class="title">{previous.label}</span>
-		</a>
-	)}
-	{next && (
-		<a href={next.href} rel="next" class="next sheen">
-			<span class="u-label">
-				Siguiente <Icon icon={ArrowRight} size={14} />
-			</span>
-			<span class="title">{next.label}</span>
-		</a>
-	)}
+<nav
+	class:list={[
+		'grid max-w-content grid-cols-2 gap-4 border-t border-rule pt-8',
+		compact ? 'mt-4' : 'mt-20',
+	]}
+	aria-label="Navegación entre notas"
+>
+	{
+		previous && (
+			<a href={previous.href} rel="prev" class={cardClasses}>
+				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+					<Icon icon={ArrowLeft} size={14} /> Anterior
+				</span>
+				<span class="font-bold text-foreground">{previous.label}</span>
+			</a>
+		)
+	}
+	{
+		next && (
+			<a href={next.href} rel="next" class:list={[cardClasses, 'col-start-2 items-end text-right']}>
+				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+					Siguiente <Icon icon={ArrowRight} size={14} />
+				</span>
+				<span class="font-bold text-foreground">{next.label}</span>
+			</a>
+		)
+	}
 </nav>
-
-<style>
-	.page-navigation {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1rem;
-		max-width: var(--content-width);
-		margin-top: 5rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--color-rule);
-	}
-
-	a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		padding: 1.25rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-2xl);
-		background: var(--color-surface-inset);
-		text-decoration: none;
-		transition: border-color var(--duration-fast);
-	}
-
-	a:hover {
-		border-color: var(--color-rule-strong);
-	}
-
-	.u-label {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.next {
-		grid-column: 2;
-		align-items: flex-end;
-		text-align: right;
-	}
-
-	.title {
-		color: var(--color-text);
-		font-weight: 700;
-	}
-</style>

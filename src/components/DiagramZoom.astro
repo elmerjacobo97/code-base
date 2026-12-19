@@ -5,34 +5,50 @@ import X from '@lucide/astro/icons/x';
 import ZoomIn from '@lucide/astro/icons/zoom-in';
 import ZoomOut from '@lucide/astro/icons/zoom-out';
 import Icon from './Icon.astro';
+
+const controlButtonClasses =
+	'grid size-8 cursor-pointer place-items-center rounded-md border border-rule bg-surface-inset text-secondary transition-[border-color,color,opacity] not-disabled:hover:border-rule-strong not-disabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-35';
 ---
 
 <!-- Cloned into every Mermaid diagram on page load (Markdown output cannot hold components). -->
 <template id="diagram-expand-template">
-	<button type="button" class="diagram-expand" data-diagram-expand aria-label="Ampliar diagrama">
+	<button
+		type="button"
+		class="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-md border border-rule bg-surface-inset text-secondary opacity-0 transition-[opacity,color,border-color] group-hover/diagram:opacity-100 hover:border-rule-strong hover:text-accent focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+		data-diagram-expand
+		aria-label="Ampliar diagrama"
+	>
 		<Icon icon={Maximize2} size={15} />
 	</button>
 </template>
 
-<dialog class="diagram-dialog" data-diagram-dialog aria-label="Vista ampliada del diagrama">
-	<div class="diagram-dialog-bar">
-		<span class="u-label">Diagrama</span>
-		<div class="diagram-controls" role="toolbar" aria-label="Controles de zoom">
+<dialog
+	class="m-auto h-[min(86dvh,56rem)] max-h-[90dvh] w-[min(92vw,72rem)] max-w-none overflow-hidden overscroll-contain rounded-2xl border border-rule-strong bg-surface-inset p-0 text-foreground backdrop:bg-canvas/82 backdrop:backdrop-blur-[6px] open:flex open:flex-col"
+	data-diagram-dialog
+	aria-label="Vista ampliada del diagrama"
+>
+	<div class="flex shrink-0 items-center justify-between gap-4 border-b border-rule bg-surface px-4.5 py-3">
+		<span class="text-micro leading-[1.35] tracking-micro text-muted uppercase">Diagrama</span>
+		<div class="inline-flex items-center gap-1.5" role="toolbar" aria-label="Controles de zoom">
 			<button
 				type="button"
-				class="diagram-btn"
+				class={controlButtonClasses}
 				data-zoom-out
 				aria-label="Alejar (-)"
 				title="Alejar (-)"
 			>
 				<Icon icon={ZoomOut} size={15} />
 			</button>
-			<span class="diagram-zoom-level" data-zoom-level aria-live="polite">
+			<span
+				class="min-w-13 text-center font-mono text-micro text-secondary tabular-nums"
+				data-zoom-level
+				aria-live="polite"
+			>
 				100%
 			</span>
 			<button
 				type="button"
-				class="diagram-btn"
+				class={controlButtonClasses}
 				data-zoom-in
 				aria-label="Acercar (+)"
 				title="Acercar (+)"
@@ -41,17 +57,17 @@ import Icon from './Icon.astro';
 			</button>
 			<button
 				type="button"
-				class="diagram-btn"
+				class={controlButtonClasses}
 				data-zoom-reset
 				aria-label="Restablecer vista (0)"
 				title="Restablecer (0)"
 			>
 				<Icon icon={RotateCcw} size={15} />
 			</button>
-			<span class="diagram-divider" aria-hidden="true"></span>
+			<span class="mx-1 h-5 w-px bg-rule" aria-hidden="true"></span>
 			<button
 				type="button"
-				class="diagram-btn"
+				class={controlButtonClasses}
 				data-diagram-close
 				aria-label="Cerrar diagrama (Esc)"
 				title="Cerrar (Esc)"
@@ -60,8 +76,15 @@ import Icon from './Icon.astro';
 			</button>
 		</div>
 	</div>
-	<div class="diagram-stage" data-diagram-stage>
-		<div class="diagram-canvas" data-diagram-canvas></div>
+	<div
+		class="grid min-h-0 flex-1 cursor-grab touch-none place-items-center overflow-hidden overscroll-contain select-none data-[dragging=true]:cursor-grabbing"
+		data-diagram-stage
+	>
+		<div
+			class="grid origin-center place-items-center will-change-transform [&_svg]:pointer-events-none [&_svg]:block [&_svg]:h-auto [&_svg]:max-h-[74dvh]"
+			data-diagram-canvas
+		>
+		</div>
 	</div>
 </dialog>
 
@@ -140,9 +163,10 @@ import Icon from './Icon.astro';
 		if (!template) return;
 
 		for (const pre of document.querySelectorAll<HTMLPreElement>(diagramSelector)) {
-			if (pre.parentElement?.classList.contains('diagram-block')) continue;
+			if (pre.parentElement?.hasAttribute('data-diagram-block')) continue;
 			const wrapper = document.createElement('div');
-			wrapper.className = 'diagram-block';
+			wrapper.dataset.diagramBlock = '';
+			wrapper.className = 'group/diagram relative';
 			pre.replaceWith(wrapper);
 			wrapper.append(pre, template.content.cloneNode(true));
 		}
@@ -326,164 +350,3 @@ import Icon from './Icon.astro';
 		}
 	});
 </script>
-
-<style is:global>
-	.diagram-block {
-		position: relative;
-	}
-
-	.diagram-expand {
-		position: absolute;
-		top: 0.75rem;
-		right: 0.75rem;
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-md);
-		background: var(--color-surface-inset);
-		color: var(--color-text-secondary);
-		cursor: pointer;
-		opacity: 0;
-		transition:
-			opacity var(--duration-fast),
-			color var(--duration-fast),
-			border-color var(--duration-fast);
-	}
-
-	.diagram-block:hover .diagram-expand,
-	.diagram-expand:focus-visible {
-		opacity: 1;
-	}
-
-	.diagram-expand:hover {
-		border-color: var(--color-rule-strong);
-		color: var(--color-accent);
-	}
-
-	@media (hover: none) {
-		.diagram-expand {
-			opacity: 1;
-		}
-	}
-
-	html:has(.diagram-dialog[open]) {
-		overflow: hidden;
-		overscroll-behavior: none;
-	}
-
-	.diagram-dialog {
-		width: min(92vw, 72rem);
-		height: min(86dvh, 56rem);
-		max-width: none;
-		max-height: 90dvh;
-		margin: auto;
-		padding: 0;
-		overflow: hidden;
-		overscroll-behavior: contain;
-		border: 1px solid var(--color-rule-strong);
-		border-radius: var(--radius-2xl);
-		background: var(--color-surface-inset);
-		color: var(--color-text);
-	}
-
-	.diagram-dialog[open] {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.diagram-dialog::backdrop {
-		background: color-mix(in srgb, var(--color-canvas) 82%, transparent);
-		backdrop-filter: blur(6px);
-	}
-
-	.diagram-dialog-bar {
-		flex-shrink: 0;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.75rem 1.15rem;
-		border-bottom: 1px solid var(--color-rule);
-		background: var(--color-surface);
-	}
-
-	.diagram-controls {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.diagram-zoom-level {
-		min-width: 3.25rem;
-		color: var(--color-text-secondary);
-		font-family: var(--font-mono);
-		font-size: var(--text-micro);
-		text-align: center;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.diagram-divider {
-		width: 1px;
-		height: 1.25rem;
-		margin-inline: 0.25rem;
-		background: var(--color-rule);
-	}
-
-	.diagram-btn {
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-md);
-		background: var(--color-surface-inset);
-		color: var(--color-text-secondary);
-		cursor: pointer;
-		transition:
-			border-color var(--duration-fast),
-			color var(--duration-fast),
-			opacity var(--duration-fast);
-	}
-
-	.diagram-btn:hover:not(:disabled) {
-		border-color: var(--color-rule-strong);
-		color: var(--color-accent);
-	}
-
-	.diagram-btn:disabled {
-		opacity: 0.35;
-		cursor: not-allowed;
-	}
-
-	.diagram-stage {
-		flex: 1;
-		min-height: 0;
-		display: grid;
-		place-items: center;
-		overflow: hidden;
-		overscroll-behavior: contain;
-		touch-action: none;
-		user-select: none;
-		cursor: grab;
-	}
-
-	.diagram-stage[data-dragging='true'] {
-		cursor: grabbing;
-	}
-
-	.diagram-canvas {
-		display: grid;
-		place-items: center;
-		transform-origin: center center;
-		will-change: transform;
-	}
-
-	.diagram-canvas svg {
-		display: block;
-		height: auto;
-		max-height: 74dvh;
-		pointer-events: none;
-	}
-</style>

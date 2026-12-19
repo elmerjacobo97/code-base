@@ -6,9 +6,14 @@ import Icon from './Icon.astro';
 
 <!-- Cloned into every highlighted code block on page load (Markdown output cannot hold components). -->
 <template id="code-copy-template">
-	<button type="button" class="code-copy" data-code-copy aria-label="Copiar código">
-		<Icon icon={Copy} size={16} class="icon-copy" />
-		<Icon icon={Check} size={16} class="icon-check" />
+	<button
+		type="button"
+		class="group/copy absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-md border border-rule bg-surface-inset text-secondary opacity-0 transition-[opacity,color,border-color] group-hover/code:opacity-100 hover:border-rule-strong hover:text-foreground focus-visible:opacity-100 data-copied:text-success data-copied:opacity-100 [@media(hover:none)]:opacity-100"
+		data-code-copy
+		aria-label="Copiar código"
+	>
+		<Icon icon={Copy} size={16} class="group-data-copied/copy:hidden" />
+		<Icon icon={Check} size={16} class="hidden group-data-copied/copy:block" />
 	</button>
 </template>
 
@@ -22,9 +27,10 @@ import Icon from './Icon.astro';
 		if (!template) return;
 
 		for (const pre of document.querySelectorAll<HTMLPreElement>(codeBlockSelector)) {
-			if (pre.parentElement?.classList.contains('code-block')) continue;
+			if (pre.parentElement?.hasAttribute('data-code-block')) continue;
 			const wrapper = document.createElement('div');
-			wrapper.className = 'code-block';
+			wrapper.dataset.codeBlock = '';
+			wrapper.className = 'group/code relative';
 			pre.replaceWith(wrapper);
 			wrapper.append(pre, template.content.cloneNode(true));
 		}
@@ -54,59 +60,3 @@ import Icon from './Icon.astro';
 		if (button) copyCode(button);
 	});
 </script>
-
-<style is:global>
-	.code-block {
-		position: relative;
-	}
-
-	.code-copy {
-		position: absolute;
-		top: 0.75rem;
-		right: 0.75rem;
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-md);
-		background: var(--color-surface-inset);
-		color: var(--color-text-secondary);
-		cursor: pointer;
-		opacity: 0;
-		transition:
-			opacity var(--duration-fast),
-			color var(--duration-fast),
-			border-color var(--duration-fast);
-	}
-
-	.code-block:hover .code-copy,
-	.code-copy:focus-visible,
-	.code-copy[data-copied] {
-		opacity: 1;
-	}
-
-	.code-copy:hover {
-		border-color: var(--color-rule-strong);
-		color: var(--color-text);
-	}
-
-	.code-copy[data-copied] {
-		color: var(--color-success);
-	}
-
-	.code-copy .icon-check,
-	.code-copy[data-copied] .icon-copy {
-		display: none;
-	}
-
-	.code-copy[data-copied] .icon-check {
-		display: block;
-	}
-
-	@media (hover: none) {
-		.code-copy {
-			opacity: 1;
-		}
-	}
-</style>

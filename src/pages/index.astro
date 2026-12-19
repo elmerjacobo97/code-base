@@ -4,10 +4,10 @@ import Bot from '@lucide/astro/icons/bot';
 import CircleCheck from '@lucide/astro/icons/circle-check';
 import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
 import Workflow from '@lucide/astro/icons/workflow';
-import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Icon from '@/components/Icon.astro';
 import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildHomeSections } from '@/lib/navigation';
 import { getNotes } from '@/lib/notes';
 import { websiteJsonLd } from '@/lib/seo';
@@ -46,455 +46,158 @@ const noteCountLabel = (count: number) =>
 <BaseLayout jsonLd={websiteJsonLd()}>
 	<Header />
 	<main>
-		<section class="hero ambient">
-			<div class="page hero-grid">
-				<div class="hero-copy">
-					<h1>{site.title}</h1>
-					<p class="tagline">{site.tagline}</p>
+		<section
+			class="border-b border-rule ambient pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.25rem)]"
+		>
+			<div
+				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-8 px-gutter lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+			>
+				<div>
+					<h1 class="text-display leading-[0.98] font-bold tracking-[-0.025em] uppercase">
+						{site.title}
+					</h1>
+					<p class="mt-4 max-w-[38ch] text-lead leading-normal text-secondary">
+						{site.tagline}
+					</p>
 				</div>
-				<dl class="stats" aria-label="Resumen del manual">
-					<div class="stat">
-						<dt>Secciones</dt>
-						<dd>{sections.length}</dd>
+				<dl
+					class="grid w-full grid-cols-3 gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:w-fit sm:grid-cols-[repeat(3,minmax(6.25rem,auto))]"
+					aria-label="Resumen del manual"
+				>
+					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
+						<dt class="text-micro tracking-micro text-muted uppercase">Secciones</dt>
+						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
+							{sections.length}
+						</dd>
 					</div>
-					<div class="stat">
-						<dt>Notas</dt>
-						<dd>{totalNotes}</dd>
+					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
+						<dt class="text-micro tracking-micro text-muted uppercase">Notas</dt>
+						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
+							{totalNotes}
+						</dd>
 					</div>
-					<div class="stat">
-						<dt>Versión</dt>
-						<dd>v{site.version}</dd>
+					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
+						<dt class="text-micro tracking-micro text-muted uppercase">Versión</dt>
+						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
+							v{site.version}
+						</dd>
 					</div>
 				</dl>
 			</div>
 		</section>
 
-		<section class="page block" id="secciones" aria-labelledby="sections-heading">
-			<header class="block-header">
-				<h2 id="sections-heading">Secciones</h2>
-				<p class="block-lead">Explora por tema o salta directo a un bloque.</p>
+		<section
+			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)]"
+			id="secciones"
+			aria-labelledby="sections-heading"
+		>
+			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+				<h2 id="sections-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+					Secciones
+				</h2>
+				<p class="text-[0.95rem] text-muted">Explora por tema o salta directo a un bloque.</p>
 			</header>
-			<div class="sections-grid">
-				{sections.map((section) => (
-					<article class="section-card sheen">
-						<a class="section-main" href={section.href}>
-							<div class="section-top">
-								<span class="icon-well">
-									<Icon icon={section.icon} size={20} />
-								</span>
-								<span class="count-badge">{noteCountLabel(section.noteCount)}</span>
-								<Icon icon={ArrowUpRight} size={18} class="section-arrow" />
-							</div>
-							<h3 class="section-title">{section.label}</h3>
-							<p class="section-body">{section.description}</p>
-						</a>
-						{section.highlights.length > 0 && (
-							<ul class="section-links" aria-label={`Temas en ${section.label}`}>
-								{section.highlights.map((item) => (
-									<li>
-										<a href={item.href}>{item.label}</a>
-									</li>
-								))}
-							</ul>
-						)}
-					</article>
-				))}
+			<div class="grid grid-cols-1 gap-4.5 md:grid-cols-2">
+				{
+					sections.map((section) => (
+						<article class="sheen flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong">
+							<a
+								class="group flex flex-1 flex-col gap-2.75 px-6 pt-6 pb-5.5 text-foreground no-underline transition-colors hover:bg-surface"
+								href={section.href}
+							>
+								<div class="mb-1 flex items-center gap-3">
+									<span class="grid size-10 shrink-0 place-items-center rounded-xl border border-rule bg-surface-raised text-accent">
+										<Icon icon={section.icon} size={20} />
+									</span>
+									<span class="rounded-md border border-rule bg-surface px-2.25 py-0.75 font-mono text-micro tracking-[0.04em] text-muted tabular-nums">
+										{noteCountLabel(section.noteCount)}
+									</span>
+									<Icon
+										icon={ArrowUpRight}
+										size={18}
+										class="ml-auto text-muted transition-[color,translate] ease-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
+									/>
+								</div>
+								<h3 class="text-h3 leading-[1.24] font-bold tracking-[-0.015em]">
+									{section.label}
+								</h3>
+								<p class="text-[0.95rem] leading-[1.55] text-muted">{section.description}</p>
+							</a>
+							{section.highlights.length > 0 && (
+								<ul
+									class="flex flex-wrap gap-1.75 border-t border-rule px-6 pt-3.5 pb-4.5"
+									aria-label={`Temas en ${section.label}`}
+								>
+									{section.highlights.map((item) => (
+										<li>
+											<a
+												href={item.href}
+												class="inline-flex items-center rounded-lg border border-rule bg-canvas px-2.5 py-1.25 text-meta text-secondary no-underline transition-colors hover:border-rule-strong hover:bg-surface-raised hover:text-accent"
+											>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</article>
+					))
+				}
 			</div>
 		</section>
 
-		<section class="page block" aria-labelledby="anatomy-heading">
-			<header class="block-header">
-				<h2 id="anatomy-heading">Estructura de cada nota</h2>
-				<p class="block-lead">
+		<section
+			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)] pb-[clamp(4rem,7vw,5.5rem)]"
+			aria-labelledby="anatomy-heading"
+		>
+			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+				<h2 id="anatomy-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+					Estructura de cada nota
+				</h2>
+				<p class="text-[0.95rem] text-muted">
 					Todas las notas siguen el mismo formato para leer rápido y revisar código con criterio.
 				</p>
 			</header>
-			<ol class="anatomy-strip">
-				{notePillars.map((pillar) => (
-					<li class="anatomy-item">
-						<span class="anatomy-icon">
-							<Icon icon={pillar.icon} size={18} />
-						</span>
-						<h3>{pillar.title}</h3>
-						<p>{pillar.body}</p>
-					</li>
-				))}
+			<ol
+				class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4"
+			>
+				{
+					notePillars.map((pillar) => (
+						<li class="flex flex-col gap-2.25 bg-surface-inset px-6 py-5.5">
+							<span class="mb-1 inline-flex text-accent">
+								<Icon icon={pillar.icon} size={18} />
+							</span>
+							<h3 class="text-base leading-[1.3] font-bold">{pillar.title}</h3>
+							<p class="text-[0.9rem] leading-[1.55] text-muted">{pillar.body}</p>
+						</li>
+					))
+				}
 			</ol>
 		</section>
 	</main>
 
-	<footer class="home-footer">
-		<div class="page footer-inner">
-			<p class="footer-meta">
+	<footer class="border-t border-rule py-6">
+		<div
+			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
+		>
+			<p class="inline-flex items-center gap-2.25">
 				{site.title}
 				<span aria-hidden="true">/</span>
-				<code>v{site.version}</code>
+				<code class="text-secondary">v{site.version}</code>
 			</p>
-			<nav class="footer-links" aria-label="Enlaces del manual">
-				<a href="/guia/como-usar-este-manual/">Guía</a>
-				<a href={site.author.url} target="_blank" rel="noreferrer">
+			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">
+				<a href="/guia/como-usar-este-manual/" class="no-underline transition-colors hover:text-accent">
+					Guía
+				</a>
+				<a
+					href={site.author.url}
+					target="_blank"
+					rel="noreferrer"
+					class="no-underline transition-colors hover:text-accent"
+				>
 					{site.author.name}
 				</a>
 			</nav>
 		</div>
 	</footer>
 </BaseLayout>
-
-<style>
-	.page {
-		max-width: var(--page-width);
-		margin-inline: auto;
-		padding-inline: var(--gutter);
-	}
-
-	/* ── HERO ─────────────────────────────────────────────────────────────── */
-
-	.hero {
-		padding-block: clamp(3rem, 7vw, 5.25rem) clamp(2.75rem, 6vw, 4.25rem);
-		border-bottom: 1px solid var(--color-rule);
-	}
-
-	.hero-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: end;
-		gap: 2rem 3rem;
-	}
-
-	h1 {
-		margin: 0;
-		font-size: var(--text-display);
-		font-weight: 700;
-		line-height: 0.98;
-		letter-spacing: -0.025em;
-		text-transform: uppercase;
-	}
-
-	.tagline {
-		max-width: 38ch;
-		margin: 1rem 0 0;
-		color: var(--color-text-secondary);
-		font-size: var(--text-lead);
-		line-height: 1.5;
-	}
-
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(6.25rem, auto));
-		margin: 0;
-		overflow: hidden;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-xl);
-		background: var(--color-rule);
-		gap: 1px;
-	}
-
-	.stat {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		padding: 0.9rem 1.15rem;
-		background: var(--color-surface-inset);
-	}
-
-	.stat dt {
-		color: var(--color-text-muted);
-		font-size: var(--text-micro);
-		letter-spacing: var(--tracking-micro);
-		text-transform: uppercase;
-	}
-
-	.stat dd {
-		margin: 0;
-		color: var(--color-text);
-		font-family: var(--font-mono);
-		font-size: 1.1rem;
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-	}
-
-	/* ── BLOCKS ───────────────────────────────────────────────────────────── */
-
-	.block {
-		padding-block: clamp(3.25rem, 6.5vw, 4.75rem) 0;
-	}
-
-	.block:last-of-type {
-		padding-bottom: clamp(4rem, 7vw, 5.5rem);
-	}
-
-	.block-header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.5rem 2rem;
-		margin-bottom: 1.75rem;
-	}
-
-	h2 {
-		margin: 0;
-		font-size: var(--text-h2);
-		font-weight: 700;
-		line-height: 1.12;
-		letter-spacing: -0.02em;
-	}
-
-	.block-lead {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.95rem;
-	}
-
-	/* ── SECTIONS GRID (2-COLUMN TOPIC PANELS) ────────────────────────────── */
-
-	.sections-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.125rem;
-	}
-
-	.section-card {
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-2xl);
-		background: var(--color-surface-inset);
-		transition:
-			border-color var(--duration-fast),
-			background-color var(--duration-fast);
-	}
-
-	.section-card:hover {
-		border-color: var(--color-rule-strong);
-	}
-
-	.section-main {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		gap: 0.7rem;
-		padding: 1.5rem 1.5rem 1.35rem;
-		color: var(--color-text);
-		text-decoration: none;
-		transition: background-color var(--duration-fast);
-	}
-
-	.section-main:hover {
-		background: var(--color-surface);
-	}
-
-	.section-top {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: 0.25rem;
-	}
-
-	.icon-well {
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface-raised);
-		color: var(--color-accent);
-	}
-
-	.count-badge {
-		padding: 0.2rem 0.55rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-md);
-		background: var(--color-surface);
-		color: var(--color-text-muted);
-		font-family: var(--font-mono);
-		font-size: var(--text-micro);
-		letter-spacing: 0.04em;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.section-top :global(.section-arrow) {
-		margin-left: auto;
-		color: var(--color-text-muted);
-		transition:
-			color var(--duration-fast),
-			transform var(--duration-fast) var(--ease-motion);
-	}
-
-	.section-main:hover :global(.section-arrow) {
-		color: var(--color-accent);
-		transform: translate(2px, -2px);
-	}
-
-	.section-title {
-		margin: 0;
-		font-size: var(--text-h3);
-		font-weight: 700;
-		line-height: 1.24;
-		letter-spacing: -0.015em;
-	}
-
-	.section-body {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.95rem;
-		line-height: 1.55;
-	}
-
-	.section-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-		margin: 0;
-		padding: 0.9rem 1.5rem 1.15rem;
-		border-top: 1px solid var(--color-rule);
-		list-style: none;
-	}
-
-	.section-links a {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.3rem 0.65rem;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-lg);
-		background: var(--color-canvas);
-		color: var(--color-text-secondary);
-		font-size: var(--text-meta);
-		text-decoration: none;
-		transition:
-			border-color var(--duration-fast),
-			color var(--duration-fast),
-			background-color var(--duration-fast);
-	}
-
-	.section-links a:hover {
-		border-color: var(--color-rule-strong);
-		background: var(--color-surface-raised);
-		color: var(--color-accent);
-	}
-
-	/* ── ANATOMY STRIP (UNIFIED HAIRLINE-DIVIDED ROW) ─────────────────────── */
-
-	.anatomy-strip {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1px;
-		margin: 0;
-		padding: 0;
-		overflow: hidden;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-2xl);
-		background: var(--color-rule);
-		list-style: none;
-	}
-
-	.anatomy-item {
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-		padding: 1.4rem 1.5rem;
-		background: var(--color-surface-inset);
-	}
-
-	.anatomy-icon {
-		display: inline-flex;
-		color: var(--color-accent);
-		margin-bottom: 0.25rem;
-	}
-
-	.anatomy-item h3 {
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 700;
-		line-height: 1.3;
-	}
-
-	.anatomy-item p {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.9rem;
-		line-height: 1.55;
-	}
-
-	/* ── FOOTER ───────────────────────────────────────────────────────────── */
-
-	.home-footer {
-		border-top: 1px solid var(--color-rule);
-		padding-block: 1.5rem;
-	}
-
-	.footer-inner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1.5rem;
-		color: var(--color-text-muted);
-		font-size: var(--text-micro);
-		letter-spacing: var(--tracking-meta);
-		text-transform: uppercase;
-	}
-
-	.footer-meta {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		margin: 0;
-	}
-
-	.footer-meta code {
-		color: var(--color-text-secondary);
-		font-size: inherit;
-	}
-
-	.footer-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-	}
-
-	.footer-links a {
-		text-decoration: none;
-		transition: color var(--duration-fast);
-	}
-
-	.footer-links a:hover {
-		color: var(--color-accent);
-	}
-
-	/* ── RESPONSIVE ───────────────────────────────────────────────────────── */
-
-	@media (max-width: 60rem) {
-		.hero-grid {
-			grid-template-columns: minmax(0, 1fr);
-			align-items: start;
-		}
-
-		.stats {
-			width: fit-content;
-		}
-
-		.anatomy-strip {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 48rem) {
-		.sections-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 34rem) {
-		.stats {
-			width: 100%;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.anatomy-strip {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-</style>

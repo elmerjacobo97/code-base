@@ -14,25 +14,43 @@ interface Props {
 const { groups, currentHref } = Astro.props;
 ---
 
-<nav id="sidebar" class="sidebar" aria-label="Contenido" data-sidebar transition:persist="sidebar">
-	<div class="drawer-header">
-		<span class="u-label">Contenido</span>
-		<button type="button" class="drawer-close" data-menu-close aria-label="Cerrar menú">
+<nav
+	id="sidebar"
+	aria-label="Contenido"
+	data-sidebar
+	transition:persist="sidebar"
+	class="invisible fixed inset-y-0 left-0 z-40 flex h-dvh w-[min(var(--spacing-sidebar),85vw)] -translate-x-full flex-col border-r border-rule bg-surface-inset transition-[translate,visibility] [transition-delay:0s,300ms] duration-300 ease-motion in-data-menu-open:visible in-data-menu-open:translate-x-0 in-data-menu-open:[transition-delay:0s] lg:visible lg:sticky lg:top-header lg:z-auto lg:h-[calc(100vh-var(--spacing-header))] lg:w-auto lg:translate-x-0 lg:transition-none"
+>
+	<div
+		class="flex h-header shrink-0 items-center justify-between border-b border-rule bg-surface-inset px-8 lg:hidden"
+	>
+		<span class="text-micro leading-[1.35] tracking-micro text-muted uppercase">Contenido</span>
+		<button
+			type="button"
+			class="grid size-9 cursor-pointer place-items-center rounded-lg border border-rule bg-transparent text-muted transition-colors hover:border-rule-strong hover:text-foreground"
+			data-menu-close
+			aria-label="Cerrar menú"
+		>
 			<Icon icon={X} />
 		</button>
 	</div>
-	<div class="sidebar-body" data-sidebar-scroll>
-		{groups.map((group) => (
-			<SidebarGroup group={group} currentHref={currentHref} />
-		))}
+	<div class="min-h-0 flex-1 scrollbar-thin overflow-y-auto px-8 pt-3 pb-12 lg:pt-6" data-sidebar-scroll>
+		{groups.map((group) => <SidebarGroup group={group} currentHref={currentHref} />)}
 	</div>
-	<footer class="sidebar-footer">
-		<span class="version">
+	<footer
+		class="flex shrink-0 items-center border-t border-rule px-8 py-3.5 text-micro tracking-meta text-muted uppercase"
+	>
+		<span class="inline-flex items-center gap-1.5">
 			<Icon icon={Tag} size={12} />v{site.version}
 		</span>
 	</footer>
 </nav>
-<div class="scrim" data-menu-close aria-hidden="true"></div>
+<div
+	class="pointer-events-none fixed inset-0 z-35 bg-[color-mix(in_srgb,var(--ink-950)_60%,transparent)] opacity-0 transition-opacity duration-300 ease-motion in-data-menu-open:pointer-events-auto in-data-menu-open:opacity-100 lg:hidden"
+	data-menu-close
+	aria-hidden="true"
+>
+</div>
 
 <script>
 	// The sidebar persists across navigations (keeps open groups). Astro only keeps its
@@ -81,11 +99,11 @@ const { groups, currentHref } = Astro.props;
 			return;
 		}
 
-		const nextGroup = activeLink.closest<HTMLDetailsElement>('details.group');
+		const nextGroup = activeLink.closest<HTMLDetailsElement>('details[data-sidebar-group]');
 		if (nextGroup) {
 			if (activeGroup && activeGroup !== nextGroup) {
 				document
-					.querySelectorAll<HTMLDetailsElement>('[data-sidebar] details.group')
+					.querySelectorAll<HTMLDetailsElement>('[data-sidebar] details[data-sidebar-group]')
 					.forEach((group) => {
 						group.open = group === nextGroup;
 					});
@@ -101,116 +119,3 @@ const { groups, currentHref } = Astro.props;
 		}
 	});
 </script>
-
-<style>
-	.sidebar {
-		position: sticky;
-		top: var(--header-height);
-		display: flex;
-		flex-direction: column;
-		height: calc(100vh - var(--header-height));
-		border-right: 1px solid var(--color-rule);
-		background: var(--color-surface-inset);
-	}
-
-	.sidebar-body {
-		flex: 1;
-		min-height: 0;
-		overflow-y: auto;
-		padding: 1.5rem 2rem 3rem;
-		scrollbar-width: thin;
-		scrollbar-color: var(--color-rule-strong) transparent;
-	}
-
-	.sidebar-footer {
-		flex-shrink: 0;
-		display: flex;
-		align-items: center;
-		padding: 0.85rem 2rem;
-		border-top: 1px solid var(--color-rule);
-		color: var(--color-text-muted);
-		font-size: var(--text-micro);
-		letter-spacing: var(--tracking-meta);
-		text-transform: uppercase;
-	}
-
-	.version {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.drawer-header,
-	.scrim {
-		display: none;
-	}
-
-	/* Below 60rem the sidebar becomes a drawer over the page (Vue docs pattern). */
-	@media (max-width: 60rem) {
-		.sidebar {
-			position: fixed;
-			inset: 0 auto 0 0;
-			z-index: 40;
-			width: min(var(--sidebar-width), 85vw);
-			height: 100dvh;
-			transform: translateX(-100%);
-			visibility: hidden;
-			transition:
-				transform 300ms var(--ease-motion),
-				visibility 0s 300ms;
-		}
-
-		.drawer-header {
-			flex-shrink: 0;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			height: var(--header-height);
-			padding: 0 2rem;
-			border-bottom: 1px solid var(--color-rule);
-			background: var(--color-surface-inset);
-		}
-
-		.sidebar-body {
-			padding-top: 0.75rem;
-		}
-
-		.drawer-close {
-			display: grid;
-			place-items: center;
-			width: 2.25rem;
-			height: 2.25rem;
-			border: 1px solid var(--color-rule);
-			border-radius: var(--radius-lg);
-			background: none;
-			color: var(--color-text-muted);
-			cursor: pointer;
-		}
-
-		.scrim {
-			position: fixed;
-			inset: 0;
-			z-index: 35;
-			display: block;
-			background: color-mix(in srgb, var(--ink-950) 60%, transparent);
-			opacity: 0;
-			pointer-events: none;
-			transition: opacity 300ms var(--ease-motion);
-		}
-
-		:global(body[data-menu-open]) {
-			overflow: hidden;
-		}
-
-		:global(body[data-menu-open]) .sidebar {
-			transform: none;
-			visibility: visible;
-			transition: transform 300ms var(--ease-motion);
-		}
-
-		:global(body[data-menu-open]) .scrim {
-			opacity: 1;
-			pointer-events: auto;
-		}
-	}
-</style>

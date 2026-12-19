@@ -1,17 +1,20 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import SeoHead, { type SeoProps } from '@/components/SeoHead.astro';
+import ThemeInit from '@/components/ThemeInit.astro';
+import { site } from '@/config/site';
 import monoFontUrl from '@/fonts/geist-mono/GeistMonoVF.woff2?url';
 import pixelFontUrl from '@/fonts/geist-pixel/GeistPixelVF.woff2?url';
-import ThemeInit from '@/components/ThemeInit.astro';
-import SeoHead, { type SeoProps } from '@/components/SeoHead.astro';
-import { site } from '@/config/site';
 
 type Props = SeoProps;
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html
+	lang={site.lang}
+	class="scroll-pt-[calc(var(--spacing-header)+var(--spacing-local-nav)+1rem)] bg-canvas antialiased has-[[data-diagram-dialog][open]]:overflow-hidden has-[[data-diagram-dialog][open]]:overscroll-none has-[[data-search-dialog][open]]:overflow-hidden has-[[data-search-dialog][open]]:overscroll-none lg:scroll-pt-[calc(var(--spacing-header)+1.5rem)]"
+>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +25,9 @@ type Props = SeoProps;
 		<ThemeInit />
 		<ClientRouter />
 	</head>
-	<body>
+	<body
+		class="m-0 font-sans text-body leading-[1.65] text-foreground caret-accent data-menu-open:max-lg:overflow-hidden"
+	>
 		<slot />
 	</body>
 </html>
