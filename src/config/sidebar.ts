@@ -4,7 +4,9 @@ import Braces from '@lucide/astro/icons/braces';
 import FileType from '@lucide/astro/icons/file-type';
 import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
+import Palette from '@lucide/astro/icons/palette';
 import Server from '@lucide/astro/icons/server';
+import Wind from '@lucide/astro/icons/wind';
 
 export interface SidebarSection {
 	label: string;
@@ -40,6 +42,29 @@ export const sidebarSections: SidebarSection[] = [
 		directory: 'typescript',
 		icon: FileType,
 		description: 'Tipos, narrowing, genéricos, utility types y tsconfig.',
+	},
+	{
+		label: 'CSS',
+		directory: 'css',
+		icon: Palette,
+		description:
+			'Box model, cascada, @layer, Flexbox, Grid, container queries, tokens, animaciones y accesibilidad.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Layout y responsive', 'layout'],
+			['CSS moderno y calidad', 'moderno'],
+		],
+	},
+	{
+		label: 'Tailwind CSS',
+		directory: 'tailwindcss',
+		icon: Wind,
+		description:
+			'Tailwind v4 CSS-first, @theme, scanner estático, container queries, cn(), variantes, @utility y accesibilidad.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Patrones y mantenimiento', 'patrones'],
+		],
 	},
 	{
 		label: 'Laravel',

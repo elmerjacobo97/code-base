@@ -341,6 +341,7 @@ kbd {
 	background: var(--color-surface-inset) !important;
 	font-size: 0.875rem;
 	line-height: 1.7;
+	tab-size: 2;
 }
 
 /* Shiki emits both palettes; dark is the default theme. */

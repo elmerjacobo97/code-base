@@ -5,9 +5,13 @@ const lineMarkers = [
 	{ prefix: '// Good', className: 'is-good' },
 	{ prefix: '# Bad', className: 'is-bad' },
 	{ prefix: '# Good', className: 'is-good' },
+	{ prefix: '/* Bad', className: 'is-bad' },
+	{ prefix: '/* Good', className: 'is-good' },
+	{ prefix: '<!-- Bad', className: 'is-bad' },
+	{ prefix: '<!-- Good', className: 'is-good' },
 ];
 
-/** Highlights "// Bad", "// Good", "# Bad", and "# Good" comment lines in code examples. */
+/** Highlights Bad/Good comment markers in JS/TS, shell, CSS, and HTML code examples. */
 export const markBadAndGoodLines: ShikiTransformer = {
 	name: 'mark-bad-and-good-lines',
 	line(node, lineNumber) {

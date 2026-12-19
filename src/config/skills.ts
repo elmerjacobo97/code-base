@@ -28,6 +28,20 @@ export const skillPacks: readonly SkillPack[] = [
 		summary: 'Buenas prácticas, seguridad y checklists de revisión de TypeScript para agentes.',
 	},
 	{
+		section: 'css',
+		label: 'CSS',
+		skillName: 'css-standards',
+		summary:
+			'Buenas prácticas, rendimiento y checklists de CSS moderno: layout, @layer, stacking contexts, container queries, tokens y accesibilidad.',
+	},
+	{
+		section: 'tailwindcss',
+		label: 'Tailwind CSS',
+		skillName: 'tailwind-standards',
+		summary:
+			'Estándares de Tailwind CSS v4 (y compatibilidad v3): @theme, scanner estático, cn(), variantes, tokens semánticos y accesibilidad.',
+	},
+	{
 		section: 'laravel',
 		label: 'Laravel',
 		skillName: 'laravel-standards',
