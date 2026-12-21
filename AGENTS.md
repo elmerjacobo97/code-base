@@ -16,6 +16,7 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 - Code examples: start comment lines with `// Bad` or `// Good`; `src/lib/shiki-transformers.ts` highlights them in red/green.
 - Diagrams: ```mermaid code blocks (rendered client-side by `astro-mermaid`, which re-renders on `astro:after-swap`).
 - Layout follows the Vue docs pattern with standard Tailwind breakpoints: 20rem sidebar; below `lg` (`64rem`) it becomes a drawer opened from `LocalNav` (Menú + "En esta página"); the TOC aside shows from `xl` (`80rem`).
+- Internal links inside notes end with `/` (`[x](/react/rendimiento/memoizacion-y-compiler/)`): `trailingSlash: 'always'` makes slashless paths 404 in dev.
 - Navigation uses `<ClientRouter />` (no full reloads). Bundled `<script>`s run once: attach listeners with event delegation on `document` or inside `astro:page-load`. The sidebar is `transition:persist`; its scroll is saved/restored around swaps (browsers without `moveBefore()` reset it) and its active link is synced client-side. Do not persist the Pagefind search components (they break when moved).
 
 - SEO lives in `SeoHead.astro` + `src/lib/seo.ts`; site URL and author in `src/config/site.ts`. New page types must pass `title`, `description` and, if relevant, `jsonLd` / `ogImage` to `BaseLayout`.
