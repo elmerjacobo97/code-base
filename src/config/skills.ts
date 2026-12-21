@@ -55,6 +55,13 @@ export const skillPacks: readonly SkillPack[] = [
 			'Estándares de React 19: componentes puros, estado derivado, Efectos, React Compiler, Suspense, Actions, Server Functions seguras, datos sin waterfalls, bundle, testing y accesibilidad.',
 	},
 	{
+		section: 'accesibilidad',
+		label: 'Accesibilidad',
+		skillName: 'accessibility-standards',
+		summary:
+			'Estándares de accesibilidad web (WCAG 2.2 AA): HTML semántico, ARIA y nombres accesibles, teclado y foco, formularios y errores, diálogos, contraste, movimiento y UX claro.',
+	},
+	{
 		section: 'laravel',
 		label: 'Laravel',
 		skillName: 'laravel-standards',

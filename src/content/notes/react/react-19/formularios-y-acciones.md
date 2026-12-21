@@ -229,3 +229,4 @@ export const initialState = { ok: false }; // fails at runtime
 - [useOptimistic](https://react.dev/reference/react/useOptimistic)
 - [`<form>`](https://react.dev/reference/react-dom/components/form)
 - [MDN: Client-side form validation](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
+- [Accesibilidad: formularios y errores](/accesibilidad/interaccion/formularios-y-errores)

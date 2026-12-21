@@ -7,6 +7,7 @@ import FileType from '@lucide/astro/icons/file-type';
 import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
 import Palette from '@lucide/astro/icons/palette';
+import PersonArmsSpread from '@lucide/astro/icons/person-arms-spread';
 import Server from '@lucide/astro/icons/server';
 import Wind from '@lucide/astro/icons/wind';
 
@@ -79,6 +80,19 @@ export const sidebarSections: SidebarSection[] = [
 			['Hooks y rendimiento', 'rendimiento'],
 			['React 19 y servidor', 'react-19'],
 			['Datos, carga y calidad', 'calidad'],
+		],
+	},
+	{
+		label: 'Accesibilidad',
+		directory: 'accesibilidad',
+		icon: PersonArmsSpread,
+		description:
+			'WCAG 2.2, HTML semántico, ARIA, teclado y foco, formularios, diálogos, color y movimiento, UX claro y auditoría.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Interacción', 'interaccion'],
+			['Diseño y UX', 'diseno'],
+			['Calidad', 'calidad'],
 		],
 	},
 	{
