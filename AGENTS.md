@@ -11,7 +11,7 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 - Import with the `@/` alias (maps to `src/`), except in `astro.config.mjs`.
 - Design system is documented in `DESIGN.md` (obsidian + bone, dark by default, concentric radii `--radius-md/lg/xl/2xl`, status tokens `--color-success/danger/warning/info`), styled with Tailwind CSS v4 (`@tailwindcss/vite`) and `@theme static` in `src/styles/global.css`.
 - Components use Tailwind semantic utilities (`bg-canvas`, `bg-surface`, `text-foreground`, `text-secondary`, `text-muted`, `border-rule`, `text-accent`, etc.) instead of component `<style>` blocks or raw scales (`--ink-*`, `--bone-*`). Native CSS in `src/styles/global.css` is reserved strictly for `@font-face`, theme tokens, minimal `@layer base`, `@utility` (`ambient`, `sheen`, `scrollbar-thin`), Markdown `.prose`, Shiki, and Mermaid.
-- Icons: Lucide via `@lucide/astro`, imported per icon (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (stroke 1.75). No emoji or Unicode symbols as icons.
+- Icons: Lucide via `@lucide/astro`, imported per icon (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (stroke 1.75). No emoji or Unicode symbols as icons. Technology/brand logos (sidebar sections) come from `simple-icons` (named imports like `siReact`) through the same `Icon.astro`; they are monochrome (`currentColor`).
 - Fonts: Geist Pixel for all text and diagrams, Geist Mono for code.
 - Code examples: start comment lines with `// Bad` or `// Good`; `src/lib/shiki-transformers.ts` highlights them in red/green.
 - Diagrams: ```mermaid code blocks (rendered client-side by `astro-mermaid`, which re-renders on `astro:after-swap`).
