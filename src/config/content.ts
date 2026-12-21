@@ -11,3 +11,10 @@ export const noteLevelTones: Record<NoteLevel, 'success' | 'info' | 'warning'> =
 
 /** How long the code copy button shows its "copied" state. */
 export const codeCopyFeedbackMs = 2000;
+
+/** Command palette (⌘K, queries starting with ">"). */
+export const commandPalette = {
+	prefix: '>',
+	/** Delay before closing the dialog so the "copied" feedback is readable. */
+	closeDelayMs: 700,
+} as const;
