@@ -144,4 +144,4 @@ a:focus-visible {
 - [W3C: WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
 - [MDN: :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible)
 - [MDN: text-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap)
-- [Sección de Accesibilidad: principios, ARIA, teclado y formularios](/accesibilidad)
+- [Sección de Accesibilidad: principios, ARIA, teclado y formularios](/accesibilidad/)

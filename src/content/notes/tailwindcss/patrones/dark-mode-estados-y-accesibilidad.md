@@ -112,4 +112,4 @@ Tarjeta interactiva con enlace accesible, jerarquía clara, `tabular-nums` en m�
 
 - [Tailwind CSS: Dark mode](https://tailwindcss.com/docs/dark-mode)
 - [Tailwind CSS: Forced colors and reduced motion](https://tailwindcss.com/docs/hover-focus-and-other-states#prefers-reduced-motion)
-- [Sección de Accesibilidad: contraste, foco y movimiento](/accesibilidad/diseno/color-contraste-y-movimiento)
+- [Sección de Accesibilidad: contraste, foco y movimiento](/accesibilidad/diseno/color-contraste-y-movimiento/)

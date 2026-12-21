@@ -98,4 +98,4 @@ screen.getByRole('button', { name: /enviar/i });
 - [web.dev: Accessibility auditing](https://web.dev/articles/accessibility-auditing-react)
 - [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)
 - [W3C: Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/)
-- [Nota de React: Testing y accesibilidad](/react/calidad/testing-y-accesibilidad)
+- [Nota de React: Testing y accesibilidad](/react/calidad/testing-y-accesibilidad/)

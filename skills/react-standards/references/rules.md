@@ -178,7 +178,7 @@ Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/estado-y-renderiz
 
 - **No guardes secretos ni tokens** en estado de cliente si pueden acabar en logs, DevTools o serialización.
 - Estado en un componente alto provoca re-renders de todo el subárbol. Baja el estado al componente que lo usa o pasa `children` desde el padre (los `children` ya creados no se re-renderizan).
-- No estimes el rendimiento a ojo: mide con React DevTools Profiler antes de memoizar (ver [Memoización y React Compiler](/react/rendimiento/memoizacion-y-compiler)).
+- No estimes el rendimiento a ojo: mide con React DevTools Profiler antes de memoizar (ver [Memoización y React Compiler](/react/rendimiento/memoizacion-y-compiler/)).
 
 ### Checklist de revisión
 

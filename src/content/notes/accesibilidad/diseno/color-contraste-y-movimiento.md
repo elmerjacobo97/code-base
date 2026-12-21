@@ -144,4 +144,4 @@ Un carrusel que se mueve solo, con control de pausa:
 - [WCAG 1.4.1 Uso del color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - [WCAG 2.5.8 Tamaño del objetivo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - [web.dev: Accessible tap targets](https://web.dev/articles/accessible-tap-targets)
-- [Nota de CSS: Accesibilidad y tipografía](/css/moderno/accesibilidad-y-tipografia)
+- [Nota de CSS: Accesibilidad y tipografía](/css/moderno/accesibilidad-y-tipografia/)
