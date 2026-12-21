@@ -8,6 +8,7 @@ import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
 import Palette from '@lucide/astro/icons/palette';
 import PersonArmsSpread from '@lucide/astro/icons/person-arms-spread';
+import Route from '@lucide/astro/icons/route';
 import Server from '@lucide/astro/icons/server';
 import Wind from '@lucide/astro/icons/wind';
 
@@ -88,6 +89,20 @@ export const sidebarSections: SidebarSection[] = [
 			['Hooks y rendimiento', 'rendimiento'],
 			['React 19 y servidor', 'react-19'],
 			['Datos, carga y calidad', 'calidad'],
+		],
+	},
+	{
+		label: 'Next.js',
+		directory: 'nextjs',
+		category: 'Frontend',
+		icon: Route,
+		description:
+			'App Router, Server y Client Components, Cache Components, revalidación, Server Actions, seguridad, metadata, imágenes y despliegue.',
+		groups: [
+			['Fundamentos del App Router', 'fundamentos'],
+			['Caché y renderizado', 'cache'],
+			['Mutaciones, API y seguridad', 'servidor'],
+			['Producción', 'produccion'],
 		],
 	},
 	{

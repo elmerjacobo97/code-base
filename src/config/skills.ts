@@ -55,6 +55,13 @@ export const skillPacks: readonly SkillPack[] = [
 			'Estándares de React 19: componentes puros, estado derivado, Efectos, React Compiler, Suspense, Actions, Server Functions seguras, datos sin waterfalls, bundle, testing y accesibilidad.',
 	},
 	{
+		section: 'nextjs',
+		label: 'Next.js',
+		skillName: 'nextjs-standards',
+		summary:
+			'Estándares de Next.js 16 App Router: Server/Client Components, Cache Components, revalidación, Server Actions y Route Handlers seguros, Proxy, metadata, imágenes y despliegue.',
+	},
+	{
 		section: 'accesibilidad',
 		label: 'Accesibilidad',
 		skillName: 'accessibility-standards',

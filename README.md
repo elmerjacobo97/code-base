@@ -36,6 +36,7 @@ npx skills@latest add elmerjacobo97/code-base
 | `css-standards`         | CSS moderno: layout, `@layer`, tokens, rendimiento y WCAG         | `/rules/css.md`         |
 | `tailwind-standards`    | Tailwind CSS v4 (y v3): `@theme`, scanner, `cn()` y accesibilidad | `/rules/tailwindcss.md` |
 | `react-standards`       | React 19: Efectos, Compiler, Actions y Server Functions           | `/rules/react.md`       |
+| `nextjs-standards`      | Next.js 16: Cache Components, Server Actions, seguridad y Proxy   | `/rules/nextjs.md`      |
 | `accessibility-standards` | Accesibilidad web (WCAG 2.2 AA): HTML, ARIA, teclado, formularios | `/rules/accesibilidad.md` |
 | `laravel-standards`     | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests   | `/rules/laravel.md`     |
 | `postgres-standards`    | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`  |
