@@ -28,7 +28,7 @@ const fontsPromise = Promise.all([
 	{ name: 'Geist Mono', data: mono, weight: 400 as const, style: 'normal' as const },
 ]);
 
-interface OgImageContent {
+export interface OgImageContent {
 	title: string;
 	description: string;
 	eyebrow?: string;

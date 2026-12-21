@@ -1,20 +1,36 @@
 ---
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import BookOpen from '@lucide/astro/icons/book-open';
 import Bot from '@lucide/astro/icons/bot';
+import Check from '@lucide/astro/icons/check';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
 import CircleCheck from '@lucide/astro/icons/circle-check';
+import Copy from '@lucide/astro/icons/copy';
+import Rss from '@lucide/astro/icons/rss';
+import Terminal from '@lucide/astro/icons/terminal';
 import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
 import Workflow from '@lucide/astro/icons/workflow';
 import Header from '@/components/Header.astro';
 import Icon from '@/components/Icon.astro';
+import ReadingShelf from '@/components/ReadingShelf.astro';
 import { site } from '@/config/site';
+import { skillsInstallCommand } from '@/config/skills';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { buildHomeSections } from '@/lib/navigation';
-import { getNotes } from '@/lib/notes';
+import { buildHomeSections, findSectionLabel } from '@/lib/navigation';
+import { getNotes, getRecentNotes, noteHref } from '@/lib/notes';
 import { websiteJsonLd } from '@/lib/seo';
 
 const notes = await getNotes();
 const sections = buildHomeSections(notes);
-const totalNotes = sections.reduce((sum, section) => sum + section.noteCount, 0);
+const recentNotes = getRecentNotes(notes, 6);
+
+const formatShortDate = (date: Date) =>
+	date.toLocaleDateString(site.locale, {
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
 
 const notePillars = [
 	{
@@ -38,53 +54,107 @@ const notePillars = [
 		body: 'Un checklist por tema para validar lo que genera la IA.',
 	},
 ];
-
-const noteCountLabel = (count: number) =>
-	count === 0 ? 'Introducción' : count === 1 ? '1 nota' : `${count} notas`;
 ---
 
 <BaseLayout jsonLd={websiteJsonLd()}>
 	<Header />
 	<main>
 		<section
-			class="border-b border-rule ambient pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.25rem)]"
+			class="border-b border-rule ambient pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.5rem)]"
 		>
 			<div
-				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-8 px-gutter lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-10 px-gutter lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end"
 			>
 				<div>
-					<h1 class="text-display leading-[0.98] font-bold tracking-[-0.025em] uppercase">
+					<h1 class="text-display leading-[0.96] font-bold tracking-[-0.025em] uppercase">
 						{site.title}
 					</h1>
-					<p class="mt-4 max-w-[38ch] text-lead leading-normal text-secondary">
+					<p class="mt-4 max-w-[38ch] text-lead leading-[1.45] text-foreground">
 						{site.tagline}
 					</p>
+					<p class="mt-3 max-w-[50ch] text-body leading-[1.6] text-muted">
+						Manual técnico sobre cómo funcionan los lenguajes y herramientas de tu día a día:
+						mecanismos internos, errores comunes y checklists para revisar código con criterio.
+					</p>
+					<div class="mt-7 flex flex-wrap items-center gap-3">
+						<a
+							href="#secciones"
+							class="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-fill px-5 text-meta font-bold tracking-meta text-on-accent uppercase no-underline transition-opacity hover:opacity-90"
+						>
+							<Icon icon={BookOpen} size={16} />
+							<span>Explorar temas</span>
+						</a>
+						<a
+							href="/guia/como-usar-este-manual/"
+							class="inline-flex h-11 items-center gap-2 rounded-lg border border-rule-strong bg-surface-inset px-4.5 text-meta tracking-meta text-foreground uppercase no-underline transition-colors hover:border-accent hover:bg-surface"
+						>
+							<span>Cómo usar el manual</span>
+							<Icon icon={ArrowUpRight} size={15} />
+						</a>
+					</div>
 				</div>
-				<dl
-					class="grid w-full grid-cols-3 gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:w-fit sm:grid-cols-[repeat(3,minmax(6.25rem,auto))]"
-					aria-label="Resumen del manual"
+
+				<aside
+					class="overflow-hidden rounded-2xl border border-rule bg-surface-inset"
+					aria-label="Skills para agentes de IA"
 				>
-					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
-						<dt class="text-micro tracking-micro text-muted uppercase">Secciones</dt>
-						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
-							{sections.length}
-						</dd>
+					<div class="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
+						<span
+							class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase"
+						>
+							<Icon icon={Terminal} size={14} class="text-accent" />
+							Agent Skills
+						</span>
+						<span class="inline-flex items-center gap-3 font-mono text-micro">
+							<a
+								href="/llms.txt"
+								target="_blank"
+								rel="noreferrer"
+								data-astro-reload
+								class="text-muted no-underline transition-colors hover:text-accent"
+							>
+								llms.txt
+							</a>
+							<a
+								href="/skills/#endpoints"
+								class="text-muted no-underline transition-colors hover:text-accent"
+							>
+								*.md
+							</a>
+						</span>
 					</div>
-					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
-						<dt class="text-micro tracking-micro text-muted uppercase">Notas</dt>
-						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
-							{totalNotes}
-						</dd>
+					<div class="scrollbar-thin overflow-x-auto px-5 py-4.5">
+						<code class="block font-mono text-[0.84rem] whitespace-nowrap text-foreground">
+							<span class="mr-2 text-muted select-none" aria-hidden="true">$</span>{
+								skillsInstallCommand
+							}
+						</code>
 					</div>
-					<div class="flex flex-col gap-1.5 bg-surface-inset px-4.5 py-3.5">
-						<dt class="text-micro tracking-micro text-muted uppercase">Versión</dt>
-						<dd class="font-mono text-[1.1rem] font-bold text-foreground tabular-nums">
-							v{site.version}
-						</dd>
+					<div class="grid grid-cols-2 gap-px border-t border-rule bg-rule">
+						<button
+							type="button"
+							data-copy-text={skillsInstallCommand}
+							aria-label="Copiar comando de instalación de skills"
+							class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-foreground uppercase transition-colors hover:bg-surface data-copied:text-success"
+						>
+							<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
+							<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
+							<span class="group-data-copied/copy:hidden">Copiar comando</span>
+							<span class="hidden group-data-copied/copy:inline">Copiado</span>
+						</button>
+						<a
+							href="/skills/"
+							class="inline-flex items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-secondary uppercase no-underline transition-colors hover:bg-surface hover:text-accent"
+						>
+							<span>Ver catálogo</span>
+							<Icon icon={ArrowUpRight} size={13} class="shrink-0" />
+						</a>
 					</div>
-				</dl>
+				</aside>
 			</div>
 		</section>
+
+		<ReadingShelf />
 
 		<section
 			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)]"
@@ -95,27 +165,38 @@ const noteCountLabel = (count: number) =>
 				<h2 id="sections-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
 					Secciones
 				</h2>
-				<p class="text-[0.95rem] text-muted">Explora por tema o salta directo a un bloque.</p>
+				<p class="text-[0.95rem] text-muted">Explora por tema o entra directo a un bloque.</p>
 			</header>
 			<div class="grid grid-cols-1 gap-4.5 md:grid-cols-2">
 				{
 					sections.map((section) => (
-						<article class="sheen flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong">
+						<article
+							data-section-notes={JSON.stringify(section.noteHrefs)}
+							class="sheen flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong"
+						>
+							<div
+								data-section-progress
+								aria-hidden="true"
+								class="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-rule/50 opacity-0 transition-opacity data-active:opacity-100"
+							>
+								<div
+									data-section-progress-fill
+									class="h-full origin-left scale-x-0 bg-accent transition-transform ease-motion data-complete:bg-success"
+								>
+								</div>
+							</div>
 							<a
-								class="group flex flex-1 flex-col gap-2.75 px-6 pt-6 pb-5.5 text-foreground no-underline transition-colors hover:bg-surface"
+								class="group flex flex-1 flex-col gap-3 px-6 pt-6 pb-5.5 text-foreground no-underline transition-colors hover:bg-surface"
 								href={section.href}
 							>
-								<div class="mb-1 flex items-center gap-3">
+								<div class="flex items-center justify-between gap-3">
 									<span class="grid size-10 shrink-0 place-items-center rounded-xl border border-rule bg-surface-raised text-accent">
 										<Icon icon={section.icon} size={20} />
-									</span>
-									<span class="rounded-md border border-rule bg-surface px-2.25 py-0.75 font-mono text-micro tracking-[0.04em] text-muted tabular-nums">
-										{noteCountLabel(section.noteCount)}
 									</span>
 									<Icon
 										icon={ArrowUpRight}
 										size={18}
-										class="ml-auto text-muted transition-[color,translate] ease-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
+										class="text-muted transition-[color,translate] ease-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
 									/>
 								</div>
 								<h3 class="text-h3 leading-[1.24] font-bold tracking-[-0.015em]">
@@ -125,16 +206,21 @@ const noteCountLabel = (count: number) =>
 							</a>
 							{section.highlights.length > 0 && (
 								<ul
-									class="flex flex-wrap gap-1.75 border-t border-rule px-6 pt-3.5 pb-4.5"
+									class="m-0 grid list-none grid-cols-1 gap-px border-t border-rule bg-rule p-0 sm:grid-cols-2"
 									aria-label={`Temas en ${section.label}`}
 								>
 									{section.highlights.map((item) => (
-										<li>
+										<li class="bg-surface-inset last:odd:sm:col-span-2">
 											<a
 												href={item.href}
-												class="inline-flex items-center rounded-lg border border-rule bg-canvas px-2.5 py-1.25 text-meta text-secondary no-underline transition-colors hover:border-rule-strong hover:bg-surface-raised hover:text-accent"
+												class="group/topic flex h-full items-center justify-between gap-3 px-5 py-3 text-meta text-secondary no-underline transition-colors hover:bg-surface hover:text-foreground"
 											>
-												{item.label}
+												<span class="truncate">{item.label}</span>
+												<Icon
+													icon={ChevronRight}
+													size={14}
+													class="shrink-0 text-muted transition-[color,translate] ease-motion group-hover/topic:translate-x-0.5 group-hover/topic:text-accent motion-reduce:transition-none"
+												/>
 											</a>
 										</li>
 									))}
@@ -145,6 +231,75 @@ const noteCountLabel = (count: number) =>
 				}
 			</div>
 		</section>
+
+		{
+			recentNotes.length > 0 && (
+				<section
+					class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)]"
+					id="recientes"
+					aria-labelledby="recent-heading"
+				>
+					<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+						<div>
+							<h2 id="recent-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+								Actualizadas recientemente
+							</h2>
+						</div>
+						<a
+							href="/rss.xml"
+							target="_blank"
+							rel="noreferrer"
+							data-astro-reload
+							class="inline-flex items-center gap-1.5 text-micro tracking-meta text-muted uppercase no-underline transition-colors hover:text-accent"
+						>
+							<Icon icon={Rss} size={13} />
+							<span>Feed RSS</span>
+							<Icon icon={ArrowUpRight} size={12} />
+						</a>
+					</header>
+					<ul class="m-0 grid list-none grid-cols-1 gap-px overflow-hidden rounded-2xl border border-rule bg-rule p-0 sm:grid-cols-2">
+						{recentNotes.map((note) => {
+							const label = findSectionLabel(note.id);
+							return (
+								<li class="bg-surface-inset last:odd:sm:col-span-2">
+									<a
+										href={noteHref(note.id)}
+										class="group flex h-full flex-col gap-2 px-6 py-5 text-foreground no-underline transition-colors hover:bg-surface"
+									>
+										<div class="flex items-center justify-between gap-3">
+											{label && (
+												<span class="truncate text-micro tracking-micro text-muted uppercase">
+													{label}
+												</span>
+											)}
+											{note.data.updatedOn && (
+												<time
+													datetime={note.data.updatedOn.toISOString()}
+													class="shrink-0 font-mono text-micro text-muted tabular-nums"
+												>
+													{formatShortDate(note.data.updatedOn)}
+												</time>
+											)}
+										</div>
+										<div class="flex items-start justify-between gap-3">
+											<h3 class="text-base leading-[1.3] font-bold transition-colors group-hover:text-accent">
+												{note.data.title}
+											</h3>
+											<Icon
+												icon={ArrowUpRight}
+												size={15}
+												class="mt-0.5 shrink-0 text-muted transition-[color,translate] ease-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
+											/>
+										</div>
+										<p class="line-clamp-1 text-[0.9rem] text-muted">{note.data.description}</p>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+			)
+		}
 
 		<section
 			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)] pb-[clamp(4rem,7vw,5.5rem)]"
@@ -182,12 +337,20 @@ const noteCountLabel = (count: number) =>
 		>
 			<p class="inline-flex items-center gap-2.25">
 				{site.title}
-				<span aria-hidden="true">/</span>
-				<code class="text-secondary">v{site.version}</code>
 			</p>
 			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">
+				<a href="/skills/" class="no-underline transition-colors hover:text-accent"> Skills </a>
 				<a href="/guia/como-usar-este-manual/" class="no-underline transition-colors hover:text-accent">
 					Guía
+				</a>
+				<a
+					href="/rss.xml"
+					target="_blank"
+					rel="noreferrer"
+					data-astro-reload
+					class="no-underline transition-colors hover:text-accent"
+				>
+					RSS
 				</a>
 				<a
 					href={site.author.url}

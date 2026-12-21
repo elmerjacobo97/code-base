@@ -1,0 +1,59 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Link from '@lucide/astro/icons/link';
+import Icon from './Icon.astro';
+---
+
+<!-- Cloned into every h2/h3 with an id on page load (Markdown headings cannot hold components). -->
+<template id="heading-anchor-template">
+	<button
+		type="button"
+		data-heading-anchor
+		class="group/anchor inline-grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted opacity-0 transition-[opacity,color,background-color] group-hover/heading:opacity-100 hover:bg-surface hover:text-accent focus-visible:opacity-100 data-copied:text-success data-copied:opacity-100 [@media(hover:none)]:opacity-70"
+		aria-label="Copiar enlace a esta sección"
+		title="Copiar enlace a esta sección"
+	>
+		<Icon icon={Link} size={15} class="group-data-copied/anchor:hidden" />
+		<Icon icon={Check} size={15} class="hidden group-data-copied/anchor:block" />
+	</button>
+</template>
+
+<script>
+	import { codeCopyFeedbackMs } from '@/config/content';
+	import { copyText, flashCopied } from '@/lib/clipboard';
+
+	function addHeadingAnchors() {
+		const template = document.querySelector<HTMLTemplateElement>('#heading-anchor-template');
+		if (!template) return;
+
+		for (const heading of document.querySelectorAll<HTMLElement>('.prose :is(h2, h3)[id]')) {
+			if (heading.querySelector('[data-heading-anchor]')) continue;
+			heading.classList.add('group/heading');
+			const fragment = template.content.cloneNode(true) as DocumentFragment;
+			const button = fragment.querySelector<HTMLButtonElement>('[data-heading-anchor]');
+			if (button) {
+				button.dataset.headingId = heading.id;
+				const label = heading.textContent?.trim();
+				if (label) {
+					button.setAttribute('aria-label', `Copiar enlace a ${label}`);
+				}
+			}
+			heading.append(fragment);
+		}
+	}
+
+	document.addEventListener('astro:page-load', addHeadingAnchors);
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+		const button = event.target.closest<HTMLButtonElement>('[data-heading-anchor]');
+		const id = button?.dataset.headingId;
+		if (!button || !id) return;
+
+		const url = `${window.location.origin}${window.location.pathname}#${id}`;
+		window.history.replaceState(null, '', `#${id}`);
+		void copyText(url).then((ok) => {
+			if (ok) flashCopied(button, codeCopyFeedbackMs);
+		});
+	});
+</script>

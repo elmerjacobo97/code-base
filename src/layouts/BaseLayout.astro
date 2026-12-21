@@ -13,7 +13,7 @@ type Props = SeoProps;
 <!doctype html>
 <html
 	lang={site.lang}
-	class="scroll-pt-[calc(var(--spacing-header)+var(--spacing-local-nav)+1rem)] bg-canvas antialiased has-[[data-diagram-dialog][open]]:overflow-hidden has-[[data-diagram-dialog][open]]:overscroll-none has-[[data-search-dialog][open]]:overflow-hidden has-[[data-search-dialog][open]]:overscroll-none lg:scroll-pt-[calc(var(--spacing-header)+1.5rem)]"
+	class="scroll-pt-[calc(var(--spacing-header)+var(--spacing-local-nav)+1rem)] bg-canvas antialiased has-[[data-diagram-dialog][open]]:overflow-hidden has-[[data-diagram-dialog][open]]:overscroll-none has-[[data-rules-dialog][open]]:overflow-hidden has-[[data-rules-dialog][open]]:overscroll-none has-[[data-search-dialog][open]]:overflow-hidden has-[[data-search-dialog][open]]:overscroll-none lg:scroll-pt-[calc(var(--spacing-header)+1.5rem)]"
 >
 	<head>
 		<meta charset="utf-8" />
@@ -29,5 +29,11 @@ type Props = SeoProps;
 		class="m-0 font-sans text-body leading-[1.65] text-foreground caret-accent data-menu-open:max-lg:overflow-hidden"
 	>
 		<slot />
+		<script>
+			import { codeCopyFeedbackMs } from '@/config/content';
+			import { bindCopyDelegation } from '@/lib/clipboard';
+
+			bindCopyDelegation(codeCopyFeedbackMs);
+		</script>
 	</body>
 </html>

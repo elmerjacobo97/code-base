@@ -1,5 +1,5 @@
 import { site } from '@/config/site';
-import { noteHref, type Note } from './notes';
+import { type Note, noteHref } from './notes';
 
 export function absoluteUrl(path: string): string {
 	return new URL(path, site.url).href;
@@ -21,6 +21,20 @@ export function websiteJsonLd() {
 		url: site.url,
 		inLanguage: site.lang,
 		author,
+	};
+}
+
+export function skillsPageJsonLd(title: string, description: string) {
+	const url = absoluteUrl('/skills/');
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: title,
+		description,
+		url,
+		inLanguage: site.lang,
+		author,
+		isPartOf: { '@type': 'WebSite', name: site.title, url: site.url },
 	};
 }
 

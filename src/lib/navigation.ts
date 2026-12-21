@@ -1,6 +1,6 @@
 import type { AstroComponent } from '@lucide/astro';
-import { sectionIndexLabel, sidebarSections, type SidebarSection } from '../config/sidebar';
-import { noteHref, type Note } from './notes';
+import { type SidebarSection, sectionIndexLabel, sidebarSections } from '../config/sidebar';
+import { type Note, noteHref } from './notes';
 
 export interface NavLink {
 	label: string;
@@ -19,8 +19,9 @@ export interface HomeSection {
 	icon: AstroComponent;
 	href: string;
 	description: string;
-	noteCount: number;
 	highlights: NavLink[];
+	/** Hrefs of topic notes inside this section, used for client-side reading progress. */
+	noteHrefs: string[];
 }
 
 function parentDirectory(id: string): string {
@@ -113,8 +114,8 @@ export function buildHomeSections(notes: Note[]): HomeSection[] {
 				icon: section.icon,
 				href: sectionHref,
 				description: section.description,
-				noteCount: topicNotes.length,
 				highlights,
+				noteHrefs: topicNotes.map((link) => link.href),
 			};
 		});
 }

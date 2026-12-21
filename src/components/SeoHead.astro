@@ -12,6 +12,8 @@ export interface SeoProps {
 	modifiedOn?: Date;
 	jsonLd?: object | object[];
 	noindex?: boolean;
+	/** Alternate clean Markdown endpoint for the current page (e.g. /javascript/event-loop.md). */
+	markdownHref?: string;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
 	modifiedOn,
 	jsonLd,
 	noindex = false,
+	markdownHref,
 } = Astro.props as SeoProps;
 
 const pageTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.tagline}`;
@@ -44,7 +47,18 @@ const appleTouchIconSize = Math.min(...iconSizes);
 <link rel="apple-touch-icon" href={`/icons/${appleTouchIconSize}.png`} />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${site.title} (RSS)`} />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+{
+	markdownHref && (
+		<link
+			rel="alternate"
+			type="text/markdown"
+			href={markdownHref}
+			title={`${title ?? site.title} (Markdown)`}
+		/>
+	)
+}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.title} />
