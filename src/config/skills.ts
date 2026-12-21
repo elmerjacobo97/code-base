@@ -48,6 +48,13 @@ export const skillPacks: readonly SkillPack[] = [
 			'Estándares de Tailwind CSS v4 (y compatibilidad v3): @theme, scanner estático, cn(), variantes, tokens semánticos y accesibilidad.',
 	},
 	{
+		section: 'react',
+		label: 'React',
+		skillName: 'react-standards',
+		summary:
+			'Estándares de React 19: componentes puros, estado derivado, Efectos, React Compiler, Suspense, Actions, Server Functions seguras, datos sin waterfalls, bundle, testing y accesibilidad.',
+	},
+	{
 		section: 'laravel',
 		label: 'Laravel',
 		skillName: 'laravel-standards',

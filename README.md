@@ -35,6 +35,7 @@ npx skills@latest add elmerjacobo97/code-base
 | `typescript-standards`  | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json`  | `/rules/typescript.md`  |
 | `css-standards`         | CSS moderno: layout, `@layer`, tokens, rendimiento y WCAG         | `/rules/css.md`         |
 | `tailwind-standards`    | Tailwind CSS v4 (y v3): `@theme`, scanner, `cn()` y accesibilidad | `/rules/tailwindcss.md` |
+| `react-standards`       | React 19: Efectos, Compiler, Actions y Server Functions           | `/rules/react.md`       |
 | `laravel-standards`     | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests   | `/rules/laravel.md`     |
 | `postgres-standards`    | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`  |
 | `engineering-standards` | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO    | `/rules/conceptos.md`   |
