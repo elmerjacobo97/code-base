@@ -1,7 +1,7 @@
 {
 	"name": "code-base",
 	"type": "module",
-	"version": "1.9.1",
+	"version": "1.10.0",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build && pagefind --site dist",
@@ -23,7 +23,8 @@
 		"astro-mermaid": "^2.2.2",
 		"mermaid": "^13.0.0",
 		"satori": "^0.67.0",
-		"sharp": "^0.35.3"
+		"sharp": "^0.35.3",
+		"simple-icons": "^16.41.0"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",

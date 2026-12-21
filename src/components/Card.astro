@@ -1,11 +1,11 @@
 ---
-import type { AstroComponent } from '@lucide/astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import type { IconSource } from '@/config/icons';
 import Icon from './Icon.astro';
 
 interface Props {
 	title: string;
-	icon: AstroComponent;
+	icon: IconSource;
 	href?: string;
 	eyebrow?: string;
 }

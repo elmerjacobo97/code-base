@@ -1,4 +1,4 @@
-import type { AstroComponent } from '@lucide/astro';
+import type { IconSource } from '../config/icons';
 import { type SidebarSection, sectionIndexLabel, sidebarSections } from '../config/sidebar';
 import { type Note, noteHref } from './notes';
 
@@ -10,14 +10,14 @@ export interface NavLink {
 export interface NavGroup {
 	label: string;
 	category?: string;
-	icon?: AstroComponent;
+	icon?: IconSource;
 	links: NavLink[];
 	groups: NavGroup[];
 }
 
 export interface HomeSection {
 	label: string;
-	icon: AstroComponent;
+	icon: IconSource;
 	href: string;
 	description: string;
 	highlights: NavLink[];

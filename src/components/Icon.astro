@@ -1,19 +1,36 @@
 ---
-import type { AstroComponent } from '@lucide/astro';
-import { iconDefaults } from '@/config/icons';
+import { type IconSource, iconDefaults, isBrandIcon } from '@/config/icons';
 
 interface Props {
-	icon: AstroComponent;
+	icon: IconSource;
 	size?: number;
 	class?: string;
 }
 
-const { icon: LucideIcon, size = iconDefaults.size, class: className } = Astro.props;
+const { icon, size = iconDefaults.size, class: className } = Astro.props;
+const brandPath = isBrandIcon(icon) ? icon.path : undefined;
+const LucideIcon = isBrandIcon(icon) ? undefined : icon;
 ---
 
-<LucideIcon
-	size={size}
-	stroke-width={iconDefaults.strokeWidth}
-	class={className}
-	aria-hidden="true"
-/>
+{
+	brandPath ? (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			width={size}
+			height={size}
+			fill="currentColor"
+			class={className}
+			aria-hidden="true"
+		>
+			<path d={brandPath} />
+		</svg>
+	) : LucideIcon ? (
+		<LucideIcon
+			size={size}
+			stroke-width={iconDefaults.strokeWidth}
+			class={className}
+			aria-hidden="true"
+		/>
+	) : null
+}

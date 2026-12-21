@@ -1,11 +1,11 @@
-import type { AstroComponent } from '@lucide/astro';
 import Layers from '@lucide/astro/icons/layers';
+import type { IconSource } from '@/config/icons';
 import { sidebarSections } from '@/config/sidebar';
 import { type SkillPack, skillPacks } from '@/config/skills';
 import { noteHref } from './notes';
 
 export interface SkillPackView extends SkillPack {
-	icon: AstroComponent;
+	icon: IconSource;
 	sectionHref: string;
 	rulesHref: string;
 }

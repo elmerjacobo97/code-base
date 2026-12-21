@@ -1,23 +1,25 @@
-import type { AstroComponent } from '@lucide/astro';
-import Atom from '@lucide/astro/icons/atom';
 import BookOpen from '@lucide/astro/icons/book-open';
-import Braces from '@lucide/astro/icons/braces';
-import Database from '@lucide/astro/icons/database';
-import FileType from '@lucide/astro/icons/file-type';
-import GitBranch from '@lucide/astro/icons/git-branch';
 import Layers from '@lucide/astro/icons/layers';
-import Palette from '@lucide/astro/icons/palette';
 import PersonArmsSpread from '@lucide/astro/icons/person-arms-spread';
-import Route from '@lucide/astro/icons/route';
-import Server from '@lucide/astro/icons/server';
-import Wind from '@lucide/astro/icons/wind';
+import {
+	siCss,
+	siGit,
+	siJavascript,
+	siLaravel,
+	siNextdotjs,
+	siPostgresql,
+	siReact,
+	siTailwindcss,
+	siTypescript,
+} from 'simple-icons';
+import type { IconSource } from '@/config/icons';
 
 export interface SidebarSection {
 	label: string;
 	directory: string;
 	/** Heading shown above consecutive sections that share it in the sidebar. */
 	category: string;
-	icon: AstroComponent;
+	icon: IconSource;
 	/** Shown on the home page section cards. */
 	description: string;
 	/** Subfolders shown as nested groups, in order: [label, folder]. */
@@ -37,7 +39,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'JavaScript',
 		directory: 'javascript',
 		category: 'Lenguajes',
-		icon: Braces,
+		icon: siJavascript,
 		description: 'Tipos, closures, this, event loop, promesas y módulos.',
 		groups: [
 			['Fundamentos', 'fundamentos'],
@@ -49,14 +51,14 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'TypeScript',
 		directory: 'typescript',
 		category: 'Lenguajes',
-		icon: FileType,
+		icon: siTypescript,
 		description: 'Tipos, narrowing, genéricos, utility types y tsconfig.',
 	},
 	{
 		label: 'CSS',
 		directory: 'css',
 		category: 'Frontend',
-		icon: Palette,
+		icon: siCss,
 		description:
 			'Box model, cascada, @layer, Flexbox, Grid, container queries, tokens, animaciones y accesibilidad.',
 		groups: [
@@ -69,7 +71,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'Tailwind CSS',
 		directory: 'tailwindcss',
 		category: 'Frontend',
-		icon: Wind,
+		icon: siTailwindcss,
 		description:
 			'Tailwind v4 CSS-first, @theme, scanner estático, container queries, cn(), variantes, @utility y accesibilidad.',
 		groups: [
@@ -81,7 +83,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'React',
 		directory: 'react',
 		category: 'Frontend',
-		icon: Atom,
+		icon: siReact,
 		description:
 			'Componentes, estado, Efectos, React Compiler, Suspense, Actions, Server Components, datos, bundle, testing y accesibilidad.',
 		groups: [
@@ -95,7 +97,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'Next.js',
 		directory: 'nextjs',
 		category: 'Frontend',
-		icon: Route,
+		icon: siNextdotjs,
 		description:
 			'App Router, Server y Client Components, Cache Components, revalidación, Server Actions, seguridad, metadata, imágenes y despliegue.',
 		groups: [
@@ -123,7 +125,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'Laravel',
 		directory: 'laravel',
 		category: 'Backend y datos',
-		icon: Server,
+		icon: siLaravel,
 		description: 'Ciclo de vida, service container, Eloquent, seguridad, colas y testing en PHP.',
 		groups: [
 			['Fundamentos', 'fundamentos'],
@@ -137,7 +139,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'PostgreSQL',
 		directory: 'postgresql',
 		category: 'Backend y datos',
-		icon: Database,
+		icon: siPostgresql,
 		description:
 			'Modelado, tipos, índices, EXPLAIN ANALYZE, transacciones, JSONB, migraciones seguras, RLS y pooling.',
 		groups: [
@@ -150,7 +152,7 @@ export const sidebarSections: SidebarSection[] = [
 		label: 'Git',
 		directory: 'git',
 		category: 'Herramientas y conceptos',
-		icon: GitBranch,
+		icon: siGit,
 		description:
 			'Modelo interno, commits atómicos, ramas, rebase, rescate del historial, worktrees y seguridad.',
 		groups: [
