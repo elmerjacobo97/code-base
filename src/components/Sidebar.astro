@@ -12,6 +12,13 @@ interface Props {
 }
 
 const { groups, currentHref } = Astro.props;
+
+const categories = groups.reduce<{ label?: string; groups: NavGroup[] }[]>((acc, group) => {
+	const last = acc.at(-1);
+	if (last && last.label === group.category) last.groups.push(group);
+	else acc.push({ label: group.category, groups: [group] });
+	return acc;
+}, []);
 ---
 
 <nav
@@ -35,7 +42,20 @@ const { groups, currentHref } = Astro.props;
 		</button>
 	</div>
 	<div class="min-h-0 flex-1 scrollbar-thin overflow-y-auto px-8 pt-3 pb-12 lg:pt-6" data-sidebar-scroll>
-		{groups.map((group) => <SidebarGroup group={group} currentHref={currentHref} />)}
+		{
+			categories.map((category) => (
+				<div class="mt-4 border-t border-rule pt-5 first:mt-0 first:border-t-0 first:pt-0">
+					{category.label && (
+						<p class="pl-0 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+							{category.label}
+						</p>
+					)}
+					{category.groups.map((group) => (
+						<SidebarGroup group={group} currentHref={currentHref} />
+					))}
+				</div>
+			))
+		}
 	</div>
 	<footer
 		class="flex shrink-0 items-center border-t border-rule px-8 py-3.5 text-micro tracking-meta text-muted uppercase"

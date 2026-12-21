@@ -9,6 +9,7 @@ export interface NavLink {
 
 export interface NavGroup {
 	label: string;
+	category?: string;
 	icon?: AstroComponent;
 	links: NavLink[];
 	groups: NavGroup[];
@@ -44,6 +45,7 @@ function linksIn(notes: Note[], directory: string): NavLink[] {
 function buildSection(notes: Note[], section: SidebarSection): NavGroup {
 	return {
 		label: section.label,
+		category: section.category,
 		icon: section.icon,
 		links: linksIn(notes, section.directory),
 		groups: (section.groups ?? []).map(([label, folder]) => ({

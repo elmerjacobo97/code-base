@@ -14,6 +14,8 @@ import Wind from '@lucide/astro/icons/wind';
 export interface SidebarSection {
 	label: string;
 	directory: string;
+	/** Heading shown above consecutive sections that share it in the sidebar. */
+	category: string;
 	icon: AstroComponent;
 	/** Shown on the home page section cards. */
 	description: string;
@@ -26,12 +28,14 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Guía',
 		directory: 'guia',
+		category: 'Empezar',
 		icon: BookOpen,
 		description: 'Cómo está organizado el manual y cómo escribir notas.',
 	},
 	{
 		label: 'JavaScript',
 		directory: 'javascript',
+		category: 'Lenguajes',
 		icon: Braces,
 		description: 'Tipos, closures, this, event loop, promesas y módulos.',
 		groups: [
@@ -43,12 +47,14 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'TypeScript',
 		directory: 'typescript',
+		category: 'Lenguajes',
 		icon: FileType,
 		description: 'Tipos, narrowing, genéricos, utility types y tsconfig.',
 	},
 	{
 		label: 'CSS',
 		directory: 'css',
+		category: 'Frontend',
 		icon: Palette,
 		description:
 			'Box model, cascada, @layer, Flexbox, Grid, container queries, tokens, animaciones y accesibilidad.',
@@ -61,6 +67,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Tailwind CSS',
 		directory: 'tailwindcss',
+		category: 'Frontend',
 		icon: Wind,
 		description:
 			'Tailwind v4 CSS-first, @theme, scanner estático, container queries, cn(), variantes, @utility y accesibilidad.',
@@ -72,6 +79,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'React',
 		directory: 'react',
+		category: 'Frontend',
 		icon: Atom,
 		description:
 			'Componentes, estado, Efectos, React Compiler, Suspense, Actions, Server Components, datos, bundle, testing y accesibilidad.',
@@ -85,6 +93,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Accesibilidad',
 		directory: 'accesibilidad',
+		category: 'Frontend',
 		icon: PersonArmsSpread,
 		description:
 			'WCAG 2.2, HTML semántico, ARIA, teclado y foco, formularios, diálogos, color y movimiento, UX claro y auditoría.',
@@ -98,6 +107,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Laravel',
 		directory: 'laravel',
+		category: 'Backend y datos',
 		icon: Server,
 		description: 'Ciclo de vida, service container, Eloquent, seguridad, colas y testing en PHP.',
 		groups: [
@@ -111,6 +121,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'PostgreSQL',
 		directory: 'postgresql',
+		category: 'Backend y datos',
 		icon: Database,
 		description:
 			'Modelado, tipos, índices, EXPLAIN ANALYZE, transacciones, JSONB, migraciones seguras, RLS y pooling.',
@@ -123,6 +134,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Git',
 		directory: 'git',
+		category: 'Herramientas y conceptos',
 		icon: GitBranch,
 		description:
 			'Modelo interno, commits atómicos, ramas, rebase, rescate del historial, worktrees y seguridad.',
@@ -136,6 +148,7 @@ export const sidebarSections: SidebarSection[] = [
 	{
 		label: 'Conceptos',
 		directory: 'conceptos',
+		category: 'Herramientas y conceptos',
 		icon: Layers,
 		description: 'Seguridad, rendimiento, SEO, arquitectura y HTTP.',
 	},
