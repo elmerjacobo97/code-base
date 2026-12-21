@@ -1,0 +1,88 @@
+---
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
+import Icon from './Icon.astro';
+
+interface Props {
+	noteHref: string;
+}
+
+const { noteHref } = Astro.props;
+---
+
+<button
+	type="button"
+	data-read-note
+	data-note-href={noteHref}
+	aria-pressed="false"
+	class="group/read inline-flex cursor-pointer items-center gap-2 rounded-lg border border-rule bg-surface-inset px-3.5 py-2 text-micro tracking-meta text-secondary uppercase transition-colors hover:border-rule-strong hover:bg-surface hover:text-foreground data-read:border-[color-mix(in_srgb,var(--color-success)_45%,var(--color-rule))] data-read:bg-[color-mix(in_srgb,var(--color-success)_var(--tint-strength),var(--color-surface-inset))] data-read:text-success"
+>
+	<Icon icon={CircleCheck} size={15} class="shrink-0 group-data-read/read:hidden" />
+	<Icon icon={CircleCheckBig} size={15} class="hidden shrink-0 group-data-read/read:block" />
+	<span class="group-data-read/read:hidden">Marcar como leída</span>
+	<span class="hidden group-data-read/read:inline">Nota leída</span>
+</button>
+
+<script>
+	import {
+		isNoteRead,
+		isNoteSaved,
+		READING_STATE_EVENT,
+		recordNoteVisit,
+		toggleNoteRead,
+		toggleNoteSaved,
+	} from '@/lib/reading-state';
+
+	function syncNoteControls() {
+		const saveBtn = document.querySelector<HTMLButtonElement>('[data-save-note]');
+		if (saveBtn?.dataset.noteHref) {
+			const saved = isNoteSaved(saveBtn.dataset.noteHref);
+			saveBtn.toggleAttribute('data-saved', saved);
+			saveBtn.setAttribute('aria-pressed', String(saved));
+			saveBtn.setAttribute('aria-label', saved ? 'Quitar de guardadas' : 'Guardar nota');
+		}
+
+		const readBtn = document.querySelector<HTMLButtonElement>('[data-read-note]');
+		if (readBtn?.dataset.noteHref) {
+			const read = isNoteRead(readBtn.dataset.noteHref);
+			readBtn.toggleAttribute('data-read', read);
+			readBtn.setAttribute('aria-pressed', String(read));
+		}
+	}
+
+	function recordCurrentNoteVisit() {
+		const saveBtn = document.querySelector<HTMLButtonElement>('[data-save-note]');
+		const href = saveBtn?.dataset.noteHref;
+		const title = saveBtn?.dataset.noteTitle;
+		const section = saveBtn?.dataset.noteSection;
+		if (href && title) {
+			recordNoteVisit({ href, title, section: section ?? '' });
+		}
+	}
+
+	document.addEventListener('astro:page-load', () => {
+		recordCurrentNoteVisit();
+		syncNoteControls();
+	});
+
+	window.addEventListener(READING_STATE_EVENT, syncNoteControls);
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		const saveBtn = event.target.closest<HTMLButtonElement>('[data-save-note]');
+		if (saveBtn?.dataset.noteHref && saveBtn.dataset.noteTitle) {
+			toggleNoteSaved({
+				href: saveBtn.dataset.noteHref,
+				title: saveBtn.dataset.noteTitle,
+				section: saveBtn.dataset.noteSection ?? '',
+			});
+			return;
+		}
+
+		const readBtn = event.target.closest<HTMLButtonElement>('[data-read-note]');
+		if (readBtn?.dataset.noteHref) {
+			toggleNoteRead(readBtn.dataset.noteHref);
+		}
+	});
+</script>

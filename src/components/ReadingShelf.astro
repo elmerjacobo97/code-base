@@ -1,0 +1,219 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Bookmark from '@lucide/astro/icons/bookmark';
+import Clock from '@lucide/astro/icons/clock';
+import X from '@lucide/astro/icons/x';
+import Icon from './Icon.astro';
+---
+
+<section
+	data-reading-shelf
+	hidden
+	aria-label="Tu lectura"
+	class="mx-auto max-w-page px-gutter pt-[clamp(2.5rem,5vw,3.5rem)]"
+>
+	<div class="overflow-hidden rounded-2xl border border-rule bg-surface-inset">
+		<div data-continue-block hidden class="border-b border-rule last:border-b-0">
+			<div class="flex items-center justify-between gap-3 border-b border-rule px-6 py-3">
+				<span class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase">
+					<Icon icon={Clock} size={14} class="text-accent" />
+					Continuar leyendo
+				</span>
+				<button
+					type="button"
+					data-dismiss-continue
+					aria-label="Ocultar última nota visitada"
+					class="grid size-7 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground"
+				>
+					<Icon icon={X} size={14} />
+				</button>
+			</div>
+			<a
+				href="/"
+				data-continue-link
+				class="group flex items-center justify-between gap-4 px-6 py-4 text-foreground no-underline transition-colors hover:bg-surface"
+			>
+				<div class="min-w-0">
+					<p
+						data-continue-section
+						class="truncate text-micro tracking-micro text-muted uppercase"
+					>
+					</p>
+					<p
+						data-continue-title
+						class="mt-1 truncate text-h3 font-bold tracking-[-0.015em] transition-colors group-hover:text-accent"
+					>
+					</p>
+				</div>
+				<Icon
+					icon={ArrowUpRight}
+					size={18}
+					class="shrink-0 text-muted transition-[color,translate] ease-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
+				/>
+			</a>
+		</div>
+
+		<div data-saved-block hidden>
+			<div class="flex items-center justify-between gap-3 border-b border-rule px-6 py-3">
+				<span class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase">
+					<Icon icon={Bookmark} size={14} class="text-accent" />
+					Notas guardadas
+				</span>
+			</div>
+			<ul
+				data-saved-list
+				class="m-0 grid list-none grid-cols-1 gap-px bg-rule p-0 sm:grid-cols-2"
+			>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<template id="shelf-icon-arrow">
+	<Icon icon={ArrowUpRight} size={14} class="shrink-0 text-muted group-hover/saved:text-accent" />
+</template>
+<template id="shelf-icon-remove">
+	<Icon icon={X} size={13} />
+</template>
+
+<script>
+	import {
+		clearLastVisited,
+		READING_STATE_EVENT,
+		readReadingState,
+		removeSavedNote,
+	} from '@/lib/reading-state';
+
+	function cloneTemplate(id: string): Node | null {
+		const tpl = document.querySelector<HTMLTemplateElement>(`#${id}`);
+		return tpl ? tpl.content.cloneNode(true) : null;
+	}
+
+	function syncSectionProgress(readSet: Set<string>) {
+		for (const card of document.querySelectorAll<HTMLElement>('[data-section-notes]')) {
+			const barWrap = card.querySelector<HTMLElement>('[data-section-progress]');
+			const barFill = card.querySelector<HTMLElement>('[data-section-progress-fill]');
+			if (!barWrap || !barFill) continue;
+
+			let hrefs: string[] = [];
+			try {
+				const parsed: unknown = JSON.parse(card.dataset.sectionNotes ?? '[]');
+				if (Array.isArray(parsed)) {
+					hrefs = parsed.filter((item): item is string => typeof item === 'string');
+				}
+			} catch {
+				hrefs = [];
+			}
+
+			if (hrefs.length === 0) continue;
+			const readCount = hrefs.filter((href) => readSet.has(href)).length;
+			const ratio = readCount / hrefs.length;
+
+			barWrap.toggleAttribute('data-active', readCount > 0);
+			barFill.style.transform = `scaleX(${ratio})`;
+			barFill.toggleAttribute('data-complete', readCount === hrefs.length);
+		}
+	}
+
+	function renderReadingShelf() {
+		const state = readReadingState();
+		syncSectionProgress(new Set(state.read));
+
+		const shelf = document.querySelector<HTMLElement>('[data-reading-shelf]');
+		if (!shelf) return;
+
+		const continueBlock = shelf.querySelector<HTMLElement>('[data-continue-block]');
+		const continueLink = shelf.querySelector<HTMLAnchorElement>('[data-continue-link]');
+		const continueSection = shelf.querySelector<HTMLElement>('[data-continue-section]');
+		const continueTitle = shelf.querySelector<HTMLElement>('[data-continue-title]');
+		const savedBlock = shelf.querySelector<HTMLElement>('[data-saved-block]');
+		const savedList = shelf.querySelector<HTMLUListElement>('[data-saved-list]');
+		if (
+			!continueBlock ||
+			!continueLink ||
+			!continueSection ||
+			!continueTitle ||
+			!savedBlock ||
+			!savedList
+		) {
+			return;
+		}
+
+		const hasContinue = Boolean(state.lastVisited);
+		const hasSaved = state.saved.length > 0;
+
+		shelf.hidden = !hasContinue && !hasSaved;
+		continueBlock.hidden = !hasContinue;
+		savedBlock.hidden = !hasSaved;
+
+		if (state.lastVisited) {
+			continueLink.href = state.lastVisited.href;
+			continueSection.textContent = state.lastVisited.section;
+			continueSection.hidden = !state.lastVisited.section;
+			continueTitle.textContent = state.lastVisited.title;
+		}
+
+		savedList.replaceChildren();
+		if (hasSaved) {
+			for (const item of state.saved) {
+				const li = document.createElement('li');
+				li.className = 'flex items-center bg-surface-inset last:odd:sm:col-span-2';
+
+				const link = document.createElement('a');
+				link.href = item.href;
+				link.className =
+					'group/saved flex min-w-0 flex-1 items-center justify-between gap-3 px-6 py-3.5 text-foreground no-underline transition-colors hover:bg-surface';
+
+				const textWrap = document.createElement('div');
+				textWrap.className = 'min-w-0';
+
+				if (item.section) {
+					const sectionEl = document.createElement('p');
+					sectionEl.className = 'truncate text-micro tracking-micro text-muted uppercase';
+					sectionEl.textContent = item.section;
+					textWrap.append(sectionEl);
+				}
+
+				const titleEl = document.createElement('p');
+				titleEl.className =
+					'truncate text-meta font-bold text-foreground transition-colors group-hover/saved:text-accent';
+				titleEl.textContent = item.title;
+				textWrap.append(titleEl);
+
+				link.append(textWrap);
+				const arrow = cloneTemplate('shelf-icon-arrow');
+				if (arrow) link.append(arrow);
+
+				const removeBtn = document.createElement('button');
+				removeBtn.type = 'button';
+				removeBtn.dataset.removeSaved = item.href;
+				removeBtn.setAttribute('aria-label', `Quitar ${item.title} de guardadas`);
+				removeBtn.className =
+					'mr-3 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground';
+				const removeIcon = cloneTemplate('shelf-icon-remove');
+				if (removeIcon) removeBtn.append(removeIcon);
+
+				li.append(link, removeBtn);
+				savedList.append(li);
+			}
+		}
+	}
+
+	document.addEventListener('astro:page-load', renderReadingShelf);
+	window.addEventListener(READING_STATE_EVENT, renderReadingShelf);
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		if (event.target.closest('[data-dismiss-continue]')) {
+			clearLastVisited();
+			return;
+		}
+
+		const removeBtn = event.target.closest<HTMLButtonElement>('[data-remove-saved]');
+		const href = removeBtn?.dataset.removeSaved;
+		if (href) {
+			removeSavedNote(href);
+		}
+	});
+</script>

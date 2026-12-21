@@ -1,16 +1,17 @@
 ---
-import CalendarCheck from '@lucide/astro/icons/calendar-check';
 import type { MarkdownHeading } from 'astro';
 import CodeCopy from '@/components/CodeCopy.astro';
 import DiagramZoom from '@/components/DiagramZoom.astro';
 import Header from '@/components/Header.astro';
-import Icon from '@/components/Icon.astro';
+import HeadingAnchors from '@/components/HeadingAnchors.astro';
 import LocalNav from '@/components/LocalNav.astro';
+import NoteActions from '@/components/NoteActions.astro';
 import NoteMeta from '@/components/NoteMeta.astro';
+import NoteReadToggle from '@/components/NoteReadToggle.astro';
 import PageNavigation from '@/components/PageNavigation.astro';
+import ReadingProgress from '@/components/ReadingProgress.astro';
 import Sidebar from '@/components/Sidebar.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
-import { site } from '@/config/site';
 import {
 	buildSidebar,
 	findAdjacentLinks,
@@ -18,7 +19,13 @@ import {
 	findSectionLabel,
 	flattenSidebar,
 } from '@/lib/navigation';
-import { getNotes, type Note, noteHref } from '@/lib/notes';
+import {
+	estimateReadingMinutes,
+	getNotes,
+	type Note,
+	noteHref,
+	noteMarkdownPath,
+} from '@/lib/notes';
 import { noteJsonLd, ogImagePath } from '@/lib/seo';
 import BaseLayout from './BaseLayout.astro';
 
@@ -29,15 +36,14 @@ interface Props {
 
 const { note, headings } = Astro.props;
 const currentHref = noteHref(note.id);
-const sidebarGroups = buildSidebar(await getNotes());
+const markdownHref = noteMarkdownPath(note.id);
+const readingMinutes = estimateReadingMinutes(note.body);
+const notes = await getNotes();
+const sidebarGroups = buildSidebar(notes);
 const { previous, next } = findAdjacentLinks(flattenSidebar(sidebarGroups), currentHref);
 const sectionLabel = findSectionLabel(note.id);
 const section = findSection(note.id);
 const updatedOn = note.data.updatedOn;
-const updatedOnLabel = updatedOn?.toLocaleDateString(site.locale, {
-	dateStyle: 'long',
-	timeZone: 'UTC',
-});
 const breadcrumbs = [
 	{ name: 'Inicio', path: '/' },
 	...(section && section.directory !== note.id
@@ -53,9 +59,11 @@ const breadcrumbs = [
 	ogImage={ogImagePath(note.id)}
 	type="article"
 	modifiedOn={updatedOn}
+	markdownHref={markdownHref}
 	jsonLd={noteJsonLd(note, breadcrumbs)}
 >
 	<Header />
+	<ReadingProgress />
 	<LocalNav headings={headings} />
 	<div
 		class="grid grid-cols-1 lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)] xl:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)_var(--spacing-toc)]"
@@ -64,37 +72,39 @@ const breadcrumbs = [
 		<main class="min-w-0 px-gutter pt-8 pb-16 lg:px-[clamp(1.5rem,4vw,4rem)] lg:pt-12 lg:pb-24">
 			<article data-pagefind-body>
 				<header class="max-w-content pb-8">
-					{
-						sectionLabel && (
-							<p class="mb-4 text-micro leading-[1.35] tracking-micro text-muted uppercase">
-								{sectionLabel}
-							</p>
-						)
-					}
+					<div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+						{
+							sectionLabel && (
+								<p class="text-micro leading-[1.35] tracking-micro text-muted uppercase">
+									{sectionLabel}
+								</p>
+							)
+						}
+						<NoteActions
+							markdownHref={markdownHref}
+							noteHref={currentHref}
+							noteTitle={note.data.title}
+							noteSection={sectionLabel ?? ''}
+						/>
+					</div>
 					<h1 class="mb-4 text-h1 leading-[1.08] font-bold tracking-[-0.025em]">
 						{note.data.title}
 					</h1>
 					<p class="mb-6 text-lead leading-[1.52] text-secondary">{note.data.description}</p>
-					<NoteMeta data={note.data} />
+					<NoteMeta data={note.data} readingMinutes={readingMinutes} />
 				</header>
 				<div class="prose">
 					<slot />
 				</div>
 			</article>
-			{
-				updatedOn && (
-					<p class="mt-14 flex max-w-content justify-end text-micro tracking-meta text-muted uppercase">
-						<time datetime={updatedOn.toISOString()} class="inline-flex items-center gap-1.5">
-							<Icon icon={CalendarCheck} size={13} />
-							Revisado {updatedOnLabel}
-						</time>
-					</p>
-				)
-			}
-			<PageNavigation previous={previous} next={next} compact={Boolean(updatedOn)} />
+			<div data-note-footer-actions class="mt-14 flex max-w-content justify-end">
+				<NoteReadToggle noteHref={currentHref} />
+			</div>
+			<PageNavigation previous={previous} next={next} compact />
 		</main>
 		<TableOfContents headings={headings} />
 	</div>
 	<CodeCopy />
 	<DiagramZoom />
+	<HeadingAnchors />
 </BaseLayout>

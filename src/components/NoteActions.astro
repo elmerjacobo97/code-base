@@ -1,0 +1,63 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Bookmark from '@lucide/astro/icons/bookmark';
+import BookmarkCheck from '@lucide/astro/icons/bookmark-check';
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import Icon from './Icon.astro';
+
+interface Props {
+	markdownHref: string;
+	noteHref: string;
+	noteTitle: string;
+	noteSection: string;
+}
+
+const { markdownHref, noteHref, noteTitle, noteSection } = Astro.props;
+---
+
+<div
+	data-note-actions
+	data-pagefind-ignore
+	class="inline-flex shrink-0 items-stretch gap-px overflow-hidden rounded-lg border border-rule bg-rule transition-colors hover:border-rule-strong"
+>
+	<button
+		type="button"
+		data-save-note
+		data-note-href={noteHref}
+		data-note-title={noteTitle}
+		data-note-section={noteSection}
+		aria-pressed="false"
+		aria-label="Guardar nota"
+		title="Guardar nota"
+		class="group/save inline-flex cursor-pointer items-center gap-1.5 bg-surface-inset px-2.5 py-1.25 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground data-saved:text-accent"
+	>
+		<Icon icon={Bookmark} size={13} class="shrink-0 group-data-saved/save:hidden" />
+		<Icon icon={BookmarkCheck} size={13} class="hidden shrink-0 group-data-saved/save:block" />
+		<span class="group-data-saved/save:hidden">Guardar</span>
+		<span class="hidden group-data-saved/save:inline">Guardada</span>
+	</button>
+	<button
+		type="button"
+		data-copy-url={markdownHref}
+		class="group/copy inline-flex cursor-pointer items-center gap-1.5 bg-surface-inset px-2.75 py-1.25 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground data-copied:text-success"
+		aria-label="Copiar nota en Markdown para IA"
+	>
+		<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
+		<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
+		<span class="group-data-copied/copy:hidden">Copiar .md</span>
+		<span class="hidden group-data-copied/copy:inline">Copiado</span>
+	</button>
+	<a
+		href={markdownHref}
+		target="_blank"
+		rel="noreferrer"
+		data-astro-reload
+		class="inline-flex items-center gap-1 bg-surface-inset px-2.25 py-1.25 font-mono text-micro text-muted no-underline transition-colors hover:bg-surface hover:text-accent"
+		title="Abrir Markdown sin formato"
+		aria-label="Abrir nota en Markdown sin formato"
+	>
+		<span>.md</span>
+		<Icon icon={ArrowUpRight} size={12} class="shrink-0" />
+	</a>
+</div>

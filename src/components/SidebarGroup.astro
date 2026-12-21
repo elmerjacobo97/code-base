@@ -21,7 +21,7 @@ function containsHref(item: NavGroup, href: string): boolean {
 
 const isOpen = !isNested && containsHref(group, currentHref);
 const linkClasses =
-	'relative block py-1.5 pl-6.5 text-[0.9rem] leading-[1.45] text-muted no-underline transition-colors hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-accent aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-2.25 aria-[current=page]:before:left-2 aria-[current=page]:before:w-0.5 aria-[current=page]:before:rounded-xs aria-[current=page]:before:bg-accent';
+	'relative block py-1.5 pr-6 pl-6.5 text-[0.9rem] leading-[1.45] text-muted no-underline transition-colors hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-accent aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-2.25 aria-[current=page]:before:left-2 aria-[current=page]:before:w-0.5 aria-[current=page]:before:rounded-xs aria-[current=page]:before:bg-accent';
 ---
 
 {

@@ -53,11 +53,25 @@ const { groups, currentHref } = Astro.props;
 </div>
 
 <script>
+	import { READING_STATE_EVENT, readReadingState } from '@/lib/reading-state';
+
 	// The sidebar persists across navigations (keeps open groups). Astro only keeps its
 	// scroll when the browser supports moveBefore(); elsewhere (Safari, Firefox) moving
 	// the element resets it, so the position is saved before the swap and restored after.
 	let sidebarScrollTop = 0;
 	let activeGroup: HTMLDetailsElement | null = null;
+
+	function syncSidebarReadingMarkers() {
+		const state = readReadingState();
+		const readSet = new Set(state.read);
+		const savedSet = new Set(state.saved.map((item) => item.href));
+
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-sidebar] a')) {
+			const href = link.getAttribute('href') ?? '';
+			link.toggleAttribute('data-read', readSet.has(href));
+			link.toggleAttribute('data-saved', savedSet.has(href));
+		}
+	}
 
 	function scrollActiveLinkIntoView(scroller: Element, link: HTMLAnchorElement) {
 		const scrollerRect = scroller.getBoundingClientRect();
@@ -80,8 +94,12 @@ const { groups, currentHref } = Astro.props;
 		if (scroller) scroller.scrollTop = sidebarScrollTop;
 	});
 
+	window.addEventListener(READING_STATE_EVENT, syncSidebarReadingMarkers);
+
 	// Sync the server-rendered active link, expand its section and ensure it is visible.
 	document.addEventListener('astro:page-load', () => {
+		syncSidebarReadingMarkers();
+
 		const scroller = document.querySelector('[data-sidebar-scroll]');
 		let activeLink: HTMLAnchorElement | null = null;
 
