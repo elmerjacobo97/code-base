@@ -1,4 +1,5 @@
 import type { AstroComponent } from '@lucide/astro';
+import Atom from '@lucide/astro/icons/atom';
 import BookOpen from '@lucide/astro/icons/book-open';
 import Braces from '@lucide/astro/icons/braces';
 import Database from '@lucide/astro/icons/database';
@@ -65,6 +66,19 @@ export const sidebarSections: SidebarSection[] = [
 		groups: [
 			['Fundamentos', 'fundamentos'],
 			['Patrones y mantenimiento', 'patrones'],
+		],
+	},
+	{
+		label: 'React',
+		directory: 'react',
+		icon: Atom,
+		description:
+			'Componentes, estado, Efectos, React Compiler, Suspense, Actions, Server Components, datos, bundle, testing y accesibilidad.',
+		groups: [
+			['Fundamentos', 'fundamentos'],
+			['Hooks y rendimiento', 'rendimiento'],
+			['React 19 y servidor', 'react-19'],
+			['Datos, carga y calidad', 'calidad'],
 		],
 	},
 	{
