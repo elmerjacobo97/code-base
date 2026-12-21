@@ -1,3 +1,9 @@
+export const skillsRepo = 'elmerjacobo97/code-base';
+
+export const skillsInstallCommand = `npx skills@latest add ${skillsRepo}`;
+
+export const skillsAgents = ['Claude Code', 'Codex', 'Cursor', 'OpenCode'] as const;
+
 export interface SkillPack {
 	/** Section folder inside src/content/notes/ and slug for /rules/<section>.md. */
 	section: string;

@@ -1,0 +1,146 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import X from '@lucide/astro/icons/x';
+import Icon from './Icon.astro';
+---
+
+<dialog
+	data-rules-dialog
+	aria-labelledby="rules-dialog-title"
+	class="m-auto h-[min(84dvh,52rem)] max-h-[90dvh] w-[min(92vw,56rem)] max-w-none overflow-hidden overscroll-contain rounded-2xl border border-rule-strong bg-surface-inset p-0 text-foreground backdrop:bg-canvas/80 backdrop:backdrop-blur-[6px] open:flex open:flex-col"
+>
+	<header
+		class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-rule bg-surface px-5 py-3.5"
+	>
+		<div class="min-w-0">
+			<p
+				data-rules-dialog-skill
+				class="truncate font-mono text-micro leading-[1.35] tracking-[0.04em] text-muted"
+			>
+			</p>
+			<h2 id="rules-dialog-title" data-rules-dialog-title class="truncate text-base font-bold">
+				Reglas destiladas
+			</h2>
+		</div>
+		<div class="flex items-center gap-1.5">
+			<button
+				type="button"
+				data-rules-dialog-copy
+				data-copy-url=""
+				class="group/copy inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-rule bg-surface-inset px-2.75 text-micro tracking-meta text-secondary uppercase transition-colors hover:border-rule-strong hover:text-foreground data-copied:text-success"
+			>
+				<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
+				<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
+				<span class="group-data-copied/copy:hidden">Copiar</span>
+				<span class="hidden group-data-copied/copy:inline">Copiado</span>
+			</button>
+			<a
+				href="/llms.txt"
+				target="_blank"
+				rel="noreferrer"
+				data-astro-reload
+				data-rules-dialog-raw
+				class="inline-flex h-8 items-center gap-1 rounded-md border border-rule bg-surface-inset px-2.5 font-mono text-micro text-secondary no-underline transition-colors hover:border-rule-strong hover:text-accent"
+			>
+				<span>Raw</span>
+				<Icon icon={ArrowUpRight} size={13} />
+			</a>
+			<button
+				type="button"
+				data-rules-dialog-close
+				aria-label="Cerrar vista previa (Esc)"
+				class="grid size-8 cursor-pointer place-items-center rounded-md border border-rule bg-surface-inset text-secondary transition-colors hover:border-rule-strong hover:text-foreground"
+			>
+				<Icon icon={X} size={16} />
+			</button>
+		</div>
+	</header>
+	<div class="min-h-0 flex-1 scrollbar-thin overflow-auto p-5 sm:p-6">
+		<pre
+			data-rules-dialog-body
+			class="m-0 font-mono text-[0.825rem] leading-[1.7] wrap-break-word whitespace-pre-wrap text-secondary"
+		>Cargando reglas...</pre>
+	</div>
+</dialog>
+
+<script>
+	import { fetchCachedText, prefetchText } from '@/lib/clipboard';
+
+	let previewSeq = 0;
+
+	function getDialogParts() {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-rules-dialog]');
+		if (!dialog) return null;
+		const title = dialog.querySelector<HTMLElement>('[data-rules-dialog-title]');
+		const skill = dialog.querySelector<HTMLElement>('[data-rules-dialog-skill]');
+		const body = dialog.querySelector<HTMLPreElement>('[data-rules-dialog-body]');
+		const copyBtn = dialog.querySelector<HTMLButtonElement>('[data-rules-dialog-copy]');
+		const rawLink = dialog.querySelector<HTMLAnchorElement>('[data-rules-dialog-raw]');
+		if (!title || !skill || !body || !copyBtn || !rawLink) return null;
+		return { dialog, title, skill, body, copyBtn, rawLink };
+	}
+
+	async function openRulesPreview(trigger: HTMLButtonElement) {
+		const parts = getDialogParts();
+		const url = trigger.dataset.previewRules;
+		if (!parts || !url) return;
+
+		const currentSeq = ++previewSeq;
+		parts.title.textContent = trigger.dataset.previewTitle ?? 'Reglas destiladas';
+		parts.skill.textContent = trigger.dataset.previewSkill ?? '';
+		parts.copyBtn.dataset.copyUrl = url;
+		delete parts.copyBtn.dataset.copied;
+		parts.rawLink.href = url;
+		parts.body.textContent = 'Cargando reglas...';
+
+		parts.dialog.showModal();
+		parts.body.parentElement?.scrollTo({ top: 0 });
+
+		try {
+			const markdown = await fetchCachedText(url);
+			if (currentSeq !== previewSeq) return;
+			parts.body.textContent = markdown;
+		} catch {
+			if (currentSeq !== previewSeq) return;
+			parts.body.textContent = 'No se pudo cargar el archivo de reglas. Intenta abrir el enlace Raw.';
+		}
+	}
+
+	function closeRulesPreview() {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-rules-dialog]');
+		if (dialog?.open) dialog.close();
+	}
+
+	const warmPreview = (event: Event) => {
+		if (!(event.target instanceof Element)) return;
+		const trigger = event.target.closest<HTMLButtonElement>('[data-preview-rules]');
+		const url = trigger?.dataset.previewRules;
+		if (url) prefetchText(url);
+	};
+
+	document.addEventListener('pointerover', warmPreview, { passive: true });
+	document.addEventListener('focusin', warmPreview);
+	document.addEventListener('astro:before-swap', closeRulesPreview);
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		const trigger = event.target.closest<HTMLButtonElement>('[data-preview-rules]');
+		if (trigger) {
+			void openRulesPreview(trigger);
+			return;
+		}
+
+		if (event.target.closest('[data-rules-dialog-close]')) {
+			closeRulesPreview();
+			return;
+		}
+
+		const dialog = event.target.closest<HTMLDialogElement>('[data-rules-dialog]');
+		if (dialog && event.target === dialog) {
+			closeRulesPreview();
+		}
+	});
+</script>

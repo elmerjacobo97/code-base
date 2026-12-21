@@ -1,0 +1,295 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import Eye from '@lucide/astro/icons/eye';
+import FileCode from '@lucide/astro/icons/file-code';
+import FileText from '@lucide/astro/icons/file-text';
+import Terminal from '@lucide/astro/icons/terminal';
+import Header from '@/components/Header.astro';
+import Icon from '@/components/Icon.astro';
+import RulesPreviewDialog from '@/components/RulesPreviewDialog.astro';
+import { site } from '@/config/site';
+import { skillsAgents, skillsInstallCommand } from '@/config/skills';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { absoluteUrl, ogImagePath, skillsPageJsonLd } from '@/lib/seo';
+import { getSkillPackViews } from '@/lib/skills';
+
+const packs = getSkillPackViews();
+
+const pageTitle = 'Skills para agentes';
+const pageDescription =
+	'Estándares, riesgos y checklists destilados automáticamente desde las notas de Code Base para Claude Code, Codex, Cursor y OpenCode.';
+
+const aiEndpoints = [
+	{
+		icon: FileText,
+		path: '/llms.txt',
+		href: '/llms.txt',
+		title: 'Índice para LLMs',
+		body: 'Mapa de todas las notas en orden de lectura y catálogo de reglas según llmstxt.org.',
+	},
+	{
+		icon: BookOpen,
+		path: '/llms-full.txt',
+		href: '/llms-full.txt',
+		title: 'Manual completo',
+		body: 'Todas las notas concatenadas en un solo documento Markdown para ingesta en una petición.',
+	},
+	{
+		icon: FileCode,
+		path: '/<nota>.md',
+		href: '/javascript/asincronia/event-loop.md',
+		title: 'Markdown por nota',
+		body: 'Cualquier nota está disponible como Markdown limpio añadiendo .md a su URL o desde su botón superior.',
+	},
+];
+---
+
+<BaseLayout
+	title={pageTitle}
+	description={pageDescription}
+	ogImage={ogImagePath('skills')}
+	jsonLd={skillsPageJsonLd(pageTitle, pageDescription)}
+>
+	<Header />
+	<main>
+		<section
+			class="border-b border-rule ambient pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.5rem)]"
+		>
+			<div
+				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-10 px-gutter lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end"
+			>
+				<div>
+					<h1 class="text-h1 leading-[1.02] font-bold tracking-[-0.025em]">
+						{pageTitle}
+					</h1>
+					<p class="mt-4 max-w-[48ch] text-lead leading-[1.48] text-secondary">
+						Las reglas prácticas, riesgos y checklists de cada sección destilados desde el manual,
+						para que tus agentes apliquen el mismo criterio sin cargar las explicaciones
+						pedagógicas.
+					</p>
+					<p class="mt-4 text-micro tracking-meta text-muted uppercase">
+						{skillsAgents.join(' · ')}
+					</p>
+				</div>
+
+				<aside
+					class="overflow-hidden rounded-2xl border border-rule bg-surface-inset"
+					aria-label="Comando de instalación"
+				>
+					<div class="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
+						<span
+							class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase"
+						>
+							<Icon icon={Terminal} size={14} class="text-accent" />
+							Instalación
+						</span>
+					</div>
+					<div class="scrollbar-thin overflow-x-auto px-5 py-4.5">
+						<code class="block font-mono text-[0.84rem] whitespace-nowrap text-foreground">
+							<span class="mr-2 text-muted select-none" aria-hidden="true">$</span>{
+								skillsInstallCommand
+							}
+						</code>
+					</div>
+					<div
+						class="flex flex-wrap items-center justify-end gap-3 border-t border-rule bg-surface/50 px-5 py-3"
+					>
+						<button
+							type="button"
+							data-copy-text={skillsInstallCommand}
+							class="group/copy inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3.5 text-micro font-bold tracking-meta text-on-accent uppercase transition-opacity hover:opacity-90 data-copied:bg-surface data-copied:text-success"
+						>
+							<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
+							<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
+							<span class="group-data-copied/copy:hidden">Copiar comando</span>
+							<span class="hidden group-data-copied/copy:inline">Copiado</span>
+						</button>
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<section
+			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)]"
+			id="packs"
+			aria-labelledby="packs-heading"
+		>
+			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+				<h2 id="packs-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+					Packs destilados
+				</h2>
+				<p class="text-[0.95rem] text-muted">
+					Copia el Markdown de reglas, inspecciónalo aquí o salta a la sección del manual.
+				</p>
+			</header>
+
+			<div class="grid grid-cols-1 gap-4.5 md:grid-cols-2">
+				{
+					packs.map((pack) => (
+						<article class="sheen flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong">
+							<div class="flex flex-1 flex-col gap-3.5 px-6 pt-6 pb-5.5">
+								<div class="flex items-start justify-between gap-4">
+									<div class="flex min-w-0 items-center gap-3.5">
+										<span class="grid size-10 shrink-0 place-items-center rounded-xl border border-rule bg-surface-raised text-accent">
+											<Icon icon={pack.icon} size={20} />
+										</span>
+										<div class="min-w-0">
+											<h3 class="truncate text-h3 leading-[1.2] font-bold tracking-[-0.015em]">
+												{pack.label}
+											</h3>
+											<p class="mt-0.5 truncate font-mono text-micro text-muted">
+												{pack.skillName}
+											</p>
+										</div>
+									</div>
+									<a
+										href={pack.sectionHref}
+										class="inline-flex shrink-0 items-center gap-1 pt-1 text-micro tracking-meta text-muted uppercase no-underline transition-colors hover:text-accent"
+									>
+										<span>Manual</span>
+										<Icon icon={ArrowUpRight} size={13} class="shrink-0" />
+									</a>
+								</div>
+								<p class="text-[0.95rem] leading-[1.55] text-muted">{pack.summary}</p>
+							</div>
+
+							<div class="grid grid-cols-3 gap-px border-t border-rule bg-rule">
+								<button
+									type="button"
+									data-copy-url={pack.rulesHref}
+									class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-foreground uppercase transition-colors hover:bg-surface data-copied:text-success"
+								>
+									<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
+									<Icon
+										icon={Check}
+										size={13}
+										class="hidden shrink-0 group-data-copied/copy:block"
+									/>
+									<span class="group-data-copied/copy:hidden">Copiar</span>
+									<span class="hidden group-data-copied/copy:inline">Copiado</span>
+								</button>
+								<button
+									type="button"
+									data-preview-rules={pack.rulesHref}
+									data-preview-title={`Reglas de ${pack.label}`}
+									data-preview-skill={pack.skillName}
+									class="inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground"
+								>
+									<Icon icon={Eye} size={13} class="shrink-0" />
+									<span>Ver reglas</span>
+								</button>
+								<a
+									href={pack.rulesHref}
+									target="_blank"
+									rel="noreferrer"
+									data-astro-reload
+									class="inline-flex items-center justify-center gap-1 bg-surface-inset p-3 font-mono text-micro text-secondary no-underline transition-colors hover:bg-surface hover:text-accent"
+									title={`Abrir ${pack.rulesHref}`}
+								>
+									<span>Raw .md</span>
+									<Icon icon={ArrowUpRight} size={12} class="shrink-0" />
+								</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section
+			class="mx-auto max-w-page px-gutter pt-[clamp(3.25rem,6.5vw,4.75rem)] pb-[clamp(4rem,7vw,5.5rem)]"
+			id="endpoints"
+			aria-labelledby="endpoints-heading"
+		>
+			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+				<h2 id="endpoints-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+					Endpoints Markdown y LLMs
+				</h2>
+				<p class="text-[0.95rem] text-muted">
+					Texto plano y Markdown limpio listos para pegar en prompts o indexar con crawlers de IA.
+				</p>
+			</header>
+
+			<ul
+				class="m-0 grid list-none grid-cols-1 gap-px overflow-hidden rounded-2xl border border-rule bg-rule p-0 md:grid-cols-3"
+			>
+				{
+					aiEndpoints.map((endpoint) => (
+						<li class="flex flex-col gap-2.5 bg-surface-inset px-6 py-5.5">
+							<span class="mb-1 inline-flex text-accent">
+								<Icon icon={endpoint.icon} size={18} />
+							</span>
+							<h3 class="text-base leading-[1.3] font-bold">{endpoint.title}</h3>
+							<p class="flex-1 text-[0.9rem] leading-[1.55] text-muted">{endpoint.body}</p>
+							<div class="mt-2 flex items-center justify-between gap-3 border-t border-rule pt-3">
+								<a
+									href={endpoint.href}
+									target="_blank"
+									rel="noreferrer"
+									data-astro-reload
+									class="inline-flex items-center gap-1 font-mono text-micro text-secondary no-underline transition-colors hover:text-accent"
+								>
+									<span>{endpoint.path}</span>
+									<Icon icon={ArrowUpRight} size={12} class="shrink-0" />
+								</a>
+								<button
+									type="button"
+									data-copy-text={absoluteUrl(endpoint.href)}
+									class="group/copy inline-flex cursor-pointer items-center gap-1 text-micro tracking-meta text-muted uppercase transition-colors hover:text-foreground data-copied:text-success"
+									aria-label={`Copiar URL de ${endpoint.path}`}
+								>
+									<Icon icon={Copy} size={12} class="shrink-0 group-data-copied/copy:hidden" />
+									<Icon
+										icon={Check}
+										size={12}
+										class="hidden shrink-0 group-data-copied/copy:block"
+									/>
+									<span class="group-data-copied/copy:hidden">Copiar URL</span>
+									<span class="hidden group-data-copied/copy:inline">Copiada</span>
+								</button>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
+
+	<footer class="border-t border-rule py-6">
+		<div
+			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
+		>
+			<p class="inline-flex items-center gap-2.25">
+				{site.title}
+			</p>
+			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">
+				<a href="/" class="no-underline transition-colors hover:text-accent"> Inicio </a>
+				<a href="/guia/como-usar-este-manual/" class="no-underline transition-colors hover:text-accent">
+					Guía
+				</a>
+				<a
+					href="/rss.xml"
+					target="_blank"
+					rel="noreferrer"
+					data-astro-reload
+					class="no-underline transition-colors hover:text-accent"
+				>
+					RSS
+				</a>
+				<a
+					href={site.author.url}
+					target="_blank"
+					rel="noreferrer"
+					class="no-underline transition-colors hover:text-accent"
+				>
+					{site.author.name}
+				</a>
+			</nav>
+		</div>
+	</footer>
+
+	<RulesPreviewDialog />
+</BaseLayout>
