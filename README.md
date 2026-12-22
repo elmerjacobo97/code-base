@@ -13,7 +13,7 @@ Construido con [Astro](https://astro.build) (sin frameworks de UI). Contenido en
 | `pnpm install`      | Instala dependencias                                    |
 | `pnpm dev`          | Servidor local en `localhost:4321` (sin búsqueda)       |
 | `pnpm check`        | Valida tipos y frontmatter de las notas                 |
-| `pnpm skills:sync`  | Regenera `skills/*/references/rules.md` desde las notas |
+| `pnpm skills:sync`  | Regenera `skills/*/references/` desde las notas |
 | `pnpm skills:check` | Verifica que las reglas de las skills estén al día      |
 | `pnpm build`        | Build estático en `dist/` + índice de búsqueda          |
 | `pnpm preview`      | Sirve el build localmente (con búsqueda)                |
@@ -42,7 +42,7 @@ npx skills@latest add elmerjacobo97/code-base
 | `postgres-standards`    | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`  |
 | `engineering-standards` | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO    | `/rules/conceptos.md`   |
 
-Cada skill incluye su copia local en `skills/<nombre>/references/rules.md` para funcionar offline, y el sitio publica el mismo Markdown en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
+Cada skill funciona offline: `references/index.md` lista los temas y `references/rules/<tema>.md` contiene las reglas de cada uno, para que el agente abra solo los que necesita. El sitio publica todas las reglas de una sección en un solo archivo en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
 
 ## Arquitectura
 
@@ -76,7 +76,7 @@ src/
   styles/              # global.css (tokens, prose) + fonts.css (@font-face)
   fonts/               # Geist Pixel (UI and text) + Geist Mono (code), OFL
 skills/                # installable agent skills (npx skills@latest add ...)
-scripts/sync-skills.ts # regenerates skills/*/references/rules.md from notes
+scripts/sync-skills.ts # regenerates skills/*/references/ from notes
 templates/note.md      # template for new notes
 ```
 

@@ -21,14 +21,14 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 
 - SEO lives in `SeoHead.astro` + `src/lib/seo.ts`; site URL and author in `src/config/site.ts`. New page types must pass `title`, `description` and, if relevant, `jsonLd` / `ogImage` to `BaseLayout`.
 - Generated files (`/og/*.png`, `/icons/*.png`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rules/<section>.md`, `site.webmanifest`) are endpoints in `src/pages/`; never commit them to `public/`.
-- Agent skills live in `skills/<name>/SKILL.md` (installable via `npx skills@latest add elmerjacobo97/code-base`). Distilled `references/rules.md` files and `/rules/<section>.md` endpoints are configured in `src/config/skills.ts` and built from notes via `src/lib/rules.ts` (`pnpm skills:sync` / `pnpm skills:check`).
+- Agent skills live in `skills/<name>/SKILL.md` (installable via `npx skills@latest add elmerjacobo97/code-base`). Each skill ships `references/index.md` (topic list) plus one `references/rules/<topic>.md` per note, so agents open only what they need; note file names must be unique within a section. These generated files and the all-in-one `/rules/<section>.md` endpoints are configured in `src/config/skills.ts` and built from notes via `src/lib/rules.ts` (`pnpm skills:sync` / `pnpm skills:check`).
 
 ## Development
 
 ```
 pnpm dev        # dev server (search only works after build)
 pnpm check        # types + frontmatter
-pnpm skills:sync  # regenerate skills/*/references/rules.md from notes
+pnpm skills:sync  # regenerate skills/*/references/ from notes
 pnpm skills:check # verify skill rules are in sync with notes
 pnpm build        # static build + Pagefind index
 pnpm preview    # serve the build
