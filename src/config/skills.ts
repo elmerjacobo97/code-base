@@ -16,7 +16,7 @@ export interface SkillPack {
 }
 
 /**
- * Sections distilled into agent rule packs (/rules/<section>.md and skills/<skillName>/references/rules.md).
+ * Sections distilled into agent rule packs (/rules/<section>.md and skills/<skillName>/references/).
  * Add an entry here as each section reaches enough actionable rules.
  */
 export const skillPacks: readonly SkillPack[] = [

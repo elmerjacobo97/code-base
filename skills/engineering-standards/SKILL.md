@@ -9,8 +9,8 @@ Stack-agnostic architecture, clean code, HTTP/API design, web security, performa
 
 ## Rules source
 
-1. Read `references/rules.md` (next to this file) as the primary, offline checklist and reference (~200 lines across 5 topics).
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/conceptos.md`.
+1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/conceptos.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 
@@ -41,11 +41,11 @@ Apply the relevant **Blocking rules** and **Day-to-day conventions** proactively
 
 When asked to review an architecture proposal, API, PR, or web page:
 
-1. Read `references/rules.md` and run through the `Checklist de revisión` items relevant to the touched scope.
+1. Read `references/index.md`, open the topics relevant to the touched scope, and run through their `Checklist de revisión` items.
 2. Inspect the actual code (`git diff` or target files) before reporting anything.
 3. Report **only concrete findings**, grouped into two tiers:
    - **Blocking** (IDOR, XSS/SQLi/command injection, leaked secrets, `public` cache on private data, state-mutating `GET`, stack traces in `500`, unbounded list endpoints, soft 404s on public pages).
    - **Suggestion** (premature abstractions, god controllers, domain importing HTTP/UI, inconsistent error contract, CLS/LCP issues, O(n²) loops, missing canonical/headings).
-4. For each finding, give `path/to/file:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from `references/rules.md` when useful for learning.
+4. For each finding, give `path/to/file:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from the topic file when useful for learning.
 5. Skip praise and irrelevant checklist items. If nothing violates the standards, state that concisely.
 6. In review-only requests, report findings first without editing files unless asked to fix them.

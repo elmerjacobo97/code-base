@@ -20,8 +20,8 @@ Before writing UI or reporting findings, look at the repo:
 
 ## Rules source
 
-1. Read `references/rules.md` (next to this file) as the primary, offline checklist and reference (~280 lines across 9 topics).
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/accesibilidad.md`.
+1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/accesibilidad.md` (every topic in one file).
 
 ## Blocking rules (never ship)
 
@@ -62,12 +62,12 @@ Apply every **Blocking rule** and **Day-to-day convention** proactively while ge
 
 When asked to review a diff, PR, file, or screen:
 
-1. Read `references/rules.md` and run through the `Checklist de revisión` items relevant to the touched code.
+1. Read `references/index.md`, open the topics relevant to the touched code, and run through their `Checklist de revisión` items.
 2. Inspect the actual code (`git diff` or target files) before reporting anything; do not guess contrast or focus behavior from class names alone when real values or a running page are available.
 3. Report **only concrete findings**, grouped into three tiers:
    - **Blocking** (a user cannot perceive, reach, operate, or understand something: missing names, keyboard traps, no focus indicator, unlabeled fields, failing contrast, unannounced errors).
    - **Suggestion** (WCAG 2.2 additions, target sizes, ARIA hygiene, clearer copy).
    - **Recommendation** (optional tooling and testing practices).
-4. For each finding, give `path/to/file.tsx:line`, the violated rule (with the WCAG criterion when it applies), why it matters to a real user, and the minimal fix. Add the matching `Referencia:` link from `references/rules.md` when useful for learning.
+4. For each finding, give `path/to/file.tsx:line`, the violated rule (with the WCAG criterion when it applies), why it matters to a real user, and the minimal fix. Add the matching `Referencia:` link from the topic file when useful for learning.
 5. Skip praise and irrelevant checklist items. State plainly what could **not** be verified (for example "contrast not measured, no rendered page available") instead of passing it.
 6. In review-only requests, report findings first without editing files unless asked to fix them.

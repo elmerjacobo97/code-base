@@ -16,8 +16,8 @@ Before writing code or suggesting syntax, read `composer.json` to match the repo
 
 ## Rules source
 
-1. Read `references/rules.md` (next to this file) as the primary, offline checklist and reference (~390 lines across 13 topics).
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/laravel.md`.
+1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/laravel.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 
@@ -50,11 +50,11 @@ Apply all **Blocking rules** and **Day-to-day conventions** proactively while im
 
 When asked to review a diff, PR, or Laravel files:
 
-1. Check `composer.json` (if present) and read `references/rules.md` to run the `Checklist de revisión` items relevant to the touched code.
+1. Check `composer.json` (if present) and read `references/index.md`, open the topics relevant to the touched code, and run through their `Checklist de revisión` items.
 2. Inspect the actual code (`git diff` or target files) before reporting anything.
 3. Report **only concrete findings**, grouped into two tiers:
    - **Blocking** (SQLi, mass assignment, IDOR/missing Policy, `env()` outside `config/`, HTTP inside `DB::transaction()`, missing `afterCommit()`, N+1 on list endpoints, unthrottled/broken auth, unsafe migrations, stateful `singleton`).
    - **Suggestion** (fat controllers, missing API Resource/`whenLoaded()`, missing strict types/enums, missing `403`/`422` tests, route closures).
-4. For each finding, give `path/to/file.php:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from `references/rules.md` when useful for learning.
+4. For each finding, give `path/to/file.php:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from the topic file when useful for learning.
 5. Skip praise and irrelevant checklist items. If nothing violates the standards, state that concisely.
 6. In review-only requests, report findings first without editing files unless asked to fix them.

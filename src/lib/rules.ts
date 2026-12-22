@@ -4,6 +4,12 @@ export interface RuleNoteInput {
 	body: string;
 }
 
+/** A note distilled into its own rules file inside an agent skill. */
+export interface RuleTopicInput extends RuleNoteInput {
+	slug: string;
+	description: string;
+}
+
 export interface RuleSection {
 	heading: string;
 	content: string;
@@ -58,7 +64,36 @@ export function extractRuleSections(markdown: string): RuleSection[] {
 	return sections;
 }
 
-/** Build a compact, agent-focused Markdown rules document from a section's notes. */
+function renderRuleSections(sections: RuleSection[], headingPrefix: string): string {
+	return sections
+		.map((section) => `${headingPrefix} ${section.heading}\n\n${section.content}`)
+		.join('\n\n');
+}
+
+/** Build the standalone rules file of one topic, or null when the note has no actionable rules. */
+export function buildRuleTopicDocument(topic: RuleTopicInput): string | null {
+	const sections = extractRuleSections(topic.body);
+	if (sections.length === 0) return null;
+
+	return `# ${topic.title}\n\nReferencia: ${topic.url}\n\n${renderRuleSections(sections, '##')}\n`;
+}
+
+/** Build the index that lets an agent open only the topics it needs. */
+export function buildRulesIndex(options: RulesDocumentOptions, topics: RuleTopicInput[]): string {
+	const links = topics.map(
+		(topic) => `- [${topic.title}](rules/${topic.slug}.md): ${topic.description}`,
+	);
+	return [
+		`# ${options.siteTitle} — Índice de reglas de ${options.label}`,
+		'',
+		`> Generado automáticamente desde \`src/content/notes/${options.section}/\`. Abre solo los temas relacionados con el código que vas a tocar.`,
+		'',
+		...links,
+		'',
+	].join('\n');
+}
+
+/** Build a single Markdown document with the rules of every note in a section. */
 export function buildRulesDocument(options: RulesDocumentOptions, notes: RuleNoteInput[]): string {
 	const normalizedSiteUrl = options.siteUrl.replace(/\/+$/, '');
 	const header = [
@@ -74,7 +109,7 @@ export function buildRulesDocument(options: RulesDocumentOptions, notes: RuleNot
 		const sections = extractRuleSections(note.body);
 		if (sections.length === 0) continue;
 
-		const renderedSections = sections.map((s) => `### ${s.heading}\n\n${s.content}`).join('\n\n');
+		const renderedSections = renderRuleSections(sections, '###');
 		blocks.push(
 			[`## ${note.title}`, '', `Referencia: ${note.url}`, '', renderedSections].join('\n'),
 		);

@@ -1,15 +1,12 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/config/site.ts';
-import { skillPacks } from '../src/config/skills.ts';
-import { buildRulesDocument } from '../src/lib/rules.ts';
+import { type SkillPack, skillPacks } from '../src/config/skills.ts';
+import { buildRulesIndex, buildRuleTopicDocument, type RuleTopicInput } from '../src/lib/rules.ts';
 
-interface ParsedNote {
-	title: string;
+interface ParsedNote extends RuleTopicInput {
 	order: number;
-	url: string;
-	body: string;
 }
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,60 +47,97 @@ function parseNoteFile(filePath: string): ParsedNote | null {
 	if (/^draft:\s*true\b/m.test(frontmatter)) return null;
 
 	const titleMatch = /^title:\s*(.+)$/m.exec(frontmatter);
+	const descriptionMatch = /^description:\s*(.+)$/m.exec(frontmatter);
 	const orderMatch = /^order:\s*(\d+)/m.exec(frontmatter);
 	const relId = path.relative(notesRoot, filePath).replace(/\\/g, '/').replace(/\.md$/, '');
 	const siteBase = site.url.replace(/\/+$/, '');
 
+	const slug = path.basename(filePath, '.md');
+
 	return {
-		title: titleMatch ? unquote(titleMatch[1]) : path.basename(filePath, '.md'),
+		slug,
+		title: titleMatch ? unquote(titleMatch[1]) : slug,
+		description: descriptionMatch ? unquote(descriptionMatch[1]) : '',
 		order: orderMatch ? Number(orderMatch[1]) : 999,
 		url: `${siteBase}/${relId}/`,
 		body,
 	};
 }
 
-let outOfSync = false;
-
-for (const pack of skillPacks) {
-	const sectionDir = path.join(notesRoot, pack.section);
-	const files = walkMarkdownFiles(sectionDir);
-	const notes = files
+function readPackNotes(section: string): ParsedNote[] {
+	return walkMarkdownFiles(path.join(notesRoot, section))
 		.map(parseNoteFile)
 		.filter((note): note is ParsedNote => note !== null)
 		.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+}
 
-	const expected = buildRulesDocument(
-		{
-			label: pack.label,
-			section: pack.section,
-			siteTitle: site.title,
-			siteUrl: site.url,
-		},
-		notes,
+/** Expected content of every generated file, keyed by its path relative to `references/`. */
+function buildReferenceFiles(pack: SkillPack): Map<string, string> {
+	const files = new Map<string, string>();
+	const topics: ParsedNote[] = [];
+
+	for (const note of readPackNotes(pack.section)) {
+		const content = buildRuleTopicDocument(note);
+		if (content === null) continue;
+
+		const relativePath = path.join('rules', `${note.slug}.md`);
+		if (files.has(relativePath)) {
+			throw new Error(`Duplicate note file name in ${pack.section}: ${note.slug}.md`);
+		}
+		files.set(relativePath, content);
+		topics.push(note);
+	}
+
+	const index = buildRulesIndex(
+		{ label: pack.label, section: pack.section, siteTitle: site.title, siteUrl: site.url },
+		topics,
 	);
+	return files.set('index.md', index);
+}
 
-	const outputPath = path.join(skillsRoot, pack.skillName, 'references', 'rules.md');
-	const relOutput = path.relative(rootDir, outputPath);
+/** Generated topic files whose note was renamed or removed. */
+function findStaleFiles(referencesDir: string, expected: Map<string, string>): string[] {
+	const rulesDir = path.join(referencesDir, 'rules');
+	if (!existsSync(rulesDir)) return [];
+	return readdirSync(rulesDir)
+		.filter((name) => name.endsWith('.md'))
+		.map((name) => path.join('rules', name))
+		.filter((relativePath) => !expected.has(relativePath));
+}
+
+function findChangedFiles(referencesDir: string, expected: Map<string, string>): string[] {
+	return [...expected.keys()].filter((relativePath) => {
+		const filePath = path.join(referencesDir, relativePath);
+		return !existsSync(filePath) || readFileSync(filePath, 'utf8') !== expected.get(relativePath);
+	});
+}
+
+let outOfSync = false;
+
+for (const pack of skillPacks) {
+	const referencesDir = path.join(skillsRoot, pack.skillName, 'references');
+	const relativeDir = path.relative(rootDir, referencesDir);
+	const expected = buildReferenceFiles(pack);
+	const staleFiles = findStaleFiles(referencesDir, expected);
 
 	if (checkOnly) {
-		let current = '';
-		try {
-			current = readFileSync(outputPath, 'utf8');
-		} catch {
-			current = '';
+		const mismatches = [...findChangedFiles(referencesDir, expected), ...staleFiles];
+		for (const relativePath of mismatches) {
+			console.error(
+				`Out of sync: ${path.join(relativeDir, relativePath)} (run \`pnpm skills:sync\`)`,
+			);
 		}
-		if (current !== expected) {
-			console.error(`Out of sync: ${relOutput} (run \`pnpm skills:sync\`)`);
-			outOfSync = true;
-		} else {
-			console.log(`In sync: ${relOutput}`);
-		}
+		if (mismatches.length > 0) outOfSync = true;
+		else console.log(`In sync: ${relativeDir}`);
 		continue;
 	}
 
-	mkdirSync(path.dirname(outputPath), { recursive: true });
-	writeFileSync(outputPath, expected, 'utf8');
-	console.log(`Synced ${relOutput} (${notes.length} notes, ${expected.length} bytes)`);
+	mkdirSync(path.join(referencesDir, 'rules'), { recursive: true });
+	for (const [relativePath, content] of expected) {
+		writeFileSync(path.join(referencesDir, relativePath), content, 'utf8');
+	}
+	for (const relativePath of staleFiles) rmSync(path.join(referencesDir, relativePath));
+	console.log(`Synced ${relativeDir} (${expected.size - 1} topics)`);
 }
 
 if (outOfSync) {

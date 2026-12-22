@@ -18,8 +18,8 @@ Before writing code or suggesting APIs, read `package.json` (and the framework c
 
 ## Rules source
 
-1. Read `references/rules.md` (next to this file) as the primary, offline checklist and reference (~370 lines across 12 topics).
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/react.md`.
+1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/react.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 
@@ -67,12 +67,12 @@ Apply all **Blocking rules** and **Day-to-day conventions** proactively while im
 
 When asked to review a diff, PR, file, or component:
 
-1. Read `references/rules.md` and run through the `Checklist de revisión` items relevant to the touched code.
+1. Read `references/index.md`, open the topics relevant to the touched code, and run through their `Checklist de revisión` items.
 2. Inspect the actual code (`git diff` or target files) before reporting anything.
 3. Report **only concrete findings**, grouped into two tiers:
    - **Blocking** (impure render, unsafe or missing-cleanup Effects, unauthenticated or unvalidated Server Functions, leaking server data across the boundary, XSS, broken list identity).
    - **Suggestion** (day-to-day conventions, React 19 idioms, unnecessary memoization, maintainability).
    - **Recommendation** (community practices; optional, mention briefly and only when they clearly help).
-4. For each finding, give `path/to/file.tsx:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from `references/rules.md` when useful for learning.
+4. For each finding, give `path/to/file.tsx:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from the topic file when useful for learning.
 5. Skip praise and irrelevant checklist items. If nothing violates the standards, state that concisely.
 6. In review-only requests, report findings first without editing files unless asked to fix them.

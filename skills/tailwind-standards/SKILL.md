@@ -16,8 +16,8 @@ Before writing config or v4-specific utilities, check `package.json` and the mai
 
 ## Rules source
 
-1. Read `references/rules.md` (next to this file) as the primary, offline checklist and reference (~200 lines across 6 topics).
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/tailwindcss.md`.
+1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/tailwindcss.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 
@@ -46,11 +46,11 @@ Check `package.json` first for Tailwind version and installed helpers (`clsx`, `
 
 When asked to review a diff, PR, or UI components:
 
-1. Check `package.json` (Tailwind v3 vs v4) and read `references/rules.md` to run the `Checklist de revisión` items relevant to the touched code.
+1. Check `package.json` (Tailwind v3 vs v4) and read `references/index.md`, open the topics relevant to the touched code, and run through their `Checklist de revisión` items.
 2. Inspect the actual code (`git diff` or target files) before reporting anything.
 3. Report **only concrete findings**, grouped into two tiers:
    - **Blocking** (concatenated dynamic classes, unlayered resets in v4, broken `@apply` without `@reference`, stripped `focus:outline-none`, `transition-all`, `h-screen`/`min-w-0`/`overflow-hidden` sticky bugs, `!` conflict hacks, missing accessible names on icon buttons).
    - **Suggestion** (BEM stylesheets with `@apply`, missing `cn()` on overridable components, repetitive `dark:*` with forgotten children, repeated arbitrary values instead of `@theme`, nested ternary soups, unnamed nested `group`, v3 syntax in a v4 repo).
-4. For each finding, give `path/to/file:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from `references/rules.md` when useful for learning.
+4. For each finding, give `path/to/file:line`, the violated rule, why it matters, and the minimal fix. Add the matching `Referencia:` link from the topic file when useful for learning.
 5. Skip praise and irrelevant checklist items. If nothing violates the standards, state that concisely.
 6. In review-only requests, report findings first without editing files unless asked to fix them.
