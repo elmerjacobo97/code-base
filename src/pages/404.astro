@@ -4,9 +4,11 @@ import House from '@lucide/astro/icons/house';
 import Card from '@/components/Card.astro';
 import Header from '@/components/Header.astro';
 import Icon from '@/components/Icon.astro';
-import { sidebarSections } from '@/config/sidebar';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { noteHref } from '@/lib/notes';
+import { buildHomeSections } from '@/lib/navigation';
+import { getNotes } from '@/lib/notes';
+
+const sections = buildHomeSections(await getNotes());
 ---
 
 <BaseLayout title="Página no encontrada" description="Esta página no existe." noindex>
@@ -36,8 +38,8 @@ import { noteHref } from '@/lib/notes';
 		</div>
 		<div class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-4">
 			{
-				sidebarSections.map((section) => (
-					<Card icon={section.icon} title={section.label} href={noteHref(section.directory)}>
+				sections.map((section) => (
+					<Card icon={section.icon} title={section.label} href={section.href}>
 						{section.description}
 					</Card>
 				))

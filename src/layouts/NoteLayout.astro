@@ -50,9 +50,10 @@ const { previous, next } = findAdjacentLinks(flattenSidebar(sidebarGroups), curr
 const sectionLabel = findSectionLabel(note.id);
 const section = findSection(note.id);
 const updatedOn = note.data.updatedOn;
+const hasSectionIndex = notes.some(({ id }) => id === section?.directory);
 const breadcrumbs = [
 	{ name: 'Inicio', path: '/' },
-	...(section && section.directory !== note.id
+	...(section && hasSectionIndex && section.directory !== note.id
 		? [{ name: section.label, path: noteHref(section.directory) }]
 		: []),
 	{ name: note.data.title, path: currentHref },
