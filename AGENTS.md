@@ -25,12 +25,15 @@ Personal technical knowledge base built with plain Astro (no Starlight, no UI fr
 
 ## Development
 
+CI (`.github/workflows/ci.yml`) runs format, lint, types, skill sync, build and link checks on every push to `main` and on pull requests.
+
 ```
 pnpm dev        # dev server (search only works after build)
 pnpm check        # types + frontmatter
 pnpm skills:sync  # regenerate skills/*/references/ from notes
 pnpm skills:check # verify skill rules are in sync with notes
 pnpm build        # static build + Pagefind index
+pnpm links:check  # verify internal links in dist/ (run after build)
 pnpm preview    # serve the build
 pnpm format       # Biome formatter
 pnpm lint         # Biome linter (Astro + Tailwind rules)

@@ -9,6 +9,7 @@
 		"check": "astro check",
 		"skills:sync": "node scripts/sync-skills.ts",
 		"skills:check": "node scripts/sync-skills.ts --check",
+		"links:check": "node scripts/check-links.ts",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
 		"lint": "biome lint .",

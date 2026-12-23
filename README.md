@@ -15,6 +15,7 @@ Construido con [Astro](https://astro.build) (sin frameworks de UI). Contenido en
 | `pnpm check`        | Valida tipos y frontmatter de las notas                 |
 | `pnpm skills:sync`  | Regenera `skills/*/references/` desde las notas |
 | `pnpm skills:check` | Verifica que las reglas de las skills estén al día      |
+| `pnpm links:check`  | Busca enlaces internos rotos en `dist/` (tras el build) |
 | `pnpm build`        | Build estático en `dist/` + índice de búsqueda          |
 | `pnpm preview`      | Sirve el build localmente (con búsqueda)                |
 | `pnpm format`       | Formatea con Biome                                      |
@@ -77,6 +78,7 @@ src/
   styles/              # global.css (tokens, prose) + fonts.css (@font-face)
   fonts/               # Geist Pixel (UI and text) + Geist Mono (code), OFL
 skills/                # installable agent skills (npx skills@latest add ...)
+scripts/check-links.ts # finds broken internal links in dist/
 scripts/sync-skills.ts # regenerates skills/*/references/ from notes
 templates/note.md      # template for new notes
 ```
