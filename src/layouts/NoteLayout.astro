@@ -46,7 +46,9 @@ const reviewPrompt = buildReviewPrompt({
 const readingMinutes = estimateReadingMinutes(note.body);
 const notes = await getNotes();
 const sidebarGroups = buildSidebar(notes);
-const { previous, next } = findAdjacentLinks(flattenSidebar(sidebarGroups), currentHref);
+const readingOrder = flattenSidebar(sidebarGroups);
+const { previous, next } = findAdjacentLinks(readingOrder, currentHref);
+const readingPosition = readingOrder.findIndex((link) => link.href === currentHref);
 const sectionLabel = findSectionLabel(note.id);
 const section = findSection(note.id);
 const updatedOn = note.data.updatedOn;
@@ -77,7 +79,15 @@ const breadcrumbs = [
 	>
 		<Sidebar groups={sidebarGroups} currentHref={currentHref} />
 		<main class="min-w-0 px-gutter pt-8 pb-16 lg:px-[clamp(1.5rem,4vw,4rem)] lg:pt-12 lg:pb-24">
-			<article data-pagefind-body>
+			<article
+				data-pagefind-body
+				data-section={section?.directory}
+				data-level={note.data.level}
+				data-pagefind-filter={note.data.level
+					? 'section[data-section], level[data-level]'
+					: 'section[data-section]'}
+				data-pagefind-sort={`position:${readingPosition}`}
+			>
 				<header class="max-w-content pb-8">
 					<div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
 						{

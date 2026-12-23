@@ -2,6 +2,7 @@
 import ArrowDown from '@lucide/astro/icons/arrow-down';
 import ArrowUp from '@lucide/astro/icons/arrow-up';
 import Bot from '@lucide/astro/icons/bot';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Clock from '@lucide/astro/icons/clock';
 import Copy from '@lucide/astro/icons/copy';
 import CornerDownLeft from '@lucide/astro/icons/corner-down-left';
@@ -10,6 +11,8 @@ import House from '@lucide/astro/icons/house';
 import SearchIcon from '@lucide/astro/icons/search';
 import SunMoon from '@lucide/astro/icons/sun-moon';
 import X from '@lucide/astro/icons/x';
+import { noteLevels } from '@/config/content';
+import { sidebarSections } from '@/config/sidebar';
 import Icon from './Icon.astro';
 ---
 
@@ -35,41 +38,92 @@ import Icon from './Icon.astro';
 <dialog
 	data-search-dialog
 	aria-label="Buscar en el manual"
-	class="mx-auto mt-[min(12dvh,6rem)] mb-auto w-[min(92vw,40rem)] max-w-none overflow-hidden overscroll-contain rounded-2xl border border-rule-strong bg-surface-inset p-0 text-foreground shadow-[0_24px_64px_color-mix(in_srgb,var(--ink-950)_65%,transparent)] backdrop:bg-canvas/75 backdrop:backdrop-blur-[6px] open:flex open:flex-col light:shadow-[0_20px_48px_color-mix(in_srgb,var(--ink-950)_16%,transparent)]"
+	class="mx-auto mt-[min(12dvh,6rem)] mb-auto max-h-[calc(var(--visible-height,100dvh)-2rem)] w-[min(92vw,40rem)] max-w-none overflow-hidden overscroll-contain rounded-2xl border border-rule-strong bg-surface-inset p-0 text-foreground shadow-[0_24px_64px_color-mix(in_srgb,var(--ink-950)_65%,transparent)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-canvas/75 backdrop:backdrop-blur-[6px] open:flex open:flex-col pointer-coarse:mt-4 light:shadow-[0_20px_48px_color-mix(in_srgb,var(--ink-950)_16%,transparent)]"
 >
-	<div class="border-b border-rule p-3.5">
-		<div
-			class="flex items-center gap-3 rounded-xl border border-rule-strong bg-surface px-3.5 transition-colors focus-within:border-accent focus-within:ring-1 focus-within:ring-accent/35"
-		>
-			<Icon icon={SearchIcon} size={18} class="shrink-0 text-accent" />
-			<input
-				type="search"
-				data-search-input
-				placeholder="Buscar notas o escribir > para acciones"
-				autocomplete="off"
-				autocorrect="off"
-				autocapitalize="off"
-				spellcheck="false"
+	<div class="flex shrink-0 flex-col gap-2.5 border-b border-rule p-3.5">
+		<div class="flex items-center gap-2">
+			<div
+				class="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-rule-strong bg-surface px-3.5 transition-colors focus-within:border-accent focus-within:ring-1 focus-within:ring-accent/35"
+			>
+				<Icon icon={SearchIcon} size={18} class="shrink-0 text-accent" />
+				<input
+					type="search"
+					data-search-input
+					placeholder="Buscar notas"
+					autocomplete="off"
+					autocorrect="off"
+					autocapitalize="off"
+					spellcheck="false"
+					enterkeyhint="search"
 				aria-label="Buscar notas"
-				aria-autocomplete="list"
-				aria-controls="search-results-list"
-				class="h-11 min-w-0 flex-1 bg-transparent text-body text-foreground placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-			/>
+					aria-autocomplete="list"
+					aria-controls="search-results-list"
+					class="h-11 min-w-0 flex-1 bg-transparent text-body text-foreground placeholder:text-muted focus:outline-none pointer-coarse:text-base [&::-webkit-search-cancel-button]:hidden"
+				/>
+				<button
+					type="button"
+					data-search-clear
+					hidden
+					aria-label="Limpiar búsqueda"
+					class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-foreground pointer-coarse:-mr-3.5 pointer-coarse:size-11"
+				>
+					<Icon icon={X} size={15} />
+				</button>
+			</div>
+			<!-- Touch devices have no Esc key. -->
 			<button
 				type="button"
-				data-search-clear
-				hidden
-				aria-label="Limpiar búsqueda"
-				class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-foreground"
+				data-search-close
+				class="hidden h-11 shrink-0 cursor-pointer items-center rounded-lg px-2 text-meta text-accent pointer-coarse:inline-flex"
 			>
-				<Icon icon={X} size={15} />
+				Cerrar
 			</button>
+		</div>
+		<div data-search-filters class="grid grid-cols-2 gap-2">
+			<label class="relative min-w-0">
+				<span class="sr-only">Filtrar por sección</span>
+				<select
+					data-search-filter="section"
+					class="h-9 w-full cursor-pointer appearance-none truncate rounded-lg border border-rule bg-surface pr-8 pl-3 text-meta text-secondary transition-colors hover:border-rule-strong hover:text-foreground data-active:border-accent/60 data-active:text-accent pointer-coarse:h-11 pointer-coarse:text-base"
+				>
+					<option value="">Sección</option>
+					{
+						sidebarSections.map((section) => (
+							<option value={section.directory}>{section.label}</option>
+						))
+					}
+				</select>
+				<Icon
+					icon={ChevronDown}
+					size={14}
+					class="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted"
+				/>
+			</label>
+			<label class="relative min-w-0">
+				<span class="sr-only">Filtrar por nivel</span>
+				<select
+					data-search-filter="level"
+					class="h-9 w-full cursor-pointer appearance-none truncate rounded-lg border border-rule bg-surface pr-8 pl-3 text-meta text-secondary transition-colors hover:border-rule-strong hover:text-foreground data-active:border-accent/60 data-active:text-accent pointer-coarse:h-11 pointer-coarse:text-base"
+				>
+					<option value="">Nivel</option>
+					{
+						noteLevels.map((level) => (
+							<option value={level}>{`${level.charAt(0).toUpperCase()}${level.slice(1)}`}</option>
+						))
+					}
+				</select>
+				<Icon
+					icon={ChevronDown}
+					size={14}
+					class="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted"
+				/>
+			</label>
 		</div>
 	</div>
 
 	<div
 		data-search-body
-		class="max-h-[min(56dvh,28rem)] min-h-36 scrollbar-thin overflow-y-auto p-3.5"
+		class="max-h-[min(56dvh,28rem)] min-h-24 scrollbar-thin overflow-y-auto overscroll-contain p-3.5"
 	>
 		<div
 			data-search-empty
@@ -90,7 +144,7 @@ import Icon from './Icon.astro';
 	</div>
 
 	<footer
-		class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule bg-surface px-4 py-2.5 text-micro text-muted"
+		class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule bg-surface px-4 py-2.5 text-micro text-muted pointer-coarse:hidden"
 	>
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-hidden="true">
 			<span class="inline-flex items-center gap-1.5">
@@ -163,7 +217,7 @@ import Icon from './Icon.astro';
 
 <script>
 	import { navigate } from 'astro:transitions/client';
-	import { commandPalette } from '@/config/content';
+	import { commandPalette, searchResults } from '@/config/content';
 	import { skillPacks } from '@/config/skills';
 	import { copyFromUrl } from '@/lib/clipboard';
 
@@ -180,11 +234,21 @@ import Icon from './Icon.astro';
 		data: () => Promise<PagefindResultData>;
 	}
 
+	interface PagefindSearchOptions {
+		filters?: Record<string, string>;
+		sort?: Record<string, 'asc' | 'desc'>;
+	}
+
 	interface PagefindModule {
 		init: () => Promise<void>;
+		/** A null term returns every page that matches the filters. */
+		search: (
+			term: string | null,
+			options?: PagefindSearchOptions,
+		) => Promise<{ results: PagefindSearchResult[] }>;
 		debouncedSearch: (
 			term: string,
-			options?: Record<string, unknown>,
+			options?: PagefindSearchOptions,
 			debounceTimeoutMs?: number,
 		) => Promise<{ results: PagefindSearchResult[] } | null>;
 	}
@@ -197,7 +261,6 @@ import Icon from './Icon.astro';
 
 	const STORAGE_KEY = 'codebase-recent-searches';
 	const MAX_RECENT = 5;
-	const MAX_RESULTS = 10;
 
 	let pagefindPromise: Promise<PagefindModule | null> | null = null;
 	let activeIndex = -1;
@@ -295,6 +358,30 @@ import Icon from './Icon.astro';
 		return { dialog, input, clearBtn, emptyEl, sectionEl, headingEl, listEl };
 	}
 
+	function getFilterSelects(): HTMLSelectElement[] {
+		return [...document.querySelectorAll<HTMLSelectElement>('[data-search-filter]')];
+	}
+
+	/** Selected filters keyed by their Pagefind name (see NoteLayout.astro). */
+	function readFilters(): Record<string, string> {
+		return Object.fromEntries(
+			getFilterSelects()
+				.filter((select) => select.value)
+				.map((select) => [select.dataset.searchFilter ?? '', select.value]),
+		);
+	}
+
+	function syncFilterStyles() {
+		for (const select of getFilterSelects()) {
+			select.toggleAttribute('data-active', Boolean(select.value));
+		}
+	}
+
+	function resetFilters() {
+		for (const select of getFilterSelects()) select.value = '';
+		syncFilterStyles();
+	}
+
 	function setActiveItem(index: number) {
 		const els = getElements();
 		if (!els) return;
@@ -383,7 +470,7 @@ import Icon from './Icon.astro';
 			removeBtn.dataset.removeRecent = item.url;
 			removeBtn.setAttribute('aria-label', `Eliminar ${item.title} de recientes`);
 			removeBtn.className =
-				'mr-2 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground';
+				'mr-2 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground pointer-coarse:mr-0 pointer-coarse:size-11';
 			const removeIcon = cloneIcon('search-icon-remove');
 			if (removeIcon) removeBtn.append(removeIcon);
 
@@ -527,18 +614,22 @@ import Icon from './Icon.astro';
 		els.clearBtn.hidden = trimmed.length === 0;
 
 		const isCommandMode = trimmed.startsWith(commandPalette.prefix);
+		const filtersEl = els.dialog.querySelector<HTMLElement>('[data-search-filters]');
+		if (filtersEl) filtersEl.hidden = isCommandMode;
 		if (isCommandMode) {
 			searchSeq++;
 			renderActions(trimmed.slice(commandPalette.prefix.length));
 			return;
 		}
 
-		if (!trimmed) {
+		const currentSeq = ++searchSeq;
+		const filters = readFilters();
+		const hasFilters = Object.keys(filters).length > 0;
+		if (!trimmed && !hasFilters) {
 			renderRecent();
 			return;
 		}
 
-		const currentSeq = ++searchSeq;
 		const pagefind = await loadPagefind();
 		if (currentSeq !== searchSeq) return;
 
@@ -547,23 +638,28 @@ import Icon from './Icon.astro';
 			return;
 		}
 
-		const response = await pagefind.debouncedSearch(trimmed, {}, 120);
+		const response = trimmed
+			? await pagefind.debouncedSearch(trimmed, { filters }, 120)
+			: await pagefind.search(null, { filters, sort: { position: 'asc' } });
 		if (!response || currentSeq !== searchSeq) return;
 
 		const total = response.results.length;
 		if (total === 0) {
-			showEmptyState(`Sin resultados para «${trimmed}»`);
+			const subject = trimmed ? `Sin resultados para «${trimmed}»` : 'Sin notas';
+			showEmptyState(hasFilters ? `${subject} con estos filtros` : subject);
 			return;
 		}
 
+		const limit = trimmed ? searchResults.maxMatches : searchResults.maxBrowse;
 		const loaded = await Promise.all(
-			response.results.slice(0, MAX_RESULTS).map((result) => result.data()),
+			response.results.slice(0, limit).map((result) => result.data()),
 		);
 		if (currentSeq !== searchSeq) return;
 
 		els.emptyEl.hidden = true;
 		els.sectionEl.hidden = false;
-		els.headingEl.textContent = total === 1 ? '1 resultado' : `${total} resultados`;
+		const totalLabel = total === 1 ? '1 resultado' : `${total} resultados`;
+		els.headingEl.textContent = total > limit ? `${limit} de ${totalLabel}` : totalLabel;
 		els.listEl.replaceChildren();
 
 		loaded.forEach((result, idx) => {
@@ -590,7 +686,8 @@ import Icon from './Icon.astro';
 			content.className = 'min-w-0 flex-1';
 
 			const header = document.createElement('div');
-			header.className = 'flex items-baseline justify-between gap-2';
+			header.className =
+				'flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-2';
 
 			const titleEl = document.createElement('p');
 			titleEl.className =
@@ -627,12 +724,20 @@ import Icon from './Icon.astro';
 		setActiveItem(0);
 	}
 
+	/** iOS keeps dvh unchanged when the keyboard opens; only visualViewport reports the space left. */
+	function syncVisibleHeight() {
+		const height = window.visualViewport?.height;
+		if (!height) return;
+		getElements()?.dialog.style.setProperty('--visible-height', `${height}px`);
+	}
+
 	function openSearch() {
 		const els = getElements();
 		if (!els || els.dialog.open) return;
 		els.input.value = '';
-		els.clearBtn.hidden = true;
-		renderRecent();
+		resetFilters();
+		void runSearch('');
+		syncVisibleHeight();
 		els.dialog.showModal();
 		els.input.focus();
 		void loadPagefind();
@@ -659,7 +764,15 @@ import Icon from './Icon.astro';
 			void runSearch(els.input.value);
 		});
 
+		for (const select of getFilterSelects()) {
+			select.addEventListener('change', () => {
+				syncFilterStyles();
+				void runSearch(els.input.value);
+			});
+		}
+
 		els.input.addEventListener('keydown', (event) => {
+			if (event.isComposing) return;
 			if (event.key === 'ArrowDown') {
 				event.preventDefault();
 				setActiveItem(activeIndex + 1);
@@ -715,12 +828,18 @@ import Icon from './Icon.astro';
 	});
 
 	document.addEventListener('astro:before-swap', closeSearch);
+	window.visualViewport?.addEventListener('resize', syncVisibleHeight);
 
 	document.addEventListener('click', (event) => {
 		if (!(event.target instanceof Element)) return;
 
 		if (event.target.closest('[data-search-trigger]')) {
 			openSearch();
+			return;
+		}
+
+		if (event.target.closest('[data-search-close]')) {
+			closeSearch();
 			return;
 		}
 

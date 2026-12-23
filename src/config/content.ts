@@ -12,6 +12,13 @@ export const noteLevelTones: Record<NoteLevel, 'success' | 'info' | 'warning'> =
 /** How long the code copy button shows its "copied" state. */
 export const codeCopyFeedbackMs = 2000;
 
+/** Search dialog result limits. */
+export const searchResults = {
+	maxMatches: 10,
+	/** Applies when filters are used without a query, to list a whole section. */
+	maxBrowse: 30,
+} as const;
+
 /** Command palette (⌘K, queries starting with ">"). */
 export const commandPalette = {
 	prefix: '>',
