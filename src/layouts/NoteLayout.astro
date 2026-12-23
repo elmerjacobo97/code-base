@@ -10,6 +10,7 @@ import NoteMeta from '@/components/NoteMeta.astro';
 import NoteReadToggle from '@/components/NoteReadToggle.astro';
 import PageNavigation from '@/components/PageNavigation.astro';
 import ReadingProgress from '@/components/ReadingProgress.astro';
+import RelatedNotes from '@/components/RelatedNotes.astro';
 import Sidebar from '@/components/Sidebar.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import {
@@ -32,10 +33,11 @@ import BaseLayout from './BaseLayout.astro';
 
 interface Props {
 	note: Note;
+	related: Note[];
 	headings: MarkdownHeading[];
 }
 
-const { note, headings } = Astro.props;
+const { note, related, headings } = Astro.props;
 const currentHref = noteHref(note.id);
 const markdownHref = noteMarkdownPath(note.id);
 const reviewPrompt = buildReviewPrompt({
@@ -118,6 +120,7 @@ const breadcrumbs = [
 			<div data-note-footer-actions class="mt-14 flex max-w-content justify-end">
 				<NoteReadToggle noteHref={currentHref} />
 			</div>
+			<RelatedNotes notes={related} />
 			<PageNavigation previous={previous} next={next} compact />
 		</main>
 		<TableOfContents headings={headings} />

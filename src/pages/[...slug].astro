@@ -2,20 +2,26 @@
 import { render } from 'astro:content';
 import NoteLayout from '@/layouts/NoteLayout.astro';
 import { getNotes, type Note } from '@/lib/notes';
+import { buildRelatedNotes } from '@/lib/related-notes';
 
 export async function getStaticPaths() {
 	const notes = await getNotes();
-	return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+	const relatedNotes = buildRelatedNotes(notes);
+	return notes.map((note) => ({
+		params: { slug: note.id },
+		props: { note, related: relatedNotes.get(note.id) ?? [] },
+	}));
 }
 
 interface Props {
 	note: Note;
+	related: Note[];
 }
 
-const { note } = Astro.props;
+const { note, related } = Astro.props;
 const { Content, headings } = await render(note);
 ---
 
-<NoteLayout note={note} headings={headings}>
+<NoteLayout note={note} related={related} headings={headings}>
 	<Content />
 </NoteLayout>
