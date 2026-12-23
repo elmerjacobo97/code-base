@@ -3,7 +3,7 @@ title: Componentes y JSX
 description: Cómo se define un componente, qué es JSX realmente, cómo pasar props y children y por qué las keys importan.
 level: fundamento
 tags: [componentes, jsx, props, keys, composicion]
-updatedOn: 2026-12-21
+updatedOn: 2026-12-22
 order: 1
 ---
 
@@ -138,7 +138,7 @@ function Total({ items }: { items: number[] }) {
 ## Seguridad y rendimiento
 
 - JSX **escapa** el texto interpolado, lo que previene XSS por defecto. El riesgo vuelve con `dangerouslySetInnerHTML`: sanitiza el HTML (por ejemplo con DOMPurify) o evítalo.
-- Los valores de `href` y `src` que vienen de usuarios pueden ser `javascript:`. Valida el esquema (`https:`) antes de renderizarlos.
+- Los valores de `href` y `src` que vienen de usuarios pueden ser `javascript:`. Valida el esquema antes de renderizarlos: permite solo `http:` y `https:` (y `mailto:` o `tel:` si los necesitas).
 - Renderizar listas enormes completas es caro: pagina o virtualiza antes de optimizar con `memo`.
 
 ## Al revisar código de IA

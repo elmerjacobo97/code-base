@@ -16,7 +16,7 @@ Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/componentes-y-jsx
 ## Seguridad y rendimiento
 
 - JSX **escapa** el texto interpolado, lo que previene XSS por defecto. El riesgo vuelve con `dangerouslySetInnerHTML`: sanitiza el HTML (por ejemplo con DOMPurify) o evítalo.
-- Los valores de `href` y `src` que vienen de usuarios pueden ser `javascript:`. Valida el esquema (`https:`) antes de renderizarlos.
+- Los valores de `href` y `src` que vienen de usuarios pueden ser `javascript:`. Valida el esquema antes de renderizarlos: permite solo `http:` y `https:` (y `mailto:` o `tel:` si los necesitas).
 - Renderizar listas enormes completas es caro: pagina o virtualiza antes de optimizar con `memo`.
 
 ## Checklist de revisión

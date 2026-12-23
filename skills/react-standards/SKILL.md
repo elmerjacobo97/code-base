@@ -28,7 +28,7 @@ Before writing code or suggesting APIs, read `package.json` (and the framework c
 - **Component identity and lists:** never define a component inside another component, never use `key={index}` or `key={Math.random()}` on lists that reorder, filter, or change; use a stable id. Reset subtree state with `key`, not with an Effect that copies props to state.
 - **Server Functions are public endpoints:** in every `'use server'` function, validate the arguments with a schema (they are client-controlled), authenticate the caller, authorize the specific resource, and rate-limit open forms. Never trust hidden fields for prices, roles, or user ids. A `'use server'` module may export only `async` functions: keep types and constants in a separate module.
 - **Server/Client boundary:** keep `'use client'` as low in the tree as possible (never on whole layouts or pages just for one hook); pass only serializable props (no class instances or plain functions; Server Functions are allowed); never send full database rows, secrets, or tokens to a Client Component; use `import 'server-only'` on modules that must not reach the bundle.
-- **XSS and unsafe URLs:** never use `dangerouslySetInnerHTML` with unsanitized content (sanitize with DOMPurify or avoid it), and validate user-supplied `href` / `src` schemes (`https:` only) before rendering them.
+- **XSS and unsafe URLs:** never use `dangerouslySetInnerHTML` with unsanitized content (sanitize with DOMPurify or avoid it), and validate user-supplied `href` / `src` schemes before rendering them: allow only `http:` and `https:` (plus `mailto:` / `tel:` if needed) and block the rest, such as `javascript:`.
 
 ## Day-to-day conventions (preferred defaults)
 
