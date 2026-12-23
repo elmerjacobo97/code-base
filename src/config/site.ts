@@ -5,10 +5,10 @@ export const site = {
 	title: 'Code Base',
 	version: pkg.version,
 	description:
-		'Base de conocimiento técnico personal: cómo funcionan JavaScript, TypeScript, Laravel y la ingeniería de software, con ejemplos, errores comunes y checklists para revisar código generado por IA.',
+		'Manual técnico personal de JavaScript, TypeScript, React, Next.js, CSS, Laravel, PostgreSQL y Git, con ejemplos, errores comunes y checklists para revisar código generado por IA.',
 	tagline: 'La IA escribe código. Tú debes entenderlo.',
 	/** Short version for tight spaces such as the home Open Graph image. */
-	shortDescription: 'JavaScript, TypeScript, Laravel y fundamentos de ingeniería de software.',
+	shortDescription: 'JavaScript, TypeScript, React, Next.js, Laravel, PostgreSQL, Git y más.',
 	lang: 'es',
 	locale: 'es-ES',
 	ogLocale: 'es_ES',

@@ -7,10 +7,17 @@ order: 1
 ## Organización
 
 - **Lenguajes** (`javascript/`, `typescript/`): fundamentos del lenguaje.
-- **Frameworks y librerías** (próximamente): React, Next.js, Laravel...
-- **Conceptos** (`conceptos/`): temas transversales como seguridad, rendimiento, SEO y arquitectura.
+- **Frontend** (`css/`, `tailwindcss/`, `react/`, `nextjs/`, `accesibilidad/`): interfaces, frameworks y accesibilidad.
+- **Backend y datos** (`laravel/`, `postgresql/`): aplicaciones PHP y bases de datos.
+- **Herramientas y conceptos** (`git/`, `conceptos/`): control de versiones y temas transversales como seguridad, rendimiento, SEO y arquitectura.
 
 Usa la búsqueda (`Ctrl + K` / `⌘ K`) para ir directo a un tema.
+
+## Usarlo con agentes de IA
+
+- **Copiar prompt**, en cada nota: copia sus reglas y su checklist con instrucciones para que un agente revise tus cambios.
+- **Copiar .md**, en cada nota: copia la nota completa en Markdown.
+- **[Skills](/skills/)**: instala las reglas de cada sección para que el agente las aplique al escribir y revisar código.
 
 ## Niveles
 
