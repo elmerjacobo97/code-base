@@ -106,6 +106,6 @@ git switch -c experiment/cache-layer
 
 ## Referencias
 
-- [Pro Git: Los entresijos de Git (Objetos)](https://git-scm.com/book/es/v2/Los-entresijos-de-Git-Los-objetos-Git)
+- [Pro Git: Los entresijos de Git (Objetos)](https://git-scm.com/book/es/v2/Los-entresijos-internos-de-Git-Los-objetos-Git)
 - [Git Docs: git-cat-file](https://git-scm.com/docs/git-cat-file)
 - [Git Docs: git-status](https://git-scm.com/docs/git-status)

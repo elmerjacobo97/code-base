@@ -160,6 +160,6 @@ expect(screen.getByRole('dialog')).toBeVisible();
 
 - [Testing Library: Guiding principles](https://testing-library.com/docs/guiding-principles)
 - [Testing Library: About queries](https://testing-library.com/docs/queries/about)
-- [React: Accessibility](https://react.dev/learn/accessibility)
+- [React: useId](https://react.dev/reference/react/useId)
 - [web.dev: Accessibility auditing](https://web.dev/articles/accessibility-auditing-react)
 - [Sección de Accesibilidad: auditoría y pruebas](/accesibilidad/calidad/auditoria-y-pruebas/)

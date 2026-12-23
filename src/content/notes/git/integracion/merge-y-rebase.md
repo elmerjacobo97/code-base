@@ -118,6 +118,6 @@ git rebase origin/main
 
 ## Referencias
 
-- [Pro Git: Reorganizar el trabajo realizado (Rebase)](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-trabajo-realizado)
+- [Pro Git: Reorganizar el trabajo realizado (Rebase)](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado)
 - [Git Docs: git-merge](https://git-scm.com/docs/git-merge)
 - [Git Docs: git-rebase](https://git-scm.com/docs/git-rebase)

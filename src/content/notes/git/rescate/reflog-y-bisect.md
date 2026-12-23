@@ -127,4 +127,4 @@ git bisect reset
 
 - [Git Docs: git-reflog](https://git-scm.com/docs/git-reflog)
 - [Git Docs: git-bisect](https://git-scm.com/docs/git-bisect)
-- [Pro Git: Depuración con Git](https://git-scm.com/book/es/v2/Herramientas-de-Git-Depuraci%C3%B3n-con-Git)
+- [Pro Git: Depuración con Git](https://git-scm.com/book/es/v2/Herramientas-de-Git-Haciendo-debug-con-Git)
