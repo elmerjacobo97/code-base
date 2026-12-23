@@ -26,7 +26,8 @@ import {
 	noteHref,
 	noteMarkdownPath,
 } from '@/lib/notes';
-import { noteJsonLd, ogImagePath } from '@/lib/seo';
+import { buildReviewPrompt } from '@/lib/rules';
+import { absoluteUrl, noteJsonLd, ogImagePath } from '@/lib/seo';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -37,6 +38,11 @@ interface Props {
 const { note, headings } = Astro.props;
 const currentHref = noteHref(note.id);
 const markdownHref = noteMarkdownPath(note.id);
+const reviewPrompt = buildReviewPrompt({
+	title: note.data.title,
+	url: absoluteUrl(currentHref),
+	body: note.body ?? '',
+});
 const readingMinutes = estimateReadingMinutes(note.body);
 const notes = await getNotes();
 const sidebarGroups = buildSidebar(notes);
@@ -82,6 +88,7 @@ const breadcrumbs = [
 						}
 						<NoteActions
 							markdownHref={markdownHref}
+							reviewPrompt={reviewPrompt}
 							noteHref={currentHref}
 							noteTitle={note.data.title}
 							noteSection={sectionLabel ?? ''}

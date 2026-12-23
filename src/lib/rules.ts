@@ -78,6 +78,26 @@ export function buildRuleTopicDocument(topic: RuleTopicInput): string | null {
 	return `# ${topic.title}\n\nReferencia: ${topic.url}\n\n${renderRuleSections(sections, '##')}\n`;
 }
 
+/** Build a ready-to-paste prompt that reviews a diff against one note, or null when it has no rules. */
+export function buildReviewPrompt(note: RuleNoteInput): string | null {
+	const sections = extractRuleSections(note.body);
+	if (sections.length === 0) return null;
+
+	return [
+		`Revisa los cambios actuales (\`git diff HEAD\`, incluidos los archivos nuevos sin seguimiento, o los archivos que te indique) según estas reglas de "${note.title}".`,
+		'',
+		'- Lee el código real antes de opinar y limítate a las líneas modificadas y a lo que afectan.',
+		'- Aplica solo las reglas relevantes. En el checklist, algunas preguntas describen un defecto y otras un requisito: interpreta cada una según las buenas prácticas.',
+		'- Reporta solo problemas concretos, primero los bloqueantes y después las sugerencias. Para cada uno indica `archivo:línea`, la regla incumplida, por qué importa y el arreglo mínimo.',
+		'- Si no hay problemas, dilo en una frase. No edites archivos hasta que te lo pida.',
+		'',
+		`Referencia: ${note.url}`,
+		'',
+		renderRuleSections(sections, '##'),
+		'',
+	].join('\n');
+}
+
 /** Build the index that lets an agent open only the topics it needs. */
 export function buildRulesIndex(options: RulesDocumentOptions, topics: RuleTopicInput[]): string {
 	const links = topics.map(
