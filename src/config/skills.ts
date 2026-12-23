@@ -83,6 +83,13 @@ export const skillPacks: readonly SkillPack[] = [
 			'Estándares de PostgreSQL: modelado, tipos, índices, EXPLAIN ANALYZE, transacciones/locks, migraciones sin downtime, RLS y pooling.',
 	},
 	{
+		section: 'git',
+		label: 'Git',
+		skillName: 'git-standards',
+		summary:
+			'Estándares de Git moderno: commits atómicos, ramas, rebase y conflictos, force push seguro, rescate con reflog y bisect, worktrees, hooks y secretos.',
+	},
+	{
 		section: 'conceptos',
 		label: 'Ingeniería web',
 		skillName: 'engineering-standards',

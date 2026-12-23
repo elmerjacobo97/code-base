@@ -40,6 +40,7 @@ npx skills@latest add elmerjacobo97/code-base
 | `accessibility-standards` | Accesibilidad web (WCAG 2.2 AA): HTML, ARIA, teclado, formularios | `/rules/accesibilidad.md` |
 | `laravel-standards`     | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests   | `/rules/laravel.md`     |
 | `postgres-standards`    | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`  |
+| `git-standards`         | Git: commits, rebase, conflictos, rescate, worktrees y secretos   | `/rules/git.md`         |
 | `engineering-standards` | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO    | `/rules/conceptos.md`   |
 
 Cada skill funciona offline: `references/index.md` lista los temas y `references/rules/<tema>.md` contiene las reglas de cada uno, para que el agente abra solo los que necesita. El sitio publica todas las reglas de una sección en un solo archivo en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
