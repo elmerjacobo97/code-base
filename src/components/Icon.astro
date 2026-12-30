@@ -1,5 +1,5 @@
 ---
-import { type IconSource, iconDefaults, isBrandIcon } from '@/config/icons';
+import { brandColors, type IconSource, iconDefaults, isBrandIcon } from '@/config/icons';
 
 interface Props {
 	icon: IconSource;
@@ -8,22 +8,22 @@ interface Props {
 }
 
 const { icon, size = iconDefaults.size, class: className } = Astro.props;
-const brandPath = isBrandIcon(icon) ? icon.path : undefined;
+const brand = isBrandIcon(icon) ? { path: icon.path, ...brandColors(icon) } : undefined;
 const LucideIcon = isBrandIcon(icon) ? undefined : icon;
 ---
 
 {
-	brandPath ? (
+	brand ? (
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			viewBox="0 0 24 24"
 			width={size}
 			height={size}
-			fill="currentColor"
 			class={className}
 			aria-hidden="true"
 		>
-			<path d={brandPath} />
+			{brand.letters && <rect x="1" y="1" width="22" height="22" fill={brand.letters} />}
+			<path d={brand.path} fill={brand.fill} />
 		</svg>
 	) : LucideIcon ? (
 		<LucideIcon
