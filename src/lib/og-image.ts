@@ -7,7 +7,8 @@ import { ogImageSize } from '@/config/seo';
 import { site } from '@/config/site';
 
 const CACHE_DIR = 'node_modules/.cache/eskala-book-og';
-const CACHE_VERSION = 'v3';
+// Bump on every change to the layout, colors or fonts: the cache key only covers the content.
+const CACHE_VERSION = 'v4';
 
 // Same palette and fonts as the site (src/styles/global.css), resolved for the generator.
 const colors = {
@@ -65,9 +66,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandLog
 							element(
 								'div',
 								{
-									fontSize: 22,
-									letterSpacing: 5,
-									textTransform: 'uppercase',
+									fontSize: 28,
 									color: colors.accent,
 								},
 								eyebrow,
@@ -97,7 +96,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandLog
 					color: colors.textMuted,
 				},
 				[
-					element('div', { display: 'flex' }, level ? `nivel: ${level}` : site.author.name),
+					element('div', { display: 'flex' }, level ? `Nivel: ${level}` : site.author.name),
 					element('div', { display: 'flex', color: colors.accent }, domain),
 				],
 			),
