@@ -10,6 +10,7 @@ import Rss from '@lucide/astro/icons/rss';
 import Terminal from '@lucide/astro/icons/terminal';
 import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
 import Workflow from '@lucide/astro/icons/workflow';
+import EskalaSignature from '@/components/EskalaSignature.astro';
 import Header from '@/components/Header.astro';
 import Icon from '@/components/Icon.astro';
 import ReadingShelf from '@/components/ReadingShelf.astro';
@@ -60,13 +61,13 @@ const notePillars = [
 	<Header />
 	<main>
 		<section
-			class="border-b border-rule ambient pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.5rem)]"
+			class="border-b border-rule pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2.75rem,6vw,4.5rem)]"
 		>
 			<div
 				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-10 px-gutter lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end"
 			>
 				<div>
-					<h1 class="text-display leading-[0.96] font-bold tracking-[-0.025em] uppercase">
+					<h1 class="text-display leading-[0.96] font-bold tracking-[-0.025em]">
 						{site.title}
 					</h1>
 					<p class="mt-4 max-w-[38ch] text-lead leading-[1.45] text-foreground">
@@ -172,7 +173,7 @@ const notePillars = [
 					sections.map((section) => (
 						<article
 							data-section-notes={JSON.stringify(section.noteHrefs)}
-							class="sheen flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong"
+							class="flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface-inset transition-colors hover:border-rule-strong"
 						>
 							<div
 								data-section-progress
@@ -335,9 +336,7 @@ const notePillars = [
 		<div
 			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
 		>
-			<p class="inline-flex items-center gap-2.25">
-				{site.title} · por {site.author.name}
-			</p>
+			<EskalaSignature showAuthor />
 			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">
 				<a href="/skills/" class="no-underline transition-colors hover:text-accent"> Skills </a>
 				<a href="/guia/como-usar-este-manual/" class="no-underline transition-colors hover:text-accent">
@@ -351,14 +350,6 @@ const notePillars = [
 					class="no-underline transition-colors hover:text-accent"
 				>
 					RSS
-				</a>
-				<a
-					href={site.brand.url}
-					target="_blank"
-					rel="noreferrer"
-					class="no-underline transition-colors hover:text-accent"
-				>
-					{site.brand.name}
 				</a>
 			</nav>
 		</div>

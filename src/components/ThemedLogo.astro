@@ -1,0 +1,28 @@
+---
+/** Brand logo from `public/brand/`: one file per theme, drawn on a pixel grid. */
+interface Props {
+	name: 'eskala-logo' | 'eskala-book-logo';
+	/** Native width of each file; other sizes blur the pixels. */
+	width: { dark: number; light: number };
+	height: number;
+}
+
+const { name, width, height } = Astro.props;
+---
+
+<img
+	src={`/brand/${name}-dark.svg`}
+	alt=""
+	width={width.dark}
+	height={height}
+	loading="lazy"
+	class="block max-w-none light:hidden"
+/>
+<img
+	src={`/brand/${name}-light.svg`}
+	alt=""
+	width={width.light}
+	height={height}
+	loading="lazy"
+	class="hidden max-w-none light:block"
+/>

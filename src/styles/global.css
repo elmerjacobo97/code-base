@@ -8,33 +8,32 @@
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /*
- * Design system tokens (see DESIGN.md): Eskala "Cobalto", Geist Pixel/Mono,
+ * Design system tokens (see DESIGN.md): Eskala Book "Almagre", Geist Pixel/Mono,
  * concentric radii, and semantic status colors for a technical manual.
  * Components consume semantic utilities/tokens only, never the raw scales.
  */
 :root {
 	/* Raw scales */
-	--ink-950: #080b14;
-	--ink-900: #0b0f1a;
-	--ink-850: #0f1422;
-	--ink-800: #151b2c;
-	--ink-700: #252e47;
-	--ink-600: #3a4566;
+	--ink-950: #141212;
+	--ink-900: #1b1918;
+	--ink-850: #211e1d;
+	--ink-800: #272423;
+	--ink-700: #38322f;
+	--ink-600: #574e4a;
 
-	--chalk-50: #eaf0ff;
-	--chalk-200: #b4bfdb;
-	--chalk-400: #7f8baa;
-	--chalk-600: #4d5875;
+	--chalk-50: #f1ece9;
+	--chalk-200: #cbc3be;
+	--chalk-400: #9d938d;
 
-	--cobalt-500: #6b8aff;
-	--cobalt-700: #2f4be0;
+	--almagre-500: #e8563a;
+	--almagre-700: #b23a20;
 
 	--sage-400: #a3b88c;
 	--sage-700: #3f6b35;
-	--clay-400: #e08a6d;
-	--clay-700: #a63d24;
+	--rose-400: #f08ca0;
+	--rose-700: #a02348;
 	--ochre-400: #e0b866;
-	--ochre-700: #85600f;
+	--ochre-700: #785508;
 	--steel-400: #93b4c8;
 	--steel-700: #2f5f7a;
 
@@ -53,12 +52,12 @@
 	--color-foreground: var(--chalk-50);
 	--color-secondary: var(--chalk-200);
 	--color-muted: var(--chalk-400);
-	--color-accent: var(--cobalt-500);
-	--color-accent-fill: var(--cobalt-500);
+	--color-accent: var(--almagre-500);
+	--color-accent-fill: var(--almagre-500);
 	--color-on-accent: var(--ink-950);
 
 	--color-success: var(--sage-400);
-	--color-danger: var(--clay-400);
+	--color-danger: var(--rose-400);
 	--color-warning: var(--ochre-400);
 	--color-info: var(--steel-400);
 
@@ -100,21 +99,21 @@
 }
 
 :root[data-theme="light"] {
-	--color-canvas: #f4f7ff;
-	--color-surface-inset: #e6ecfa;
-	--color-surface: #d9e2f6;
+	--color-canvas: #f7f4f2;
+	--color-surface-inset: #eee9e6;
+	--color-surface: #e5dfdb;
 	--color-surface-raised: #ffffff;
-	--color-rule: #cbd5ec;
-	--color-rule-strong: #8e9bc0;
-	--color-foreground: #080b14;
-	--color-secondary: #2a3350;
-	--color-muted: #4d5875;
-	--color-accent: var(--cobalt-700);
-	--color-accent-fill: var(--cobalt-700);
-	--color-on-accent: #f4f7ff;
+	--color-rule: #dbd4cf;
+	--color-rule-strong: #a89d97;
+	--color-foreground: #1c1817;
+	--color-secondary: #443d3a;
+	--color-muted: #665d58;
+	--color-accent: var(--almagre-700);
+	--color-accent-fill: var(--almagre-700);
+	--color-on-accent: #ffffff;
 
 	--color-success: var(--sage-700);
-	--color-danger: var(--clay-700);
+	--color-danger: var(--rose-700);
 	--color-warning: var(--ochre-700);
 	--color-info: var(--steel-700);
 	--tint-strength: 10%;
@@ -123,41 +122,6 @@
 }
 
 /* ── CUSTOM UTILITIES ───────────────────────────────────────────────────── */
-
-/* Subtle top ambient light, used behind heroes. */
-@utility ambient {
-	background-image: radial-gradient(
-		ellipse 75% 50% at 50% -12%,
-		color-mix(in srgb, var(--color-accent) 9%, transparent),
-		transparent 72%
-	);
-}
-
-/* Hairline sheen on the top edge of interactive cards. */
-@utility sheen {
-	position: relative;
-
-	&::before {
-		content: "";
-		position: absolute;
-		inset-inline: 12%;
-		top: 0;
-		height: 1px;
-		pointer-events: none;
-		background: linear-gradient(
-			90deg,
-			transparent,
-			color-mix(in srgb, var(--color-accent) 38%, transparent),
-			transparent
-		);
-		opacity: 0;
-		transition: opacity var(--default-transition-duration) var(--ease-motion);
-	}
-
-	&:is(:hover, :focus-within)::before {
-		opacity: 1;
-	}
-}
 
 /* Thin scrollbar for scrollable navigation rails. */
 @utility scrollbar-thin {
@@ -310,7 +274,7 @@
 		border: 1px solid var(--color-rule);
 		border-radius: var(--radius-md);
 		background: var(--color-surface-inset);
-		color: var(--color-accent);
+		color: var(--color-foreground);
 		font-size: 0.85em;
 		overflow-wrap: break-word;
 		-webkit-box-decoration-break: clone;
@@ -483,7 +447,7 @@
 	stroke: var(--color-rule) !important;
 }
 
-/* Decision diamonds (Mermaid 13 renders them as .node > path): subtle cobalt accent */
+/* Decision diamonds (Mermaid 13 renders them as .node > path): subtle accent */
 :is(.prose pre.mermaid, [data-diagram-stage]) svg .node > :is(path, polygon) {
 	fill: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface-raised)) !important;
 	stroke: color-mix(in srgb, var(--color-accent) 52%, var(--color-rule-strong)) !important;
@@ -590,21 +554,21 @@
 	:root,
 	:root[data-theme="light"] {
 		--color-canvas: #ffffff;
-		--color-surface-inset: #f4f7ff;
-		--color-surface: #e6ecfa;
+		--color-surface-inset: #f7f4f2;
+		--color-surface: #eee9e6;
 		--color-surface-raised: #ffffff;
-		--color-rule: #cbd5ec;
-		--color-rule-strong: #8e9bc0;
-		--color-foreground: #080b14;
-		--color-secondary: #2a3350;
-		--color-muted: #4d5875;
-		--color-accent: #080b14;
+		--color-rule: #dbd4cf;
+		--color-rule-strong: #a89d97;
+		--color-foreground: #1c1817;
+		--color-secondary: #443d3a;
+		--color-muted: #665d58;
+		--color-accent: #1c1817;
 		color-scheme: light;
 	}
 
 	body {
 		background: #ffffff !important;
-		color: #080b14 !important;
+		color: #1c1817 !important;
 	}
 
 	article header,

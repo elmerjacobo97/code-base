@@ -12,7 +12,7 @@ export const site = {
 	lang: 'es',
 	locale: 'es-ES',
 	ogLocale: 'es_ES',
-	themeColor: '#080b14',
+	themeColor: '#141212',
 	author: {
 		name: 'Elmer Jacobo',
 		url: 'https://eskala.dev',

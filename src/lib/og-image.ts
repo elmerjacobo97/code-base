@@ -7,17 +7,16 @@ import { ogImageSize } from '@/config/seo';
 import { site } from '@/config/site';
 
 const CACHE_DIR = 'node_modules/.cache/eskala-book-og';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 
 // Same palette and fonts as the site (src/styles/global.css), resolved for the generator.
 const colors = {
-	canvas: '#080b14',
-	surface: '#0f1422',
-	rule: '#252e47',
-	text: '#eaf0ff',
-	textSecondary: '#b4bfdb',
-	textMuted: '#7f8baa',
-	accent: '#6b8aff',
+	canvas: '#141212',
+	rule: '#38322f',
+	text: '#f1ece9',
+	textSecondary: '#cbc3be',
+	textMuted: '#9d938d',
+	accent: '#e8563a',
 };
 
 const fontsPromise = Promise.all([
@@ -41,15 +40,16 @@ function element(type: string, style: Record<string, unknown>, children?: unknow
 	return { type, props: { style, children } };
 }
 
-const brandIconPromise = readFile('public/icon.svg', 'utf8').then(
+const brandLogoPromise = readFile('public/brand/eskala-book-logo-dark.svg', 'utf8').then(
 	(svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
 );
 
+/** Twice the native 177×28 pixel grid, so the letters stay sharp. */
 function brandMark(src: string): Node {
-	return { type: 'img', props: { src, width: 64, height: 64 } };
+	return { type: 'img', props: { src, width: 354, height: 56 } };
 }
 
-function layout({ title, description, eyebrow, level }: OgImageContent, brandIcon: string): Node {
+function layout({ title, description, eyebrow, level }: OgImageContent, brandLogo: string): Node {
 	const domain = new URL(site.url).host;
 	// Satori adds padding on top of 100% sizes, so the inset is a margin on an inner flex child.
 	const content = element(
@@ -62,10 +62,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandIco
 			justifyContent: 'space-between',
 		},
 		[
-			element('div', { display: 'flex', alignItems: 'center', gap: 20 }, [
-				brandMark(brandIcon),
-				element('div', { fontSize: 30, letterSpacing: 2, textTransform: 'uppercase' }, site.title),
-			]),
+			brandMark(brandLogo),
 			element('div', { display: 'flex', flexDirection: 'column', gap: 24 }, [
 				...(eyebrow
 					? [
@@ -118,7 +115,6 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandIco
 			height: '100%',
 			display: 'flex',
 			background: colors.canvas,
-			backgroundImage: `radial-gradient(ellipse 80% 60% at 50% -10%, ${colors.surface}, ${colors.canvas})`,
 			color: colors.text,
 			fontFamily: 'Geist Pixel',
 		},
@@ -127,7 +123,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandIco
 }
 
 // Copied into a plain ArrayBuffer-backed array so it is a valid Response body.
-// Satori converts all text to SVG <path> nodes (and icon.svg has no <text>), so
+// Satori converts all text to SVG <path> nodes (and the logo has no <text>), so
 // skipping system font discovery avoids scanning OS fonts on every PNG.
 const resvgBaseOptions = { font: { loadSystemFonts: false } } as const;
 const cacheDirReady = mkdir(CACHE_DIR, { recursive: true }).catch(() => undefined);
@@ -159,7 +155,7 @@ export async function renderOgImage(content: OgImageContent): Promise<Uint8Array
 	return cachedPng(
 		['og', ogImageSize, site.title, site.url, site.author.name, content],
 		async () => {
-			const svg = await satori(layout(content, await brandIconPromise) as never, {
+			const svg = await satori(layout(content, await brandLogoPromise) as never, {
 				...ogImageSize,
 				fonts: await fontsPromise,
 			});
