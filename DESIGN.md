@@ -1,7 +1,7 @@
 ---
 version: 1.0.0
 name: Eskala Book Design System
-description: Dark-default technical editorial system for a personal knowledge base — Eskala "Almagre" palette, semantic status tokens, Geist Pixel + Geist Mono typography, concentric radii, and hairline border discipline.
+description: Dark-default technical editorial system for a personal knowledge base — Eskala "Almagre" palette, semantic status tokens, Geist Pixel as the only typeface, concentric radii, and hairline border discipline.
 ---
 
 ## Overview
@@ -56,10 +56,10 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 
 ## Typography
 
-Two companion self-hosted Geist typefaces (`src/styles/fonts.css`):
+One self-hosted typeface for everything, `Geist Pixel` (`src/styles/fonts.css`), including code and Mermaid diagrams. Do not add another one:
 
-- **Display & UI (`--font-display`, `--font-sans`):** `Geist Pixel` for all headings, prose, labels, buttons, navigation, and Mermaid diagrams.
-- **Technical Mono (`--font-mono`):** `Geist Mono` for code blocks, inline `<code>`, `<kbd>`, version tags, and tabular counts (`font-variant-numeric: tabular-nums`).
+- **`--font-sans`** is the single source; `--font-mono` only points at it, so `<pre>`, `<code>`, and `<kbd>` do not fall back to a system font.
+- Counts use `font-variant-numeric: tabular-nums`.
 
 | Token            | Size                                 | Role                                                             |
 | ---------------- | ------------------------------------ | ---------------------------------------------------------------- |
