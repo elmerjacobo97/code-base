@@ -50,9 +50,9 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 
 ### Brand assets
 
-- Logos are files in `public/brand/`, one per theme, never shapes or text written in code. `ThemedLogo.astro` picks the file; render at the native size or a whole multiple.
+- Logos are files in `public/brand/`, one per theme, never shapes or text written in code. `Header.astro` picks the file; render at the native size or a whole multiple.
 - `public/icon.svg` is the only source for the favicon and the PNG icons. The Open Graph image uses the Eskala Book logo.
-- `EskalaSignature.astro` is the family signature. It appears in the footer with "por Elmer Jacobo" and in the sidebar footer alone. Its ochre step is the only ochre brand color on the site.
+- `EskalaSignature.astro` is the family signature: the plain text "Producido por Eskala", with a link on the name, in the footer and the sidebar footer. It never uses the Eskala logo: inside a product, the only logo is the product's own.
 
 ## Typography
 
