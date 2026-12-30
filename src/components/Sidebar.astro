@@ -32,7 +32,7 @@ const categories = groups.reduce<{ label?: string; groups: NavGroup[] }[]>((acc,
 	<div
 		class="flex h-header shrink-0 items-center justify-between border-b border-rule bg-surface-inset px-8 lg:hidden"
 	>
-		<span class="text-micro leading-[1.35] tracking-micro text-muted uppercase">Contenido</span>
+		<span class="text-micro leading-[1.35] text-muted">Contenido</span>
 		<button
 			type="button"
 			class="grid size-9 cursor-pointer place-items-center rounded-lg border border-rule bg-transparent text-muted transition-colors hover:border-rule-strong hover:text-foreground"
@@ -47,7 +47,7 @@ const categories = groups.reduce<{ label?: string; groups: NavGroup[] }[]>((acc,
 			categories.map((category) => (
 				<div class="mt-4 border-t border-rule pt-5 first:mt-0 first:border-t-0 first:pt-0">
 					{category.label && (
-						<p class="pl-0 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+						<p class="pl-0 text-micro leading-[1.35] text-muted">
 							{category.label}
 						</p>
 					)}
@@ -59,7 +59,7 @@ const categories = groups.reduce<{ label?: string; groups: NavGroup[] }[]>((acc,
 		}
 	</div>
 	<footer
-		class="flex shrink-0 items-center justify-between gap-4 border-t border-rule px-8 py-3.5 text-micro tracking-meta text-muted uppercase"
+		class="flex shrink-0 items-center justify-between gap-4 border-t border-rule px-8 py-3.5 text-micro text-muted"
 	>
 		<EskalaSignature />
 		<span class="inline-flex items-center gap-1.5">

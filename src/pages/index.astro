@@ -80,14 +80,14 @@ const notePillars = [
 					<div class="mt-7 flex flex-wrap items-center gap-3">
 						<a
 							href="#secciones"
-							class="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-fill px-5 text-meta font-bold tracking-meta text-on-accent uppercase no-underline transition-opacity hover:opacity-90"
+							class="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-fill px-5 text-meta font-bold text-on-accent no-underline transition-opacity hover:opacity-90"
 						>
 							<Icon icon={BookOpen} size={16} />
 							<span>Explorar temas</span>
 						</a>
 						<a
 							href="/guia/como-usar-este-manual/"
-							class="inline-flex h-11 items-center gap-2 rounded-lg border border-rule-strong bg-surface-inset px-4.5 text-meta tracking-meta text-foreground uppercase no-underline transition-colors hover:border-accent hover:bg-surface"
+							class="inline-flex h-11 items-center gap-2 rounded-lg border border-rule-strong bg-surface-inset px-4.5 text-meta text-foreground no-underline transition-colors hover:border-accent hover:bg-surface"
 						>
 							<span>Cómo usar el manual</span>
 							<Icon icon={ArrowUpRight} size={15} />
@@ -101,7 +101,7 @@ const notePillars = [
 				>
 					<div class="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
 						<span
-							class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase"
+							class="inline-flex items-center gap-2 text-micro text-muted"
 						>
 							<Icon icon={Terminal} size={14} class="text-accent" />
 							Agent Skills
@@ -136,7 +136,7 @@ const notePillars = [
 							type="button"
 							data-copy-text={skillsInstallCommand}
 							aria-label="Copiar comando de instalación de skills"
-							class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-foreground uppercase transition-colors hover:bg-surface data-copied:text-success"
+							class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro text-foreground transition-colors hover:bg-surface data-copied:text-success"
 						>
 							<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
 							<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
@@ -145,7 +145,7 @@ const notePillars = [
 						</button>
 						<a
 							href="/skills/"
-							class="inline-flex items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-secondary uppercase no-underline transition-colors hover:bg-surface hover:text-accent"
+							class="inline-flex items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro text-secondary no-underline transition-colors hover:bg-surface hover:text-accent"
 						>
 							<span>Ver catálogo</span>
 							<Icon icon={ArrowUpRight} size={13} class="shrink-0" />
@@ -251,7 +251,7 @@ const notePillars = [
 							target="_blank"
 							rel="noreferrer"
 							data-astro-reload
-							class="inline-flex items-center gap-1.5 text-micro tracking-meta text-muted uppercase no-underline transition-colors hover:text-accent"
+							class="inline-flex items-center gap-1.5 text-micro text-muted no-underline transition-colors hover:text-accent"
 						>
 							<Icon icon={Rss} size={13} />
 							<span>Feed RSS</span>
@@ -269,7 +269,7 @@ const notePillars = [
 									>
 										<div class="flex items-center justify-between gap-3">
 											{label && (
-												<span class="truncate text-micro tracking-micro text-muted uppercase">
+												<span class="truncate text-micro text-muted">
 													{label}
 												</span>
 											)}
@@ -334,7 +334,7 @@ const notePillars = [
 
 	<footer class="border-t border-rule py-6">
 		<div
-			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
+			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro text-muted"
 		>
 			<EskalaSignature />
 			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">

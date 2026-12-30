@@ -70,7 +70,7 @@ const aiEndpoints = [
 						para que tus agentes apliquen el mismo criterio sin cargar las explicaciones
 						pedagógicas.
 					</p>
-					<p class="mt-4 text-micro tracking-meta text-muted uppercase">
+					<p class="mt-4 text-micro text-muted">
 						{skillsAgents.join(' · ')}
 					</p>
 				</div>
@@ -81,7 +81,7 @@ const aiEndpoints = [
 				>
 					<div class="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
 						<span
-							class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase"
+							class="inline-flex items-center gap-2 text-micro text-muted"
 						>
 							<Icon icon={Terminal} size={14} class="text-accent" />
 							Instalación
@@ -100,7 +100,7 @@ const aiEndpoints = [
 						<button
 							type="button"
 							data-copy-text={skillsInstallCommand}
-							class="group/copy inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3.5 text-micro font-bold tracking-meta text-on-accent uppercase transition-opacity hover:opacity-90 data-copied:bg-surface data-copied:text-success"
+							class="group/copy inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3.5 text-micro font-bold text-on-accent transition-opacity hover:opacity-90 data-copied:bg-surface data-copied:text-success"
 						>
 							<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
 							<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
@@ -147,7 +147,7 @@ const aiEndpoints = [
 									</div>
 									<a
 										href={pack.sectionHref}
-										class="inline-flex shrink-0 items-center gap-1 pt-1 text-micro tracking-meta text-muted uppercase no-underline transition-colors hover:text-accent"
+										class="inline-flex shrink-0 items-center gap-1 pt-1 text-micro text-muted no-underline transition-colors hover:text-accent"
 									>
 										<span>Manual</span>
 										<Icon icon={ArrowUpRight} size={13} class="shrink-0" />
@@ -160,7 +160,7 @@ const aiEndpoints = [
 								<button
 									type="button"
 									data-copy-url={pack.rulesHref}
-									class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-foreground uppercase transition-colors hover:bg-surface data-copied:text-success"
+									class="group/copy inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro text-foreground transition-colors hover:bg-surface data-copied:text-success"
 								>
 									<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
 									<Icon
@@ -176,7 +176,7 @@ const aiEndpoints = [
 									data-preview-rules={pack.rulesHref}
 									data-preview-title={`Reglas de ${pack.label}`}
 									data-preview-skill={pack.skillName}
-									class="inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground"
+									class="inline-flex cursor-pointer items-center justify-center gap-1.5 bg-surface-inset p-3 text-micro text-secondary transition-colors hover:bg-surface hover:text-foreground"
 								>
 									<Icon icon={Eye} size={13} class="shrink-0" />
 									<span>Ver reglas</span>
@@ -238,7 +238,7 @@ const aiEndpoints = [
 								<button
 									type="button"
 									data-copy-text={absoluteUrl(endpoint.href)}
-									class="group/copy inline-flex cursor-pointer items-center gap-1 text-micro tracking-meta text-muted uppercase transition-colors hover:text-foreground data-copied:text-success"
+									class="group/copy inline-flex cursor-pointer items-center gap-1 text-micro text-muted transition-colors hover:text-foreground data-copied:text-success"
 									aria-label={`Copiar URL de ${endpoint.path}`}
 								>
 									<Icon icon={Copy} size={12} class="shrink-0 group-data-copied/copy:hidden" />
@@ -260,7 +260,7 @@ const aiEndpoints = [
 
 	<footer class="border-t border-rule py-6">
 		<div
-			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
+			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro text-muted"
 		>
 			<EskalaSignature />
 			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">

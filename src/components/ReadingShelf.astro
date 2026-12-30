@@ -15,7 +15,7 @@ import Icon from './Icon.astro';
 	<div class="overflow-hidden rounded-2xl border border-rule bg-surface-inset">
 		<div data-continue-block hidden class="border-b border-rule last:border-b-0">
 			<div class="flex items-center justify-between gap-3 border-b border-rule px-6 py-3">
-				<span class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase">
+				<span class="inline-flex items-center gap-2 text-micro text-muted">
 					<Icon icon={Clock} size={14} class="text-accent" />
 					Continuar leyendo
 				</span>
@@ -36,7 +36,7 @@ import Icon from './Icon.astro';
 				<div class="min-w-0">
 					<p
 						data-continue-section
-						class="truncate text-micro tracking-micro text-muted uppercase"
+						class="truncate text-micro text-muted"
 					>
 					</p>
 					<p
@@ -55,7 +55,7 @@ import Icon from './Icon.astro';
 
 		<div data-saved-block hidden>
 			<div class="flex items-center justify-between gap-3 border-b border-rule px-6 py-3">
-				<span class="inline-flex items-center gap-2 text-micro tracking-micro text-muted uppercase">
+				<span class="inline-flex items-center gap-2 text-micro text-muted">
 					<Icon icon={Bookmark} size={14} class="text-accent" />
 					Notas guardadas
 				</span>
@@ -169,7 +169,7 @@ import Icon from './Icon.astro';
 
 				if (item.section) {
 					const sectionEl = document.createElement('p');
-					sectionEl.className = 'truncate text-micro tracking-micro text-muted uppercase';
+					sectionEl.className = 'truncate text-micro text-muted';
 					sectionEl.textContent = item.section;
 					textWrap.append(sectionEl);
 				}

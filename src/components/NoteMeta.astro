@@ -34,16 +34,16 @@ const toneClasses: Record<'success' | 'info' | 'warning', string> = {
 
 {
 	(level || tags.length > 0 || readingMinutes || updatedOn) && (
-		<div class="flex flex-col gap-2 text-micro tracking-meta text-muted uppercase">
+		<div class="flex flex-col gap-2 text-micro text-muted">
 			<div class="flex flex-wrap items-center gap-2">
 			{level && (
 				<span class:list={[chipClasses, toneClasses[noteLevelTones[level]]]}>
 					<Icon icon={Signal} size={13} />
-					{level}
+					<span class="inline-block first-letter:uppercase">{level}</span>
 				</span>
 			)}
 			{readingMinutes && (
-				<span class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted normal-case">
+				<span class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted">
 					<Icon icon={Clock} size={13} />
 					{readingMinutes} min de lectura
 				</span>
@@ -51,7 +51,7 @@ const toneClasses: Record<'success' | 'info' | 'warning', string> = {
 			{updatedOn && (
 				<time
 					datetime={updatedOn.toISOString()}
-					class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted normal-case"
+					class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted"
 				>
 					<Icon icon={CalendarCheck} size={13} />
 					Revisado {updatedOnLabel}

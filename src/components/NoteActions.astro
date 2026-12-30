@@ -33,7 +33,7 @@ const { markdownHref, reviewPrompt, noteHref, noteTitle, noteSection } = Astro.p
 		aria-pressed="false"
 		aria-label="Guardar nota"
 		title="Guardar nota"
-		class="group/save inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.5 py-1.25 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground data-saved:text-accent"
+		class="group/save inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.5 py-1.25 text-micro text-secondary transition-colors hover:bg-surface hover:text-foreground data-saved:text-accent"
 	>
 		<Icon icon={Bookmark} size={13} class="shrink-0 group-data-saved/save:hidden" />
 		<Icon icon={BookmarkCheck} size={13} class="hidden shrink-0 group-data-saved/save:block" />
@@ -45,7 +45,7 @@ const { markdownHref, reviewPrompt, noteHref, noteTitle, noteSection } = Astro.p
 			<button
 				type="button"
 				data-copy-text={reviewPrompt}
-				class="group/copy inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.75 py-1.25 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground data-copied:text-success"
+				class="group/copy inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.75 py-1.25 text-micro text-secondary transition-colors hover:bg-surface hover:text-foreground data-copied:text-success"
 				aria-label="Copiar prompt de revisión"
 				title="Copiar prompt de revisión con las reglas y el checklist de esta nota"
 			>
@@ -59,7 +59,7 @@ const { markdownHref, reviewPrompt, noteHref, noteTitle, noteSection } = Astro.p
 	<button
 		type="button"
 		data-copy-url={markdownHref}
-		class="group/copy inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.75 py-1.25 text-micro tracking-meta text-secondary uppercase transition-colors hover:bg-surface hover:text-foreground data-copied:text-success"
+		class="group/copy inline-flex grow cursor-pointer items-center justify-center gap-1.5 bg-surface-inset px-2.75 py-1.25 text-micro text-secondary transition-colors hover:bg-surface hover:text-foreground data-copied:text-success"
 		aria-label="Copiar nota en Markdown para IA"
 	>
 		<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />

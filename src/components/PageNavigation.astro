@@ -26,7 +26,7 @@ const cardClasses =
 	{
 		previous && (
 			<a href={previous.href} rel="prev" class={cardClasses}>
-				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] text-muted">
 					<Icon icon={ArrowLeft} size={14} /> Anterior
 				</span>
 				<span class="font-bold text-foreground">{previous.label}</span>
@@ -36,7 +36,7 @@ const cardClasses =
 	{
 		next && (
 			<a href={next.href} rel="next" class:list={[cardClasses, 'col-start-2 items-end text-right']}>
-				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] tracking-micro text-muted uppercase">
+				<span class="inline-flex items-center gap-1.5 text-micro leading-[1.35] text-muted">
 					Siguiente <Icon icon={ArrowRight} size={14} />
 				</span>
 				<span class="font-bold text-foreground">{next.label}</span>

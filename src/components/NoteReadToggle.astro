@@ -15,7 +15,7 @@ const { noteHref } = Astro.props;
 	data-read-note
 	data-note-href={noteHref}
 	aria-pressed="false"
-	class="group/read inline-flex cursor-pointer items-center gap-2 rounded-lg border border-rule bg-surface-inset px-3.5 py-2 text-micro tracking-meta text-secondary uppercase transition-colors hover:border-rule-strong hover:bg-surface hover:text-foreground data-read:border-[color-mix(in_srgb,var(--color-success)_45%,var(--color-rule))] data-read:bg-[color-mix(in_srgb,var(--color-success)_var(--tint-strength),var(--color-surface-inset))] data-read:text-success"
+	class="group/read inline-flex cursor-pointer items-center gap-2 rounded-lg border border-rule bg-surface-inset px-3.5 py-2 text-micro text-secondary transition-colors hover:border-rule-strong hover:bg-surface hover:text-foreground data-read:border-[color-mix(in_srgb,var(--color-success)_45%,var(--color-rule))] data-read:bg-[color-mix(in_srgb,var(--color-success)_var(--tint-strength),var(--color-surface-inset))] data-read:text-success"
 >
 	<Icon icon={CircleCheck} size={15} class="shrink-0 group-data-read/read:hidden" />
 	<Icon icon={CircleCheckBig} size={15} class="hidden shrink-0 group-data-read/read:block" />
