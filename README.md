@@ -1,6 +1,6 @@
-# Code Base
+# Eskala Book
 
-Base de conocimiento técnico personal para desarrolladores.
+Base de conocimiento técnico para desarrolladores, parte de [Eskala](https://eskala.dev), por Elmer Jacobo.
 
 > La IA escribe código. Tú debes entenderlo.
 
@@ -27,7 +27,7 @@ Construido con [Astro](https://astro.build) (sin frameworks de UI). Contenido en
 Las reglas prácticas de cada sección (buenas prácticas, seguridad/rendimiento y checklists de revisión) se destilan automáticamente desde las notas para que agentes como Claude Code, Codex, OpenCode o Cursor apliquen el mismo criterio al escribir y revisar código sin cargar las explicaciones pedagógicas del manual.
 
 ```bash
-npx skills@latest add elmerjacobo97/code-base
+npx skills@latest add elmerjacobo97/eskala-book
 ```
 
 | Skill                   | Alcance                                                           | Reglas web              |
@@ -89,7 +89,7 @@ Flujo de datos: `notes/*.md` → colección `notes` (validada con `schemas/note.
 - **Diagramas**: bloques ` ```mermaid ` renderizados por `astro-mermaid`.
 - **Código**: Shiki con temas `github-light` / `vesper`. Las líneas `// Bad` y `// Good` se resaltan en rojo/verde.
 - **Iconos**: [Lucide](https://lucide.dev) (`@lucide/astro`) a través de `components/Icon.astro`.
-- **Diseño**: Tailwind CSS v4 (`@tailwindcss/vite`) sobre el sistema de diseño documentado en `DESIGN.md` y tokens en `styles/global.css` (obsidiana + hueso, oscuro por defecto, colores de estado `success`, `danger`, `warning`, `info`).
+- **Diseño**: Tailwind CSS v4 (`@tailwindcss/vite`) sobre el sistema de diseño documentado en `DESIGN.md` y tokens en `styles/global.css` (paleta Cobalto de Eskala, oscuro por defecto, colores de estado `success`, `danger`, `warning`, `info`).
 
 ## SEO y motores de IA
 
@@ -111,4 +111,8 @@ Guía completa: `src/content/notes/guia/como-escribir-una-nota.md`.
 
 ## Deploy
 
-Vercel (`vercel.json`): build `pnpm build`, output `dist/`, barra final en las URLs y caché inmutable para `/_astro/*`. Dominio: `codebase.elmerjacobo.dev`.
+Vercel (`vercel.json`): build `pnpm build`, output `dist/`, barra final en las URLs y caché inmutable para `/_astro/*`. Dominio: `book.eskala.dev`.
+
+## Licencia
+
+[MIT](LICENSE). Las fuentes Geist conservan su licencia OFL (`src/fonts/*/OFL.txt`).
