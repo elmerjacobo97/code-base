@@ -50,9 +50,9 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 
 ### Brand assets
 
-- Logos are files in `public/brand/`, one per theme, never shapes or text written in code. `Header.astro` picks the file; render at the native size or a whole multiple.
-- `public/icon.svg` is the only source for the favicon and the PNG icons. The Open Graph image uses the Eskala Book logo.
-- `EskalaSignature.astro` is the family signature: the plain text "Producido por Eskala", with a link on the name, in the footer and the sidebar footer. It never uses the Eskala logo: inside a product, the only logo is the product's own.
+- Logos are files in `public/brand/`, one per theme, never shapes or text written in code. The header logo (`book-logo-dark.svg` / `book-logo-light.svg`) is the mark plus the short name (`Book`); `Header.astro` picks the file and renders it at native size or a whole multiple, keeping `"Eskala Book"` as the accessible label.
+- `public/icon.svg` is the only source for the favicon and the PNG icons. The Open Graph image keeps the full `"Eskala Book"` logo (`eskala-book-logo-dark.svg`).
+- `EskalaSignature.astro` is the family signature: the plain text "Producido por Eskala", with a link on the name, in the footer and the sidebar footer. Every page with the logo also shows the signature, and it never uses the Eskala logo: inside a product, the only logo is the product's own.
 
 ## Typography
 
