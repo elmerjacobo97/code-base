@@ -3,7 +3,6 @@ import Bot from '@lucide/astro/icons/bot';
 import { site } from '@/config/site';
 import Icon from './Icon.astro';
 import Search from './Search.astro';
-import ThemedLogo from './ThemedLogo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const isSkillsPage = Astro.url.pathname.startsWith('/skills');
@@ -19,7 +18,23 @@ const isSkillsPage = Astro.url.pathname.startsWith('/skills');
 	>
 		<img src="/icon.svg" alt="" width="28" height="28" class="sm:hidden" />
 		<span class="hidden sm:block">
-			<ThemedLogo name="eskala-book-logo" width={{ dark: 177, light: 185 }} height={28} />
+			{/* One file per theme, at native size: other sizes blur the pixels. */}
+			<img
+				src="/brand/eskala-book-logo-dark.svg"
+				alt=""
+				width="177"
+				height="28"
+				loading="lazy"
+				class="block max-w-none light:hidden"
+			/>
+			<img
+				src="/brand/eskala-book-logo-light.svg"
+				alt=""
+				width="185"
+				height="28"
+				loading="lazy"
+				class="hidden max-w-none light:block"
+			/>
 		</span>
 	</a>
 	<div class="flex flex-1 items-center justify-end gap-2">

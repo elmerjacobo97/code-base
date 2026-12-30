@@ -1,20 +1,13 @@
 ---
 import { site } from '@/config/site';
-import ThemedLogo from './ThemedLogo.astro';
 
-/** Family signature: the same Eskala logo files in every Eskala product. */
-interface Props {
-	showAuthor?: boolean;
-}
-
-const { showAuthor = false } = Astro.props;
+/** Family signature: plain text in every Eskala product, never the Eskala logo. */
 ---
 
-<a
-	href={site.brand.url}
-	aria-label={`${site.brand.name} por ${site.author.name}`}
-	class="inline-flex items-center gap-2 text-sm tracking-normal text-muted normal-case no-underline transition-colors hover:text-foreground"
->
-	<ThemedLogo name="eskala-logo" width={{ dark: 82, light: 82 }} height={19} />
-	{showAuthor && <span>por {site.author.name}</span>}
-</a>
+<p class="text-sm tracking-normal text-muted normal-case">
+	Producido por <a
+		href={site.brand.url}
+		class="text-foreground no-underline underline-offset-4 transition-colors hover:underline"
+		>{site.brand.name}</a
+	>
+</p>
