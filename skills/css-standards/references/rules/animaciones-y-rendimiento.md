@@ -1,6 +1,6 @@
 # Animaciones y rendimiento visual
 
-Referencia: https://codebase.elmerjacobo.dev/css/moderno/animaciones-y-rendimiento/
+Referencia: https://book.eskala.dev/css/moderno/animaciones-y-rendimiento/
 
 ## Buenas prácticas
 

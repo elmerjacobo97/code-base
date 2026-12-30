@@ -1,6 +1,6 @@
 # Tipos avanzados (keyof, mapped, conditional)
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/tipos-avanzados/
+Referencia: https://book.eskala.dev/typescript/tipos-avanzados/
 
 ## Buenas prácticas
 

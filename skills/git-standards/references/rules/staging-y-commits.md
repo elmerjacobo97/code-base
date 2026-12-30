@@ -1,6 +1,6 @@
 # Staging, commits atómicos y mensajes
 
-Referencia: https://codebase.elmerjacobo.dev/git/fundamentos/staging-y-commits/
+Referencia: https://book.eskala.dev/git/fundamentos/staging-y-commits/
 
 ## Buenas prácticas
 

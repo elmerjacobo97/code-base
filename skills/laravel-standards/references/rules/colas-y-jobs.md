@@ -1,6 +1,6 @@
 # Colas y jobs
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/colas/colas-y-jobs/
+Referencia: https://book.eskala.dev/laravel/colas/colas-y-jobs/
 
 ## Buenas prácticas
 

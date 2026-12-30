@@ -1,6 +1,6 @@
 # Fetch, timeouts y AbortController
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/asincronia/fetch-y-abort-controller/
+Referencia: https://book.eskala.dev/javascript/asincronia/fetch-y-abort-controller/
 
 ## Buenas prácticas
 

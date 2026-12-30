@@ -1,6 +1,6 @@
 # Service Container e inyección de dependencias
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/fundamentos/service-container/
+Referencia: https://book.eskala.dev/laravel/fundamentos/service-container/
 
 ## Buenas prácticas
 

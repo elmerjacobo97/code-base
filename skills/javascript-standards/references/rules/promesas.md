@@ -1,6 +1,6 @@
 # Promesas
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/asincronia/promesas/
+Referencia: https://book.eskala.dev/javascript/asincronia/promesas/
 
 ## Buenas prácticas
 

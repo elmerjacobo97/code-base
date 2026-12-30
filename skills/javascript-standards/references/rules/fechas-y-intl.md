@@ -1,6 +1,6 @@
 # Fechas, zonas horarias e Intl
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/fechas-y-intl/
+Referencia: https://book.eskala.dev/javascript/fundamentos/fechas-y-intl/
 
 ## Buenas prácticas
 

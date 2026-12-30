@@ -1,6 +1,6 @@
 # Errores, testing y despliegue
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/produccion/errores-testing-y-despliegue/
+Referencia: https://book.eskala.dev/nextjs/produccion/errores-testing-y-despliegue/
 
 ## Buenas prácticas
 

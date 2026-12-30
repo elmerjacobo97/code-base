@@ -1,16 +1,16 @@
 ---
 name: engineering-standards
-description: Apply and audit stack-agnostic software engineering and web standards from Code Base when designing architecture or module boundaries, building HTTP/REST APIs, hardening web security (OWASP), optimizing web performance/caching, or configuring technical SEO. Complements language and framework skills (typescript-standards, javascript-standards, laravel-standards). Use for architecture reviews, API design, security/performance/SEO audits, and clean code reviews (arquitectura, código limpio, diseño de APIs, seguridad web, rendimiento, SEO técnico).
+description: Apply and audit stack-agnostic software engineering and web standards from Eskala Book when designing architecture or module boundaries, building HTTP/REST APIs, hardening web security (OWASP), optimizing web performance/caching, or configuring technical SEO. Complements language and framework skills (typescript-standards, javascript-standards, laravel-standards). Use for architecture reviews, API design, security/performance/SEO audits, and clean code reviews (arquitectura, código limpio, diseño de APIs, seguridad web, rendimiento, SEO técnico).
 ---
 
-# Engineering & Web Standards (Code Base)
+# Engineering & Web Standards (Eskala Book)
 
-Stack-agnostic architecture, clean code, HTTP/API design, web security, performance, and technical SEO standards distilled from [Code Base](https://codebase.elmerjacobo.dev/conceptos/). Applies across any language or framework without duplicating language- or framework-specific rules. Reply in the same language as the user.
+Stack-agnostic architecture, clean code, HTTP/API design, web security, performance, and technical SEO standards distilled from [Eskala Book](https://book.eskala.dev/conceptos/). Applies across any language or framework without duplicating language- or framework-specific rules. Reply in the same language as the user.
 
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/conceptos.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/conceptos.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

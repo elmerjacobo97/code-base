@@ -1,6 +1,6 @@
 # EXPLAIN ANALYZE y optimización
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/rendimiento/explain-analyze-y-optimizacion/
+Referencia: https://book.eskala.dev/postgresql/rendimiento/explain-analyze-y-optimizacion/
 
 ## Buenas prácticas
 

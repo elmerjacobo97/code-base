@@ -1,6 +1,6 @@
 # Server Actions y formularios
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/servidor/server-actions-y-formularios/
+Referencia: https://book.eskala.dev/nextjs/servidor/server-actions-y-formularios/
 
 ## Buenas prácticas
 

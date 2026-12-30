@@ -1,6 +1,6 @@
 # Componentes vs @apply y @utility
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/patrones/componentes-y-apply/
+Referencia: https://book.eskala.dev/tailwindcss/patrones/componentes-y-apply/
 
 ## Buenas prácticas
 

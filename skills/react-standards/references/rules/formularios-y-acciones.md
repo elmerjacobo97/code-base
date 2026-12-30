@@ -1,6 +1,6 @@
 # Formularios y acciones
 
-Referencia: https://codebase.elmerjacobo.dev/react/react-19/formularios-y-acciones/
+Referencia: https://book.eskala.dev/react/react-19/formularios-y-acciones/
 
 ## Buenas prácticas
 

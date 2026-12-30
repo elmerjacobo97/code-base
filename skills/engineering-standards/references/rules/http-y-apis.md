@@ -1,6 +1,6 @@
 # HTTP y diseño de APIs
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/http-y-apis/
+Referencia: https://book.eskala.dev/conceptos/http-y-apis/
 
 ## Buenas prácticas
 

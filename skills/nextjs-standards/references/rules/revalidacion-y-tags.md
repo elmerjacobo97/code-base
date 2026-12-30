@@ -1,6 +1,6 @@
 # Revalidación y etiquetas de caché
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/cache/revalidacion-y-tags/
+Referencia: https://book.eskala.dev/nextjs/cache/revalidacion-y-tags/
 
 ## Buenas prácticas
 

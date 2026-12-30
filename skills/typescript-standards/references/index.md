@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de TypeScript
+# Eskala Book — Índice de reglas de TypeScript
 
 > Generado automáticamente desde `src/content/notes/typescript/`. Abre solo los temas relacionados con el código que vas a tocar.
 

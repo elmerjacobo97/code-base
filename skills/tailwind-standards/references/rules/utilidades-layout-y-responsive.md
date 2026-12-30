@@ -1,6 +1,6 @@
 # Utilidades, layout y responsive
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/fundamentos/utilidades-layout-y-responsive/
+Referencia: https://book.eskala.dev/tailwindcss/fundamentos/utilidades-layout-y-responsive/
 
 ## Buenas prácticas
 

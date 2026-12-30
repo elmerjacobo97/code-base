@@ -1,6 +1,6 @@
 # Transacciones, locks y concurrencia
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/rendimiento/transacciones-locks-y-concurrencia/
+Referencia: https://book.eskala.dev/postgresql/rendimiento/transacciones-locks-y-concurrencia/
 
 ## Buenas prácticas
 

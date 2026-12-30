@@ -1,6 +1,6 @@
 # Datos y streaming
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/fundamentos/datos-y-streaming/
+Referencia: https://book.eskala.dev/nextjs/fundamentos/datos-y-streaming/
 
 ## Buenas prácticas
 

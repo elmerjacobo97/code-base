@@ -1,6 +1,6 @@
 # Custom Properties, tokens y temas
 
-Referencia: https://codebase.elmerjacobo.dev/css/moderno/custom-properties-y-tokens/
+Referencia: https://book.eskala.dev/css/moderno/custom-properties-y-tokens/
 
 ## Buenas prácticas
 

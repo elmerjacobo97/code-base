@@ -1,6 +1,6 @@
 # Responsive y Container Queries
 
-Referencia: https://codebase.elmerjacobo.dev/css/layout/responsive-y-container-queries/
+Referencia: https://book.eskala.dev/css/layout/responsive-y-container-queries/
 
 ## Buenas prácticas
 

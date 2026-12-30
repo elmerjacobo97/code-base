@@ -1,6 +1,6 @@
 # Cache Components y use cache
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/cache/cache-components/
+Referencia: https://book.eskala.dev/nextjs/cache/cache-components/
 
 ## Buenas prácticas
 

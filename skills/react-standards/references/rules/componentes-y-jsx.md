@@ -1,6 +1,6 @@
 # Componentes y JSX
 
-Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/componentes-y-jsx/
+Referencia: https://book.eskala.dev/react/fundamentos/componentes-y-jsx/
 
 ## Buenas prácticas
 

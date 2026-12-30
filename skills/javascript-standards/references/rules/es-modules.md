@@ -1,6 +1,6 @@
 # Módulos (ES Modules)
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/modulos/es-modules/
+Referencia: https://book.eskala.dev/javascript/modulos/es-modules/
 
 ## Buenas prácticas
 

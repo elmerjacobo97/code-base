@@ -1,11 +1,11 @@
 ---
 name: git-standards
-description: Advise on and audit Git usage with opinionated standards from Code Base when resolving conflicts, choosing between merge and rebase, undoing changes, recovering lost work (reflog, bisect), using worktrees, configuring Git or hooks, handling leaked secrets or large repositories, or reviewing existing commits and history (resolver conflictos, deshacer cambios, recuperar commits, rebase, auditar historial, secretos filtrados). Also use when staging, committing, writing commit messages, or pushing, unless another available skill already runs the user's commit, push, or PR/MR workflow; in that case, use that one.
+description: Advise on and audit Git usage with opinionated standards from Eskala Book when resolving conflicts, choosing between merge and rebase, undoing changes, recovering lost work (reflog, bisect), using worktrees, configuring Git or hooks, handling leaked secrets or large repositories, or reviewing existing commits and history (resolver conflictos, deshacer cambios, recuperar commits, rebase, auditar historial, secretos filtrados). Also use when staging, committing, writing commit messages, or pushing, unless another available skill already runs the user's commit, push, or PR/MR workflow; in that case, use that one.
 ---
 
-# Git Standards (Code Base)
+# Git Standards (Eskala Book)
 
-Opinionated modern Git standards distilled from [Code Base](https://codebase.elmerjacobo.dev/git/). Reply in the same language as the user.
+Opinionated modern Git standards distilled from [Eskala Book](https://book.eskala.dev/git/). Reply in the same language as the user.
 
 ## First check — Inspect the repo state
 
@@ -20,7 +20,7 @@ Before running or suggesting a command that changes state:
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the operation at hand. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/git.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/git.md` (every topic in one file).
 
 ## Blocking rules (never do without explicit confirmation)
 

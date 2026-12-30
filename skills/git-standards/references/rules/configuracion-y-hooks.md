@@ -1,6 +1,6 @@
 # Configuración moderna y Git hooks
 
-Referencia: https://codebase.elmerjacobo.dev/git/avanzado/configuracion-y-hooks/
+Referencia: https://book.eskala.dev/git/avanzado/configuracion-y-hooks/
 
 ## Buenas prácticas
 

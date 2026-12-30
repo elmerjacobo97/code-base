@@ -1,6 +1,6 @@
 # Hooks personalizados y useReducer
 
-Referencia: https://codebase.elmerjacobo.dev/react/rendimiento/hooks-personalizados-y-reducer/
+Referencia: https://book.eskala.dev/react/rendimiento/hooks-personalizados-y-reducer/
 
 ## Buenas prácticas
 

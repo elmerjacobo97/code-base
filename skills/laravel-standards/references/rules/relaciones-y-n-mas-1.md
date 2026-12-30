@@ -1,6 +1,6 @@
 # Relaciones y el problema N+1
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/base-de-datos/relaciones-y-n-mas-1/
+Referencia: https://book.eskala.dev/laravel/base-de-datos/relaciones-y-n-mas-1/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # Middleware
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/fundamentos/middleware/
+Referencia: https://book.eskala.dev/laravel/fundamentos/middleware/
 
 ## Buenas prácticas
 

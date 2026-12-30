@@ -1,6 +1,6 @@
 # Seguridad web y OWASP
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/seguridad-web/
+Referencia: https://book.eskala.dev/conceptos/seguridad-web/
 
 ## Buenas prácticas
 

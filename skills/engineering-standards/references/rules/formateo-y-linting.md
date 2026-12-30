@@ -1,6 +1,6 @@
 # Formateo, linting y análisis estático
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/formateo-y-linting/
+Referencia: https://book.eskala.dev/conceptos/formateo-y-linting/
 
 ## Buenas prácticas
 

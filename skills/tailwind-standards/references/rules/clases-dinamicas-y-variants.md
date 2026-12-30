@@ -1,6 +1,6 @@
 # Clases dinámicas, cn() y variantes
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/patrones/clases-dinamicas-y-variants/
+Referencia: https://book.eskala.dev/tailwindcss/patrones/clases-dinamicas-y-variants/
 
 ## Buenas prácticas
 

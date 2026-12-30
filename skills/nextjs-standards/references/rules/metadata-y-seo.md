@@ -1,6 +1,6 @@
 # Metadata, SEO y Open Graph
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/produccion/metadata-y-seo/
+Referencia: https://book.eskala.dev/nextjs/produccion/metadata-y-seo/
 
 ## Buenas prácticas
 

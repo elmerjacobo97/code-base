@@ -1,6 +1,6 @@
 # Manejo de errores asíncronos
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/asincronia/errores-asincronos/
+Referencia: https://book.eskala.dev/javascript/asincronia/errores-asincronos/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # Módulos, import type y declaraciones .d.ts
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/modulos-y-declaraciones/
+Referencia: https://book.eskala.dev/typescript/modulos-y-declaraciones/
 
 ## Buenas prácticas
 

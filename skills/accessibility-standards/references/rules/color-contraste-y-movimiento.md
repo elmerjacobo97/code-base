@@ -1,6 +1,6 @@
 # Color, contraste y movimiento
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/diseno/color-contraste-y-movimiento/
+Referencia: https://book.eskala.dev/accesibilidad/diseno/color-contraste-y-movimiento/
 
 ## Buenas prácticas
 

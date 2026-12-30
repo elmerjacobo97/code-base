@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Ingeniería web
+# Eskala Book — Índice de reglas de Ingeniería web
 
 > Generado automáticamente desde `src/content/notes/conceptos/`. Abre solo los temas relacionados con el código que vas a tocar.
 

@@ -1,6 +1,6 @@
 # Efectos
 
-Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/efectos/
+Referencia: https://book.eskala.dev/react/fundamentos/efectos/
 
 ## Buenas prácticas
 

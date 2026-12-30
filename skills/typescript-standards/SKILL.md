@@ -1,16 +1,16 @@
 ---
 name: typescript-standards
-description: Apply and audit opinionated TypeScript standards from Code Base when writing, refactoring, or reviewing .ts/.tsx files, .d.ts declarations, runtime validation boundaries, or tsconfig.json. Use for TypeScript implementation, code reviews, PR audits, and tsconfig setup (revisión de TypeScript, buenas prácticas TS, auditar código TS).
+description: Apply and audit opinionated TypeScript standards from Eskala Book when writing, refactoring, or reviewing .ts/.tsx files, .d.ts declarations, runtime validation boundaries, or tsconfig.json. Use for TypeScript implementation, code reviews, PR audits, and tsconfig setup (revisión de TypeScript, buenas prácticas TS, auditar código TS).
 ---
 
-# TypeScript Standards (Code Base)
+# TypeScript Standards (Eskala Book)
 
-Opinionated TypeScript writing and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/typescript/). Reply in the same language as the user.
+Opinionated TypeScript writing and review standards distilled from [Eskala Book](https://book.eskala.dev/typescript/). Reply in the same language as the user.
 
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/typescript.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/typescript.md` (every topic in one file).
 
 ## Blocking rules (never ship in production `src/`)
 

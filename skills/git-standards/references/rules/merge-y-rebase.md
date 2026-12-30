@@ -1,6 +1,6 @@
 # Merge frente a Rebase
 
-Referencia: https://codebase.elmerjacobo.dev/git/integracion/merge-y-rebase/
+Referencia: https://book.eskala.dev/git/integracion/merge-y-rebase/
 
 ## Buenas prácticas
 

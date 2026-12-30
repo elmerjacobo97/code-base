@@ -1,6 +1,6 @@
 # Autorización con policies
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/seguridad/autorizacion/
+Referencia: https://book.eskala.dev/laravel/seguridad/autorizacion/
 
 ## Buenas prácticas
 

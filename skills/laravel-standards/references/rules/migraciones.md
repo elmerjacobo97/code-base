@@ -1,6 +1,6 @@
 # Migraciones
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/base-de-datos/migraciones/
+Referencia: https://book.eskala.dev/laravel/base-de-datos/migraciones/
 
 ## Buenas prácticas
 

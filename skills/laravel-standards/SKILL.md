@@ -1,11 +1,11 @@
 ---
 name: laravel-standards
-description: Apply and audit opinionated Laravel (PHP) standards from Code Base when writing, refactoring, or reviewing Laravel PHP applications (controllers, Form Requests, Policies, Eloquent models, migrations, transactions, queues/jobs, Sanctum auth, API Resources, Pest/PHPUnit tests, bootstrap/app.php). Use for Laravel PHP implementation, code reviews, and PR audits (revisión de Laravel, buenas prácticas Laravel PHP, auditar código Laravel).
+description: Apply and audit opinionated Laravel (PHP) standards from Eskala Book when writing, refactoring, or reviewing Laravel PHP applications (controllers, Form Requests, Policies, Eloquent models, migrations, transactions, queues/jobs, Sanctum auth, API Resources, Pest/PHPUnit tests, bootstrap/app.php). Use for Laravel PHP implementation, code reviews, and PR audits (revisión de Laravel, buenas prácticas Laravel PHP, auditar código Laravel).
 ---
 
-# Laravel (PHP) Standards (Code Base)
+# Laravel (PHP) Standards (Eskala Book)
 
-Opinionated **Laravel (PHP)** implementation and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/laravel/). Applies specifically to Laravel on PHP (not non-PHP variants). Reply in the same language as the user.
+Opinionated **Laravel (PHP)** implementation and review standards distilled from [Eskala Book](https://book.eskala.dev/laravel/). Applies specifically to Laravel on PHP (not non-PHP variants). Reply in the same language as the user.
 
 ## First check — Inspect the target repo
 
@@ -17,7 +17,7 @@ Before writing code or suggesting syntax, read `composer.json` to match the repo
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/laravel.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/laravel.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

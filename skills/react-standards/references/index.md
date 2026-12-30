@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de React
+# Eskala Book — Índice de reglas de React
 
 > Generado automáticamente desde `src/content/notes/react/`. Abre solo los temas relacionados con el código que vas a tocar.
 

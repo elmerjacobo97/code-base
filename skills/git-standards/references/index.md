@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Git
+# Eskala Book — Índice de reglas de Git
 
 > Generado automáticamente desde `src/content/notes/git/`. Abre solo los temas relacionados con el código que vas a tocar.
 

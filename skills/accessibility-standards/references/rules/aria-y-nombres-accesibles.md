@@ -1,6 +1,6 @@
 # ARIA y nombres accesibles
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/fundamentos/aria-y-nombres-accesibles/
+Referencia: https://book.eskala.dev/accesibilidad/fundamentos/aria-y-nombres-accesibles/
 
 ## Buenas prácticas
 

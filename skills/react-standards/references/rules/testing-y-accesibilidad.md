@@ -1,6 +1,6 @@
 # Testing y accesibilidad
 
-Referencia: https://codebase.elmerjacobo.dev/react/calidad/testing-y-accesibilidad/
+Referencia: https://book.eskala.dev/react/calidad/testing-y-accesibilidad/
 
 ## Buenas prácticas
 

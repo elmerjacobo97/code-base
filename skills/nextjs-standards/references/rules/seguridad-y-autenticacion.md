@@ -1,6 +1,6 @@
 # Seguridad y autenticación
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/servidor/seguridad-y-autenticacion/
+Referencia: https://book.eskala.dev/nextjs/servidor/seguridad-y-autenticacion/
 
 ## Buenas prácticas
 

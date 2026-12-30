@@ -1,6 +1,6 @@
 # Arquitectura y diseño de software
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/arquitectura/
+Referencia: https://book.eskala.dev/conceptos/arquitectura/
 
 ## Buenas prácticas
 

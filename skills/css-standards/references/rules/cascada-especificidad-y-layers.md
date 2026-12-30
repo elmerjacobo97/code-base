@@ -1,6 +1,6 @@
 # Cascada, especificidad y @layer
 
-Referencia: https://codebase.elmerjacobo.dev/css/fundamentos/cascada-especificidad-y-layers/
+Referencia: https://book.eskala.dev/css/fundamentos/cascada-especificidad-y-layers/
 
 ## Buenas prácticas
 

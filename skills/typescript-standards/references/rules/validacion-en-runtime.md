@@ -1,6 +1,6 @@
 # Validación en runtime y satisfies
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/validacion-en-runtime/
+Referencia: https://book.eskala.dev/typescript/validacion-en-runtime/
 
 ## Buenas prácticas
 

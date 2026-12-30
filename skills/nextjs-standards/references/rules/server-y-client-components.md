@@ -1,6 +1,6 @@
 # Server y Client Components en Next.js
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/fundamentos/server-y-client-components/
+Referencia: https://book.eskala.dev/nextjs/fundamentos/server-y-client-components/
 
 ## Buenas prácticas
 

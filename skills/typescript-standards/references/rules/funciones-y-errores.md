@@ -1,6 +1,6 @@
 # Funciones, callbacks y tipado de errores
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/funciones-y-errores/
+Referencia: https://book.eskala.dev/typescript/funciones-y-errores/
 
 ## Buenas prácticas
 

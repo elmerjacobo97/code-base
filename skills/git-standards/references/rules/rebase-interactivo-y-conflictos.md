@@ -1,6 +1,6 @@
 # Rebase interactivo y conflictos
 
-Referencia: https://codebase.elmerjacobo.dev/git/integracion/rebase-interactivo-y-conflictos/
+Referencia: https://book.eskala.dev/git/integracion/rebase-interactivo-y-conflictos/
 
 ## Buenas prácticas
 

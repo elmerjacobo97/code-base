@@ -1,6 +1,6 @@
 # Autenticación y Sanctum
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/seguridad/autenticacion-y-sanctum/
+Referencia: https://book.eskala.dev/laravel/seguridad/autenticacion-y-sanctum/
 
 ## Buenas prácticas
 

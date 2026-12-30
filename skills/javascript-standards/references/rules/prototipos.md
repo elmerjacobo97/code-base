@@ -1,6 +1,6 @@
 # Prototipos y clases
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/prototipos/
+Referencia: https://book.eskala.dev/javascript/fundamentos/prototipos/
 
 ## Buenas prácticas
 

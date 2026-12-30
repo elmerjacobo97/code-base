@@ -1,6 +1,6 @@
 # Inspección del historial y búsqueda
 
-Referencia: https://codebase.elmerjacobo.dev/git/rescate/historial-y-busqueda/
+Referencia: https://book.eskala.dev/git/rescate/historial-y-busqueda/
 
 ## Buenas prácticas
 

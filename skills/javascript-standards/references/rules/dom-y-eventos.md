@@ -1,6 +1,6 @@
 # DOM, eventos y delegación
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/dom-y-eventos/
+Referencia: https://book.eskala.dev/javascript/fundamentos/dom-y-eventos/
 
 ## Buenas prácticas
 

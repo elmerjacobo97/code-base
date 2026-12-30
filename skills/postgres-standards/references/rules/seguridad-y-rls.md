@@ -1,6 +1,6 @@
 # Seguridad y Row Level Security (RLS)
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/operacion/seguridad-y-rls/
+Referencia: https://book.eskala.dev/postgresql/operacion/seguridad-y-rls/
 
 ## Buenas prácticas
 

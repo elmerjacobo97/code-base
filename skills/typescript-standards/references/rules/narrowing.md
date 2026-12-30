@@ -1,6 +1,6 @@
 # Narrowing
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/narrowing/
+Referencia: https://book.eskala.dev/typescript/narrowing/
 
 ## Buenas prácticas
 

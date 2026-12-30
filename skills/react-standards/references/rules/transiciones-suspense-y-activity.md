@@ -1,6 +1,6 @@
 # Transiciones, Suspense y Activity
 
-Referencia: https://codebase.elmerjacobo.dev/react/rendimiento/transiciones-suspense-y-activity/
+Referencia: https://book.eskala.dev/react/rendimiento/transiciones-suspense-y-activity/
 
 ## Buenas prácticas
 

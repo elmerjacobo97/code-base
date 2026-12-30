@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Next.js
+# Eskala Book — Índice de reglas de Next.js
 
 > Generado automáticamente desde `src/content/notes/nextjs/`. Abre solo los temas relacionados con el código que vas a tocar.
 

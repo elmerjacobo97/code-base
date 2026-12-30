@@ -1,6 +1,6 @@
 # Teclado y foco
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/interaccion/teclado-y-foco/
+Referencia: https://book.eskala.dev/accesibilidad/interaccion/teclado-y-foco/
 
 ## Buenas prácticas
 

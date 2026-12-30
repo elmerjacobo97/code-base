@@ -1,6 +1,6 @@
 # Memoización y React Compiler
 
-Referencia: https://codebase.elmerjacobo.dev/react/rendimiento/memoizacion-y-compiler/
+Referencia: https://book.eskala.dev/react/rendimiento/memoizacion-y-compiler/
 
 ## Buenas prácticas
 

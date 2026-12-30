@@ -1,6 +1,6 @@
 # JSONB y búsqueda de texto completo
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/fundamentos/jsonb-y-busqueda/
+Referencia: https://book.eskala.dev/postgresql/fundamentos/jsonb-y-busqueda/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # Cómo funciona y el scanner estático
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/fundamentos/como-funciona-y-scanner/
+Referencia: https://book.eskala.dev/tailwindcss/fundamentos/como-funciona-y-scanner/
 
 ## Buenas prácticas
 

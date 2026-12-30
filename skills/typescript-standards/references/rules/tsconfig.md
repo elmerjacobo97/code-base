@@ -1,6 +1,6 @@
 # tsconfig
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/tsconfig/
+Referencia: https://book.eskala.dev/typescript/tsconfig/
 
 ## Buenas prácticas
 

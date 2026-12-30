@@ -1,6 +1,6 @@
 # Índices y claves
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/rendimiento/indices-y-claves/
+Referencia: https://book.eskala.dev/postgresql/rendimiento/indices-y-claves/
 
 ## Buenas prácticas
 

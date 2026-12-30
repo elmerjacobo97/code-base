@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de PostgreSQL
+# Eskala Book — Índice de reglas de PostgreSQL
 
 > Generado automáticamente desde `src/content/notes/postgresql/`. Abre solo los temas relacionados con el código que vas a tocar.
 

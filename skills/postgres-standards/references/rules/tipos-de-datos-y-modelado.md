@@ -1,6 +1,6 @@
 # Tipos de datos y modelado
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/fundamentos/tipos-de-datos-y-modelado/
+Referencia: https://book.eskala.dev/postgresql/fundamentos/tipos-de-datos-y-modelado/
 
 ## Buenas prácticas
 

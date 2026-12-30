@@ -1,11 +1,11 @@
 ---
 name: accessibility-standards
-description: Apply and audit opinionated web accessibility standards (WCAG 2.2 level AA) from Code Base when generating, writing, or reviewing user interfaces — HTML structure, buttons/links/icons, forms and error messages, ARIA and accessible names, keyboard and focus, dialogs and live regions, color and contrast, motion, and clear UX copy. Use it for any UI work (components, pages, landing pages, forms, modals), AI-generated interfaces, accessibility audits, and PR reviews (accesibilidad, a11y, revisión de accesibilidad, lector de pantalla, contraste, aria-label).
+description: Apply and audit opinionated web accessibility standards (WCAG 2.2 level AA) from Eskala Book when generating, writing, or reviewing user interfaces — HTML structure, buttons/links/icons, forms and error messages, ARIA and accessible names, keyboard and focus, dialogs and live regions, color and contrast, motion, and clear UX copy. Use it for any UI work (components, pages, landing pages, forms, modals), AI-generated interfaces, accessibility audits, and PR reviews (accesibilidad, a11y, revisión de accesibilidad, lector de pantalla, contraste, aria-label).
 ---
 
-# Accessibility Standards (Code Base)
+# Accessibility Standards (Eskala Book)
 
-Opinionated web accessibility standards distilled from [Code Base](https://codebase.elmerjacobo.dev/accesibilidad/), based on **WCAG 2.2 level AA**. Reply in the same language as the user.
+Opinionated web accessibility standards distilled from [Eskala Book](https://book.eskala.dev/accesibilidad/), based on **WCAG 2.2 level AA**. Reply in the same language as the user.
 
 AI-generated interfaces usually look good and fail the basics. Apply these rules **while generating UI**, not only when reviewing it.
 
@@ -21,7 +21,7 @@ Before writing UI or reporting findings, look at the repo:
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/accesibilidad.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/accesibilidad.md` (every topic in one file).
 
 ## Blocking rules (never ship)
 

@@ -1,6 +1,6 @@
 # Ramas, HEAD y navegación moderna
 
-Referencia: https://codebase.elmerjacobo.dev/git/fundamentos/ramas-y-navegacion/
+Referencia: https://book.eskala.dev/git/fundamentos/ramas-y-navegacion/
 
 ## Buenas prácticas
 

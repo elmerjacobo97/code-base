@@ -1,6 +1,6 @@
 # Validación con Form Requests
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/seguridad/validacion/
+Referencia: https://book.eskala.dev/laravel/seguridad/validacion/
 
 ## Buenas prácticas
 

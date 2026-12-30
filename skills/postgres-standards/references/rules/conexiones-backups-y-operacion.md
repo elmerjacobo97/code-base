@@ -1,6 +1,6 @@
 # Conexiones, backups y operación
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/operacion/conexiones-backups-y-operacion/
+Referencia: https://book.eskala.dev/postgresql/operacion/conexiones-backups-y-operacion/
 
 ## Buenas prácticas
 

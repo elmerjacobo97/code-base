@@ -1,6 +1,6 @@
 # Box model y unidades modernas
 
-Referencia: https://codebase.elmerjacobo.dev/css/fundamentos/box-model-y-unidades/
+Referencia: https://book.eskala.dev/css/fundamentos/box-model-y-unidades/
 
 ## Buenas prácticas
 

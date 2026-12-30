@@ -1,11 +1,11 @@
 ---
 name: react-standards
-description: Apply and audit opinionated React 19 standards from Code Base when writing, refactoring, or reviewing React components (.tsx/.jsx), hooks, Effects, forms and Actions, Suspense and transitions, the React Compiler, and Server Components / Server Functions ('use client', 'use server'). Use for React implementation, code reviews, and PR audits (revisión de React, buenas prácticas React, auditar componentes, hooks, Server Actions).
+description: Apply and audit opinionated React 19 standards from Eskala Book when writing, refactoring, or reviewing React components (.tsx/.jsx), hooks, Effects, forms and Actions, Suspense and transitions, the React Compiler, and Server Components / Server Functions ('use client', 'use server'). Use for React implementation, code reviews, and PR audits (revisión de React, buenas prácticas React, auditar componentes, hooks, Server Actions).
 ---
 
-# React Standards (Code Base)
+# React Standards (Eskala Book)
 
-Opinionated React 19 writing and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/react/). Reply in the same language as the user.
+Opinionated React 19 writing and review standards distilled from [Eskala Book](https://book.eskala.dev/react/). Reply in the same language as the user.
 
 ## First check — Inspect the target repo
 
@@ -19,7 +19,7 @@ Before writing code or suggesting APIs, read `package.json` (and the framework c
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/react.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/react.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

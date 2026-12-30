@@ -1,16 +1,16 @@
 ---
 name: css-standards
-description: Apply and audit opinionated modern CSS standards from Code Base when writing, refactoring, or reviewing .css files, Astro/Vue/Svelte style blocks, design tokens, layouts, animations, or visual accessibility (Flexbox, Grid/subgrid, @layer, stacking contexts, container queries, custom properties, WCAG focus/contrast, prefers-reduced-motion). Framework-agnostic CSS standards (complements future Tailwind/framework skills). Use for CSS implementation, layout debugging, and UI code reviews (revisión de CSS, buenas prácticas CSS, auditar estilos).
+description: Apply and audit opinionated modern CSS standards from Eskala Book when writing, refactoring, or reviewing .css files, Astro/Vue/Svelte style blocks, design tokens, layouts, animations, or visual accessibility (Flexbox, Grid/subgrid, @layer, stacking contexts, container queries, custom properties, WCAG focus/contrast, prefers-reduced-motion). Framework-agnostic CSS standards (complements future Tailwind/framework skills). Use for CSS implementation, layout debugging, and UI code reviews (revisión de CSS, buenas prácticas CSS, auditar estilos).
 ---
 
-# Modern CSS Standards (Code Base)
+# Modern CSS Standards (Eskala Book)
 
-Opinionated modern CSS writing and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/css/). Applies to native CSS, CSS Modules, and component `<style>` blocks (and informs layout/rendering decisions in Tailwind projects without imposing Tailwind syntax). Reply in the same language as the user.
+Opinionated modern CSS writing and review standards distilled from [Eskala Book](https://book.eskala.dev/css/). Applies to native CSS, CSS Modules, and component `<style>` blocks (and informs layout/rendering decisions in Tailwind projects without imposing Tailwind syntax). Reply in the same language as the user.
 
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/css.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/css.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

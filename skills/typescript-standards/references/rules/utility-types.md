@@ -1,6 +1,6 @@
 # Utility types
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/utility-types/
+Referencia: https://book.eskala.dev/typescript/utility-types/
 
 ## Buenas prácticas
 

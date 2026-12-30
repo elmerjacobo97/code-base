@@ -1,6 +1,6 @@
 # Rutas, layouts y navegación
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/fundamentos/rutas-layouts-y-navegacion/
+Referencia: https://book.eskala.dev/nextjs/fundamentos/rutas-layouts-y-navegacion/
 
 ## Buenas prácticas
 

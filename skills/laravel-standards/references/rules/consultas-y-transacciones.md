@@ -1,6 +1,6 @@
 # Consultas y transacciones
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/base-de-datos/consultas-y-transacciones/
+Referencia: https://book.eskala.dev/laravel/base-de-datos/consultas-y-transacciones/
 
 ## Buenas prácticas
 

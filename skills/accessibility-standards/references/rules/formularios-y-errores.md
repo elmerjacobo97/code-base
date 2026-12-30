@@ -1,6 +1,6 @@
 # Formularios y errores
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/interaccion/formularios-y-errores/
+Referencia: https://book.eskala.dev/accesibilidad/interaccion/formularios-y-errores/
 
 ## Buenas prácticas
 

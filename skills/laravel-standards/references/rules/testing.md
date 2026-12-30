@@ -1,6 +1,6 @@
 # Testing en Laravel
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/testing/testing/
+Referencia: https://book.eskala.dev/laravel/testing/testing/
 
 ## Buenas prácticas
 

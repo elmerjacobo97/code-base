@@ -1,6 +1,6 @@
 # Route Handlers, Proxy y tareas en segundo plano
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/servidor/route-handlers-y-proxy/
+Referencia: https://book.eskala.dev/nextjs/servidor/route-handlers-y-proxy/
 
 ## Buenas prácticas
 

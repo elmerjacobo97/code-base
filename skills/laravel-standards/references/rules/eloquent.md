@@ -1,6 +1,6 @@
 # Eloquent
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/base-de-datos/eloquent/
+Referencia: https://book.eskala.dev/laravel/base-de-datos/eloquent/
 
 ## Buenas prácticas
 

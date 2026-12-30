@@ -1,6 +1,6 @@
 # Git Worktrees
 
-Referencia: https://codebase.elmerjacobo.dev/git/avanzado/worktrees/
+Referencia: https://book.eskala.dev/git/avanzado/worktrees/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # HTML semántico y estructura
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/fundamentos/html-semantico-y-estructura/
+Referencia: https://book.eskala.dev/accesibilidad/fundamentos/html-semantico-y-estructura/
 
 ## Buenas prácticas
 

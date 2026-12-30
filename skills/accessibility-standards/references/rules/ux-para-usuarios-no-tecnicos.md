@@ -1,6 +1,6 @@
 # UX para usuarios no técnicos
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/diseno/ux-para-usuarios-no-tecnicos/
+Referencia: https://book.eskala.dev/accesibilidad/diseno/ux-para-usuarios-no-tecnicos/
 
 ## Buenas prácticas
 

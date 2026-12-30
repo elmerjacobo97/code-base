@@ -1,6 +1,6 @@
 # Deshacer cambios: restore, reset y revert
 
-Referencia: https://codebase.elmerjacobo.dev/git/rescate/deshacer-cambios/
+Referencia: https://book.eskala.dev/git/rescate/deshacer-cambios/
 
 ## Buenas prácticas
 

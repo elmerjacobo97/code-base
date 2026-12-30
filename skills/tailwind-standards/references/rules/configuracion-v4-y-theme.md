@@ -1,6 +1,6 @@
 # Configuración v4 y @theme
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/fundamentos/configuracion-v4-y-theme/
+Referencia: https://book.eskala.dev/tailwindcss/fundamentos/configuracion-v4-y-theme/
 
 ## Buenas prácticas
 

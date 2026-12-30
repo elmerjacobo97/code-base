@@ -1,6 +1,6 @@
 # Event loop
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/asincronia/event-loop/
+Referencia: https://book.eskala.dev/javascript/asincronia/event-loop/
 
 ## Buenas prácticas
 

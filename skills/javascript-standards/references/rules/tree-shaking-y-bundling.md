@@ -1,6 +1,6 @@
 # Tree-shaking, barrel files y code splitting
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/modulos/tree-shaking-y-bundling/
+Referencia: https://book.eskala.dev/javascript/modulos/tree-shaking-y-bundling/
 
 ## Buenas prácticas
 

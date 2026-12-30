@@ -1,6 +1,6 @@
 # Remotos y flujos de trabajo
 
-Referencia: https://codebase.elmerjacobo.dev/git/integracion/remotos-y-flujos/
+Referencia: https://book.eskala.dev/git/integracion/remotos-y-flujos/
 
 ## Buenas prácticas
 

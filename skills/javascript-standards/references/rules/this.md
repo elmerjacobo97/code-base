@@ -1,6 +1,6 @@
 # this
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/this/
+Referencia: https://book.eskala.dev/javascript/fundamentos/this/
 
 ## Buenas prácticas
 

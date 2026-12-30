@@ -1,6 +1,6 @@
 # Posicionamiento y stacking context
 
-Referencia: https://codebase.elmerjacobo.dev/css/fundamentos/posicionamiento-y-stacking-context/
+Referencia: https://book.eskala.dev/css/fundamentos/posicionamiento-y-stacking-context/
 
 ## Buenas prácticas
 

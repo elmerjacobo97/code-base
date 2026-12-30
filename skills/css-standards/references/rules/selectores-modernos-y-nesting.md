@@ -1,6 +1,6 @@
 # Selectores modernos y nesting
 
-Referencia: https://codebase.elmerjacobo.dev/css/moderno/selectores-modernos-y-nesting/
+Referencia: https://book.eskala.dev/css/moderno/selectores-modernos-y-nesting/
 
 ## Buenas prácticas
 

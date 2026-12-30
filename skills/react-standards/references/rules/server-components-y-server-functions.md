@@ -1,6 +1,6 @@
 # Server Components y Server Functions
 
-Referencia: https://codebase.elmerjacobo.dev/react/react-19/server-components-y-server-functions/
+Referencia: https://book.eskala.dev/react/react-19/server-components-y-server-functions/
 
 ## Buenas prácticas
 

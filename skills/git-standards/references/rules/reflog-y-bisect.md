@@ -1,6 +1,6 @@
 # Rescate con reflog y depuración con bisect
 
-Referencia: https://codebase.elmerjacobo.dev/git/rescate/reflog-y-bisect/
+Referencia: https://book.eskala.dev/git/rescate/reflog-y-bisect/
 
 ## Buenas prácticas
 

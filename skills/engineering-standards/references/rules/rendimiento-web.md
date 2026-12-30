@@ -1,6 +1,6 @@
 # Rendimiento web y caché
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/rendimiento-web/
+Referencia: https://book.eskala.dev/conceptos/rendimiento-web/
 
 ## Buenas prácticas
 

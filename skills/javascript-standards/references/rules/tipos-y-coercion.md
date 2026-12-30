@@ -1,6 +1,6 @@
 # Tipos y coerción
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/tipos-y-coercion/
+Referencia: https://book.eskala.dev/javascript/fundamentos/tipos-y-coercion/
 
 ## Buenas prácticas
 

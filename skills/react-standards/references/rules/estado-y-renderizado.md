@@ -1,6 +1,6 @@
 # Estado y renderizado
 
-Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/estado-y-renderizado/
+Referencia: https://book.eskala.dev/react/fundamentos/estado-y-renderizado/
 
 ## Buenas prácticas
 

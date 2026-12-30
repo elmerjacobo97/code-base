@@ -1,6 +1,6 @@
 # Uniones discriminadas y exhaustividad
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/uniones-discriminadas/
+Referencia: https://book.eskala.dev/typescript/uniones-discriminadas/
 
 ## Buenas prácticas
 

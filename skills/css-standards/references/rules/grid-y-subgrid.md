@@ -1,6 +1,6 @@
 # Grid y subgrid
 
-Referencia: https://codebase.elmerjacobo.dev/css/layout/grid-y-subgrid/
+Referencia: https://book.eskala.dev/css/layout/grid-y-subgrid/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # Static shell, PPR y navegación instantánea
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/cache/static-shell-y-navegacion-instantanea/
+Referencia: https://book.eskala.dev/nextjs/cache/static-shell-y-navegacion-instantanea/
 
 ## Buenas prácticas
 

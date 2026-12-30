@@ -1,6 +1,6 @@
 # Genéricos
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/genericos/
+Referencia: https://book.eskala.dev/typescript/genericos/
 
 ## Buenas prácticas
 

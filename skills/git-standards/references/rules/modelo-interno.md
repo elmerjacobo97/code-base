@@ -1,6 +1,6 @@
 # Modelo interno y las tres áreas
 
-Referencia: https://codebase.elmerjacobo.dev/git/fundamentos/modelo-interno/
+Referencia: https://book.eskala.dev/git/fundamentos/modelo-interno/
 
 ## Buenas prácticas
 

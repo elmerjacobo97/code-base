@@ -1,6 +1,6 @@
 # Auditoría y pruebas
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/calidad/auditoria-y-pruebas/
+Referencia: https://book.eskala.dev/accesibilidad/calidad/auditoria-y-pruebas/
 
 ## Buenas prácticas
 

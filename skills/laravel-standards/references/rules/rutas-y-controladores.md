@@ -1,6 +1,6 @@
 # Rutas y controladores
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/fundamentos/rutas-y-controladores/
+Referencia: https://book.eskala.dev/laravel/fundamentos/rutas-y-controladores/
 
 ## Buenas prácticas
 

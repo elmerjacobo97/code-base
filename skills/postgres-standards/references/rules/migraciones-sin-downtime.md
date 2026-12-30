@@ -1,6 +1,6 @@
 # Migraciones sin downtime
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/operacion/migraciones-sin-downtime/
+Referencia: https://book.eskala.dev/postgresql/operacion/migraciones-sin-downtime/
 
 ## Buenas prácticas
 

@@ -1,16 +1,16 @@
 ---
 name: postgres-standards
-description: Apply and audit opinionated PostgreSQL standards from Code Base when designing schemas, writing SQL queries, creating migrations, tuning indexes or EXPLAIN plans, handling transactions/locks, configuring Row Level Security (RLS), or setting up connection pooling (PgBouncer/Supavisor, Supabase, Prisma, Drizzle, Laravel, Node). Use for PostgreSQL schema design, SQL reviews, migration safety checks, and database performance audits (revisión de PostgreSQL, buenas prácticas SQL, migraciones seguras, RLS).
+description: Apply and audit opinionated PostgreSQL standards from Eskala Book when designing schemas, writing SQL queries, creating migrations, tuning indexes or EXPLAIN plans, handling transactions/locks, configuring Row Level Security (RLS), or setting up connection pooling (PgBouncer/Supavisor, Supabase, Prisma, Drizzle, Laravel, Node). Use for PostgreSQL schema design, SQL reviews, migration safety checks, and database performance audits (revisión de PostgreSQL, buenas prácticas SQL, migraciones seguras, RLS).
 ---
 
-# PostgreSQL Standards (Code Base)
+# PostgreSQL Standards (Eskala Book)
 
-Opinionated PostgreSQL modeling, querying, indexing, migration, and security standards distilled from [Code Base](https://codebase.elmerjacobo.dev/postgresql/). Applies across raw SQL, Supabase, Drizzle, Prisma, TypeORM, and Laravel/Eloquent backed by Postgres. Reply in the same language as the user.
+Opinionated PostgreSQL modeling, querying, indexing, migration, and security standards distilled from [Eskala Book](https://book.eskala.dev/postgresql/). Applies across raw SQL, Supabase, Drizzle, Prisma, TypeORM, and Laravel/Eloquent backed by Postgres. Reply in the same language as the user.
 
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/postgresql.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/postgresql.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

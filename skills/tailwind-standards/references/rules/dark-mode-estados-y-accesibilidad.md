@@ -1,6 +1,6 @@
 # Dark mode, estados y accesibilidad en Tailwind
 
-Referencia: https://codebase.elmerjacobo.dev/tailwindcss/patrones/dark-mode-estados-y-accesibilidad/
+Referencia: https://book.eskala.dev/tailwindcss/patrones/dark-mode-estados-y-accesibilidad/
 
 ## Buenas prácticas
 

@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Tailwind CSS
+# Eskala Book — Índice de reglas de Tailwind CSS
 
 > Generado automáticamente desde `src/content/notes/tailwindcss/`. Abre solo los temas relacionados con el código que vas a tocar.
 

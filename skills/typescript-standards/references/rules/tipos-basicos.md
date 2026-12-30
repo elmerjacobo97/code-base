@@ -1,6 +1,6 @@
 # Tipos básicos
 
-Referencia: https://codebase.elmerjacobo.dev/typescript/tipos-basicos/
+Referencia: https://book.eskala.dev/typescript/tipos-basicos/
 
 ## Buenas prácticas
 

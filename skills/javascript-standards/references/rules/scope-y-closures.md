@@ -1,6 +1,6 @@
 # Scope y closures
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/scope-y-closures/
+Referencia: https://book.eskala.dev/javascript/fundamentos/scope-y-closures/
 
 ## Buenas prácticas
 

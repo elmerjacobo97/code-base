@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Accesibilidad
+# Eskala Book — Índice de reglas de Accesibilidad
 
 > Generado automáticamente desde `src/content/notes/accesibilidad/`. Abre solo los temas relacionados con el código que vas a tocar.
 

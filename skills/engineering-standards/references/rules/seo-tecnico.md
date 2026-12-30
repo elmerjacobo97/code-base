@@ -1,6 +1,6 @@
 # SEO técnico
 
-Referencia: https://codebase.elmerjacobo.dev/conceptos/seo-tecnico/
+Referencia: https://book.eskala.dev/conceptos/seo-tecnico/
 
 ## Buenas prácticas
 

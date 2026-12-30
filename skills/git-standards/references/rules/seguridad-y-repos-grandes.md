@@ -1,6 +1,6 @@
 # Seguridad, firma SSH y repositorios grandes
 
-Referencia: https://codebase.elmerjacobo.dev/git/avanzado/seguridad-y-repos-grandes/
+Referencia: https://book.eskala.dev/git/avanzado/seguridad-y-repos-grandes/
 
 ## Buenas prácticas
 

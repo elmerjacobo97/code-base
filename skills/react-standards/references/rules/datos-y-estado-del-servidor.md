@@ -1,6 +1,6 @@
 # Datos y estado del servidor
 
-Referencia: https://codebase.elmerjacobo.dev/react/calidad/datos-y-estado-del-servidor/
+Referencia: https://book.eskala.dev/react/calidad/datos-y-estado-del-servidor/
 
 ## Buenas prácticas
 

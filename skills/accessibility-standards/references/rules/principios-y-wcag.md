@@ -1,6 +1,6 @@
 # Principios y WCAG 2.2
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/fundamentos/principios-y-wcag/
+Referencia: https://book.eskala.dev/accesibilidad/fundamentos/principios-y-wcag/
 
 ## Buenas prácticas
 

@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de CSS
+# Eskala Book — Índice de reglas de CSS
 
 > Generado automáticamente desde `src/content/notes/css/`. Abre solo los temas relacionados con el código que vas a tocar.
 

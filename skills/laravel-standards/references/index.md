@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de Laravel
+# Eskala Book — Índice de reglas de Laravel
 
 > Generado automáticamente desde `src/content/notes/laravel/`. Abre solo los temas relacionados con el código que vas a tocar.
 

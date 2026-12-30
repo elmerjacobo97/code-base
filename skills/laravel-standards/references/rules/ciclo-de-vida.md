@@ -1,6 +1,6 @@
 # Ciclo de vida de una petición
 
-Referencia: https://codebase.elmerjacobo.dev/laravel/fundamentos/ciclo-de-vida/
+Referencia: https://book.eskala.dev/laravel/fundamentos/ciclo-de-vida/
 
 ## Buenas prácticas
 

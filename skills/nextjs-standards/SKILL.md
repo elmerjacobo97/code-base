@@ -1,11 +1,11 @@
 ---
 name: nextjs-standards
-description: Apply and audit opinionated Next.js 16 App Router standards from Code Base when writing, refactoring, or reviewing Next.js code (app/ routes, layouts, Server and Client Components, 'use cache' and Cache Components, revalidateTag/updateTag, Server Actions, Route Handlers, proxy.ts, metadata, next/image, next/font, next.config). Use for Next.js implementation, code reviews, and PR audits (revisión de Next.js, buenas prácticas Next.js, auditar Server Actions, caché de Next).
+description: Apply and audit opinionated Next.js 16 App Router standards from Eskala Book when writing, refactoring, or reviewing Next.js code (app/ routes, layouts, Server and Client Components, 'use cache' and Cache Components, revalidateTag/updateTag, Server Actions, Route Handlers, proxy.ts, metadata, next/image, next/font, next.config). Use for Next.js implementation, code reviews, and PR audits (revisión de Next.js, buenas prácticas Next.js, auditar Server Actions, caché de Next).
 ---
 
-# Next.js Standards (Code Base)
+# Next.js Standards (Eskala Book)
 
-Opinionated Next.js 16 (App Router) writing and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/nextjs/). Reply in the same language as the user.
+Opinionated Next.js 16 (App Router) writing and review standards distilled from [Eskala Book](https://book.eskala.dev/nextjs/). Reply in the same language as the user.
 
 ## First check — Inspect the target repo
 
@@ -21,7 +21,7 @@ Before writing code or suggesting APIs, read `package.json` and `next.config.*` 
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/nextjs.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/nextjs.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

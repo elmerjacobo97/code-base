@@ -1,4 +1,4 @@
-# Code Base — Índice de reglas de JavaScript
+# Eskala Book — Índice de reglas de JavaScript
 
 > Generado automáticamente desde `src/content/notes/javascript/`. Abre solo los temas relacionados con el código que vas a tocar.
 

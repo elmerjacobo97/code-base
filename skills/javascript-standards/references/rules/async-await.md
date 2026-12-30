@@ -1,6 +1,6 @@
 # async / await
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/asincronia/async-await/
+Referencia: https://book.eskala.dev/javascript/asincronia/async-await/
 
 ## Buenas prácticas
 

@@ -1,11 +1,11 @@
 ---
 name: tailwind-standards
-description: Apply and audit opinionated Tailwind CSS standards (v4 CSS-first and v3 compatibility) from Code Base when writing, refactoring, or reviewing Tailwind utility classes, @theme tokens, @utility, cn() helpers, responsive/container layouts, dark mode, or UI accessibility. Complements css-standards without duplicating raw CSS fundamentals. Use for Tailwind implementation, UI refactoring, and PR audits (revisión de Tailwind, buenas prácticas Tailwind CSS, auditar clases Tailwind).
+description: Apply and audit opinionated Tailwind CSS standards (v4 CSS-first and v3 compatibility) from Eskala Book when writing, refactoring, or reviewing Tailwind utility classes, @theme tokens, @utility, cn() helpers, responsive/container layouts, dark mode, or UI accessibility. Complements css-standards without duplicating raw CSS fundamentals. Use for Tailwind implementation, UI refactoring, and PR audits (revisión de Tailwind, buenas prácticas Tailwind CSS, auditar clases Tailwind).
 ---
 
-# Tailwind CSS Standards (Code Base)
+# Tailwind CSS Standards (Eskala Book)
 
-Opinionated Tailwind CSS writing and review standards distilled from [Code Base](https://codebase.elmerjacobo.dev/tailwindcss/). Reply in the same language as the user.
+Opinionated Tailwind CSS writing and review standards distilled from [Eskala Book](https://book.eskala.dev/tailwindcss/). Reply in the same language as the user.
 
 ## First check — Inspect the target repo
 
@@ -17,7 +17,7 @@ Before writing config or v4-specific utilities, check `package.json` and the mai
 ## Rules source
 
 1. Read `references/index.md` (next to this file): it lists every topic with a one-line description. Then open only the `references/rules/<topic>.md` files that match the code you are touching. Do not load every topic unless the user asks for a full audit.
-2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://codebase.elmerjacobo.dev/rules/tailwindcss.md` (every topic in one file).
+2. If the user explicitly asks for the latest published version or the local file is missing, fetch `https://book.eskala.dev/rules/tailwindcss.md` (every topic in one file).
 
 ## Blocking rules (never ship in production)
 

@@ -1,6 +1,6 @@
 # Flexbox
 
-Referencia: https://codebase.elmerjacobo.dev/css/layout/flexbox/
+Referencia: https://book.eskala.dev/css/layout/flexbox/
 
 ## Buenas prácticas
 

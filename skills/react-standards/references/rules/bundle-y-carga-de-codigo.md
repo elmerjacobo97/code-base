@@ -1,6 +1,6 @@
 # Bundle y carga de código
 
-Referencia: https://codebase.elmerjacobo.dev/react/calidad/bundle-y-carga-de-codigo/
+Referencia: https://book.eskala.dev/react/calidad/bundle-y-carga-de-codigo/
 
 ## Buenas prácticas
 

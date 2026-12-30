@@ -1,6 +1,6 @@
 # Refs y contexto
 
-Referencia: https://codebase.elmerjacobo.dev/react/fundamentos/refs-y-contexto/
+Referencia: https://book.eskala.dev/react/fundamentos/refs-y-contexto/
 
 ## Buenas prácticas
 

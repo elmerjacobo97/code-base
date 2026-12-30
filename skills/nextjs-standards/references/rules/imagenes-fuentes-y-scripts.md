@@ -1,6 +1,6 @@
 # Imágenes, fuentes y scripts
 
-Referencia: https://codebase.elmerjacobo.dev/nextjs/produccion/imagenes-fuentes-y-scripts/
+Referencia: https://book.eskala.dev/nextjs/produccion/imagenes-fuentes-y-scripts/
 
 ## Buenas prácticas
 

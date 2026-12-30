@@ -1,6 +1,6 @@
 # Accesibilidad visual y tipografía
 
-Referencia: https://codebase.elmerjacobo.dev/css/moderno/accesibilidad-y-tipografia/
+Referencia: https://book.eskala.dev/css/moderno/accesibilidad-y-tipografia/
 
 ## Buenas prácticas
 

@@ -1,6 +1,6 @@
 # Consultas, joins y paginación
 
-Referencia: https://codebase.elmerjacobo.dev/postgresql/fundamentos/consultas-joins-y-paginacion/
+Referencia: https://book.eskala.dev/postgresql/fundamentos/consultas-joins-y-paginacion/
 
 ## Buenas prácticas
 

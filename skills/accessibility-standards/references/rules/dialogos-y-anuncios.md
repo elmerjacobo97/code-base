@@ -1,6 +1,6 @@
 # Diálogos y anuncios dinámicos
 
-Referencia: https://codebase.elmerjacobo.dev/accesibilidad/interaccion/dialogos-y-anuncios/
+Referencia: https://book.eskala.dev/accesibilidad/interaccion/dialogos-y-anuncios/
 
 ## Buenas prácticas
 

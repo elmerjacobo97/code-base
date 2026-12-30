@@ -1,6 +1,6 @@
 # Inmutabilidad y colecciones
 
-Referencia: https://codebase.elmerjacobo.dev/javascript/fundamentos/inmutabilidad-y-colecciones/
+Referencia: https://book.eskala.dev/javascript/fundamentos/inmutabilidad-y-colecciones/
 
 ## Buenas prácticas
 
