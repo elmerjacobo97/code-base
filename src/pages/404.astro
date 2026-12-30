@@ -4,6 +4,7 @@ import House from '@lucide/astro/icons/house';
 import Card from '@/components/Card.astro';
 import Header from '@/components/Header.astro';
 import Icon from '@/components/Icon.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildHomeSections } from '@/lib/navigation';
 import { getNotes } from '@/lib/notes';
@@ -46,4 +47,6 @@ const sections = buildHomeSections(await getNotes());
 			}
 		</div>
 	</main>
+
+	<SiteFooter />
 </BaseLayout>
