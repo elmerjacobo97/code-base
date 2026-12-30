@@ -8,7 +8,7 @@
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /*
- * Design system tokens (see DESIGN.md): Eskala Book "Almagre", Geist Pixel/Mono,
+ * Design system tokens (see DESIGN.md): Eskala Book "Almagre", Geist Pixel,
  * concentric radii, and semantic status colors for a technical manual.
  * Components consume semantic utilities/tokens only, never the raw scales.
  */
@@ -62,9 +62,8 @@
 	--color-info: var(--steel-400);
 
 	/* Typography */
-	--font-display: "Geist Pixel", ui-monospace, "SF Mono", monospace;
 	--font-sans: "Geist Pixel", ui-monospace, "SF Mono", monospace;
-	--font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+	--font-mono: var(--font-sans);
 
 	--text-display: clamp(2.75rem, 7vw, 6rem);
 	--text-h1: clamp(2rem, 4vw, 3.25rem);
@@ -133,7 +132,6 @@
 
 @layer base {
 	:is(h1, h2, h3, h4) {
-		font-family: var(--font-display);
 		text-wrap: balance;
 	}
 

@@ -4,7 +4,6 @@ import '@/styles/global.css';
 import SeoHead, { type SeoProps } from '@/components/SeoHead.astro';
 import ThemeInit from '@/components/ThemeInit.astro';
 import { site } from '@/config/site';
-import monoFontUrl from '@/fonts/geist-mono/GeistMonoVF.woff2?url';
 import pixelFontUrl from '@/fonts/geist-pixel/GeistPixelVF.woff2?url';
 
 type Props = SeoProps;
@@ -21,7 +20,6 @@ type Props = SeoProps;
 		<SeoHead {...Astro.props} />
 		<!-- Preload to avoid font swaps (and so Mermaid measures labels with the final font). -->
 		<link rel="preload" href={pixelFontUrl} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href={monoFontUrl} as="font" type="font/woff2" crossorigin />
 		<ThemeInit />
 		<ClientRouter />
 	</head>

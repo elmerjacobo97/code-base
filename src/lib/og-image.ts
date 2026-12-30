@@ -19,12 +19,8 @@ const colors = {
 	accent: '#e8563a',
 };
 
-const fontsPromise = Promise.all([
-	readFile('src/fonts/geist-pixel/GeistPixelVF.woff2'),
-	readFile('src/fonts/geist-mono/GeistMonoVF.woff2'),
-]).then(([pixel, mono]) => [
+const fontsPromise = readFile('src/fonts/geist-pixel/GeistPixelVF.woff2').then((pixel) => [
 	{ name: 'Geist Pixel', data: pixel, weight: 400 as const, style: 'normal' as const },
-	{ name: 'Geist Mono', data: mono, weight: 400 as const, style: 'normal' as const },
 ]);
 
 export interface OgImageContent {
@@ -97,7 +93,6 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandLog
 					alignItems: 'center',
 					paddingTop: 28,
 					borderTop: `1px solid ${colors.rule}`,
-					fontFamily: 'Geist Mono',
 					fontSize: 22,
 					color: colors.textMuted,
 				},

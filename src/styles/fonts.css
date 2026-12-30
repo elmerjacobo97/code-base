@@ -1,15 +1,7 @@
-/* Geist fonts (SIL OFL 1.1, see src/fonts/<font>/OFL.txt) */
+/* Geist Pixel (SIL OFL 1.1, see src/fonts/geist-pixel/OFL.txt) */
 @font-face {
 	font-family: "Geist Pixel";
 	src: url("../fonts/geist-pixel/GeistPixelVF.woff2") format("woff2");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Geist Mono";
-	src: url("../fonts/geist-mono/GeistMonoVF.woff2") format("woff2");
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
