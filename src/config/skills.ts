@@ -1,4 +1,4 @@
-export const skillsRepo = 'elmerjacobo97/code-base';
+export const skillsRepo = 'elmerjacobo97/eskala-book';
 
 export const skillsInstallCommand = `npx skills@latest add ${skillsRepo}`;
 

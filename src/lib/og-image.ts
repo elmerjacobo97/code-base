@@ -6,18 +6,18 @@ import satori from 'satori';
 import { ogImageSize } from '@/config/seo';
 import { site } from '@/config/site';
 
-const CACHE_DIR = 'node_modules/.cache/code-base-og';
-const CACHE_VERSION = 'v1';
+const CACHE_DIR = 'node_modules/.cache/eskala-book-og';
+const CACHE_VERSION = 'v2';
 
 // Same palette and fonts as the site (src/styles/global.css), resolved for the generator.
 const colors = {
-	canvas: '#0a0a09',
-	surface: '#141413',
-	rule: '#282825',
-	text: '#f3f0e8',
-	textSecondary: '#c8c5bc',
-	textMuted: '#8c897f',
-	accent: '#e8dcc0',
+	canvas: '#080b14',
+	surface: '#0f1422',
+	rule: '#252e47',
+	text: '#eaf0ff',
+	textSecondary: '#b4bfdb',
+	textMuted: '#7f8baa',
+	accent: '#6b8aff',
 };
 
 const fontsPromise = Promise.all([
@@ -41,31 +41,15 @@ function element(type: string, style: Record<string, unknown>, children?: unknow
 	return { type, props: { style, children } };
 }
 
-function terminalMark(): Node {
-	const pixel = (x: number, y: number, width = 2) =>
-		element('div', {
-			position: 'absolute',
-			left: x * 2,
-			top: y * 2,
-			width: width * 2,
-			height: 4,
-			background: colors.accent,
-		});
-	return element(
-		'div',
-		{
-			position: 'relative',
-			width: 64,
-			height: 64,
-			borderRadius: 14,
-			background: colors.canvas,
-			border: `2px solid ${colors.rule}`,
-		},
-		[pixel(8, 10), pixel(10, 12), pixel(12, 14), pixel(10, 16), pixel(8, 18), pixel(16, 18, 8)],
-	);
+const brandIconPromise = readFile('public/icon.svg', 'utf8').then(
+	(svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
+);
+
+function brandMark(src: string): Node {
+	return { type: 'img', props: { src, width: 64, height: 64 } };
 }
 
-function layout({ title, description, eyebrow, level }: OgImageContent): Node {
+function layout({ title, description, eyebrow, level }: OgImageContent, brandIcon: string): Node {
 	const domain = new URL(site.url).host;
 	// Satori adds padding on top of 100% sizes, so the inset is a margin on an inner flex child.
 	const content = element(
@@ -79,7 +63,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent): Node {
 		},
 		[
 			element('div', { display: 'flex', alignItems: 'center', gap: 20 }, [
-				terminalMark(),
+				brandMark(brandIcon),
 				element('div', { fontSize: 30, letterSpacing: 2, textTransform: 'uppercase' }, site.title),
 			]),
 			element('div', { display: 'flex', flexDirection: 'column', gap: 24 }, [
@@ -175,7 +159,7 @@ export async function renderOgImage(content: OgImageContent): Promise<Uint8Array
 	return cachedPng(
 		['og', ogImageSize, site.title, site.url, site.author.name, content],
 		async () => {
-			const svg = await satori(layout(content) as never, {
+			const svg = await satori(layout(content, await brandIconPromise) as never, {
 				...ogImageSize,
 				fonts: await fontsPromise,
 			});

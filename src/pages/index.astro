@@ -336,7 +336,7 @@ const notePillars = [
 			class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter text-micro tracking-meta text-muted uppercase"
 		>
 			<p class="inline-flex items-center gap-2.25">
-				{site.title}
+				{site.title} · por {site.author.name}
 			</p>
 			<nav class="flex flex-wrap gap-5" aria-label="Enlaces del manual">
 				<a href="/skills/" class="no-underline transition-colors hover:text-accent"> Skills </a>
@@ -353,12 +353,12 @@ const notePillars = [
 					RSS
 				</a>
 				<a
-					href={site.author.url}
+					href={site.brand.url}
 					target="_blank"
 					rel="noreferrer"
 					class="no-underline transition-colors hover:text-accent"
 				>
-					{site.author.name}
+					{site.brand.name}
 				</a>
 			</nav>
 		</div>

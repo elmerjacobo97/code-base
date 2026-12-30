@@ -1,7 +1,7 @@
 {
-	"name": "code-base",
+	"name": "eskala-book",
 	"type": "module",
-	"version": "1.14.1",
+	"version": "2.0.0",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build && pagefind --site dist",
@@ -18,21 +18,21 @@
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.8",
-		"@lucide/astro": "^1.94.0",
+		"@lucide/astro": "^1.96.0",
 		"@resvg/resvg-js": "^2.6.2",
-		"astro": "^7.3.6",
+		"astro": "^7.5.4",
 		"astro-mermaid": "^2.2.2",
 		"mermaid": "^13.0.0",
-		"satori": "^0.67.0",
+		"satori": "^0.67.1",
 		"sharp": "^0.35.3",
-		"simple-icons": "^16.41.0"
+		"simple-icons": "^16.42.0"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@biomejs/biome": "^2.6.11",
+		"@biomejs/biome": "^2.6.12",
 		"@tailwindcss/vite": "^4.3.5",
 		"pagefind": "^1.6.0",
-		"shiki": "4.6.1",
+		"shiki": "4.8.3",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3"
 	}

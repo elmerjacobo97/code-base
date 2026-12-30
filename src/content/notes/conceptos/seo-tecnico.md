@@ -30,24 +30,24 @@ flowchart TD
 Bloque mínimo de metadatos en `<head>` por cada página indexable:
 
 ```html
-<title>Eloquent y relaciones — Code Base</title>
+<title>Eloquent y relaciones — Eskala Book</title>
 <meta
 	name="description"
 	content="Modelos modernos en Laravel, casts, eager loading y prevención del problema N+1."
 />
-<link rel="canonical" href="https://codebase.elmerjacobo.dev/laravel/base-de-datos/eloquent/" />
+<link rel="canonical" href="https://book.eskala.dev/laravel/base-de-datos/eloquent/" />
 
 <!-- Open Graph / social previews -->
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Eloquent y relaciones — Code Base" />
+<meta property="og:title" content="Eloquent y relaciones — Eskala Book" />
 <meta property="og:description" content="Modelos modernos en Laravel y prevención de N+1." />
 <meta
 	property="og:url"
-	content="https://codebase.elmerjacobo.dev/laravel/base-de-datos/eloquent/"
+	content="https://book.eskala.dev/laravel/base-de-datos/eloquent/"
 />
 <meta
 	property="og:image"
-	content="https://codebase.elmerjacobo.dev/og/laravel/base-de-datos/eloquent.png"
+	content="https://book.eskala.dev/og/laravel/base-de-datos/eloquent.png"
 />
 ```
 
@@ -66,7 +66,7 @@ Datos estructurados **JSON-LD** para un artículo técnico (`TechArticle`), legi
 		"author": {
 			"@type": "Person",
 			"name": "Elmer Jacobo",
-			"url": "https://elmerjacobo.dev"
+			"url": "https://eskala.dev"
 		}
 	}
 </script>
@@ -89,10 +89,10 @@ Datos estructurados **JSON-LD** para un artículo técnico (`TechArticle`), legi
 <meta property="og:image" content="/og/eloquent.png" />
 
 <!-- Good: absolute URLs built from the configured site origin -->
-<link rel="canonical" href="https://codebase.elmerjacobo.dev/laravel/base-de-datos/eloquent/" />
+<link rel="canonical" href="https://book.eskala.dev/laravel/base-de-datos/eloquent/" />
 <meta
 	property="og:image"
-	content="https://codebase.elmerjacobo.dev/og/laravel/base-de-datos/eloquent.png"
+	content="https://book.eskala.dev/og/laravel/base-de-datos/eloquent.png"
 />
 ```
 

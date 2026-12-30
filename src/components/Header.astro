@@ -1,6 +1,5 @@
 ---
 import Bot from '@lucide/astro/icons/bot';
-import SquareTerminal from '@lucide/astro/icons/square-terminal';
 import { site } from '@/config/site';
 import Icon from './Icon.astro';
 import Search from './Search.astro';
@@ -14,9 +13,16 @@ const isSkillsPage = Astro.url.pathname.startsWith('/skills');
 >
 	<a
 		href="/"
+		aria-label={site.title}
 		class="flex items-center gap-2.5 font-display text-[1.15rem] font-bold tracking-[0.02em] whitespace-nowrap text-foreground uppercase no-underline"
 	>
-		<Icon icon={SquareTerminal} size={22} class="shrink-0 text-accent" />
+		{/* Same book as public/icon.svg, without its tile so it follows the theme. */}
+		<svg viewBox="31 31 66 66" width="24" height="24" class="shrink-0" aria-hidden="true">
+			<path fill="currentColor" d="M31 31h18v6h-18zM31 37h30v48h-30zM43 85h18v6h-18zM55 91h6v6h-6z"
+			></path>
+			<path fill="#ffc24b" d="M79 31h18v6h-18zM67 37h30v48h-30zM67 85h18v6h-18zM67 91h6v6h-6z"
+			></path>
+		</svg>
 		<span class="hidden sm:inline">{site.title}</span>
 	</a>
 	<div class="flex flex-1 items-center justify-end gap-2">

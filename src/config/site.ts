@@ -1,8 +1,8 @@
 import pkg from '../../package.json' with { type: 'json' };
 
 export const site = {
-	url: 'https://codebase.elmerjacobo.dev',
-	title: 'Code Base',
+	url: 'https://book.eskala.dev',
+	title: 'Eskala Book',
 	version: pkg.version,
 	description:
 		'Manual técnico personal de JavaScript, TypeScript, React, Next.js, CSS, Laravel, PostgreSQL y Git, con ejemplos, errores comunes y checklists para revisar código generado por IA.',
@@ -12,9 +12,14 @@ export const site = {
 	lang: 'es',
 	locale: 'es-ES',
 	ogLocale: 'es_ES',
-	themeColor: '#0a0a09',
+	themeColor: '#080b14',
 	author: {
 		name: 'Elmer Jacobo',
-		url: 'https://elmerjacobo.dev',
+		url: 'https://eskala.dev',
+	},
+	/** Umbrella brand this manual belongs to. */
+	brand: {
+		name: 'Eskala',
+		url: 'https://eskala.dev',
 	},
 } as const;

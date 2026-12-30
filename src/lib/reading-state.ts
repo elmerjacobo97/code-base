@@ -10,9 +10,9 @@ export interface ReadingState {
 	lastVisited?: NoteSnapshot;
 }
 
-const STORAGE_KEY = 'codebase-reading-state-v1';
+const STORAGE_KEY = 'eskala-book-reading-state-v1';
 const MAX_SAVED = 30;
-export const READING_STATE_EVENT = 'codebase:reading-state';
+export const READING_STATE_EVENT = 'eskala-book:reading-state';
 
 function isSnapshot(value: unknown): value is NoteSnapshot {
 	return (

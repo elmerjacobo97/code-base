@@ -8,28 +8,26 @@
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /*
- * Design system tokens (see DESIGN.md): obsidian + bone, Geist Pixel/Mono,
+ * Design system tokens (see DESIGN.md): Eskala "Cobalto", Geist Pixel/Mono,
  * concentric radii, and semantic status colors for a technical manual.
  * Components consume semantic utilities/tokens only, never the raw scales.
  */
 :root {
 	/* Raw scales */
-	--ink-950: #0a0a09;
-	--ink-900: #0f0f0e;
-	--ink-850: #141413;
-	--ink-800: #1a1a18;
-	--ink-700: #282825;
-	--ink-600: #3e3e39;
+	--ink-950: #080b14;
+	--ink-900: #0b0f1a;
+	--ink-850: #0f1422;
+	--ink-800: #151b2c;
+	--ink-700: #252e47;
+	--ink-600: #3a4566;
 
-	--chalk-50: #f3f0e8;
-	--chalk-200: #c8c5bc;
-	--chalk-400: #8c897f;
-	--chalk-600: #57554e;
+	--chalk-50: #eaf0ff;
+	--chalk-200: #b4bfdb;
+	--chalk-400: #7f8baa;
+	--chalk-600: #4d5875;
 
-	--bone-300: #f6f0e0;
-	--bone-500: #e8dcc0;
-	--bone-700: #a39678;
-	--bone-800: #3d372a;
+	--cobalt-500: #6b8aff;
+	--cobalt-700: #2f4be0;
 
 	--sage-400: #a3b88c;
 	--sage-700: #3f6b35;
@@ -55,8 +53,8 @@
 	--color-foreground: var(--chalk-50);
 	--color-secondary: var(--chalk-200);
 	--color-muted: var(--chalk-400);
-	--color-accent: var(--bone-500);
-	--color-accent-fill: var(--bone-500);
+	--color-accent: var(--cobalt-500);
+	--color-accent-fill: var(--cobalt-500);
 	--color-on-accent: var(--ink-950);
 
 	--color-success: var(--sage-400);
@@ -102,18 +100,18 @@
 }
 
 :root[data-theme="light"] {
-	--color-canvas: #f3f0e8;
-	--color-surface-inset: #e8e4da;
-	--color-surface: #dfdbd0;
+	--color-canvas: #f4f7ff;
+	--color-surface-inset: #e6ecfa;
+	--color-surface: #d9e2f6;
 	--color-surface-raised: #ffffff;
-	--color-rule: #d5d1c5;
-	--color-rule-strong: #999589;
-	--color-foreground: #0a0a09;
-	--color-secondary: #26251f;
-	--color-muted: #57554e;
-	--color-accent: #0a0a09;
-	--color-accent-fill: #0a0a09;
-	--color-on-accent: #f3f0e8;
+	--color-rule: #cbd5ec;
+	--color-rule-strong: #8e9bc0;
+	--color-foreground: #080b14;
+	--color-secondary: #2a3350;
+	--color-muted: #4d5875;
+	--color-accent: var(--cobalt-700);
+	--color-accent-fill: var(--cobalt-700);
+	--color-on-accent: #f4f7ff;
 
 	--color-success: var(--sage-700);
 	--color-danger: var(--clay-700);
@@ -485,7 +483,7 @@
 	stroke: var(--color-rule) !important;
 }
 
-/* Decision diamonds (Mermaid 13 renders them as .node > path): subtle bone accent */
+/* Decision diamonds (Mermaid 13 renders them as .node > path): subtle cobalt accent */
 :is(.prose pre.mermaid, [data-diagram-stage]) svg .node > :is(path, polygon) {
 	fill: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface-raised)) !important;
 	stroke: color-mix(in srgb, var(--color-accent) 52%, var(--color-rule-strong)) !important;
@@ -592,21 +590,21 @@
 	:root,
 	:root[data-theme="light"] {
 		--color-canvas: #ffffff;
-		--color-surface-inset: #f7f6f2;
-		--color-surface: #f1efe8;
+		--color-surface-inset: #f4f7ff;
+		--color-surface: #e6ecfa;
 		--color-surface-raised: #ffffff;
-		--color-rule: #d5d1c5;
-		--color-rule-strong: #999589;
-		--color-foreground: #0a0a09;
-		--color-secondary: #26251f;
-		--color-muted: #57554e;
-		--color-accent: #0a0a09;
+		--color-rule: #cbd5ec;
+		--color-rule-strong: #8e9bc0;
+		--color-foreground: #080b14;
+		--color-secondary: #2a3350;
+		--color-muted: #4d5875;
+		--color-accent: #080b14;
 		color-scheme: light;
 	}
 
 	body {
 		background: #ffffff !important;
-		color: #0a0a09 !important;
+		color: #080b14 !important;
 	}
 
 	article header,
