@@ -1,16 +1,16 @@
 ---
 version: 1.0.0
 name: Eskala Book Design System
-description: Dark-default technical editorial system for a personal knowledge base — Eskala "Cobalto" palette, semantic status tokens, Geist Pixel + Geist Mono typography, concentric radii, and hairline border discipline.
+description: Dark-default technical editorial system for a personal knowledge base — Eskala "Almagre" palette, semantic status tokens, Geist Pixel + Geist Mono typography, concentric radii, and hairline border discipline.
 ---
 
 ## Overview
 
-Eskala Book uses a **dark-default technical editorial system** built for long-form reading and fast scanning: a blue-black canvas (`#080b14`), subtle tonal surface elevation (`#0b0f1a`, `#0f1422`, `#151b2c`), cool chalk typography (`#eaf0ff`), a single cobalt accent (`#6b8aff`), and muted status hues (`success`, `danger`, `warning`, `info`) for note levels, callouts, and `// Good` / `// Bad` code diffs.
+Eskala Book uses a **dark-default technical editorial system** built for long-form reading and fast scanning: a warm near-black canvas (`#141212`), subtle tonal surface elevation (`#1b1918`, `#211e1d`, `#272423`), chalk typography (`#f1ece9`), a single Almagre accent (`#e8563a`), used rarely, and muted status hues (`success`, `danger`, `warning`, `info`) for note levels, callouts, and `// Good` / `// Bad` code diffs.
 
 An explicit light theme (`:root[data-theme='light']`) preserves the same semantic structure, contrast hierarchy, typography, and geometry.
 
-All CSS custom properties and Tailwind CSS v4 `@theme` tokens live in `src/styles/global.css`. Components consume semantic Tailwind utilities (`bg-canvas`, `text-foreground`, `text-secondary`, `text-muted`, `border-rule`, etc.), never raw scale tokens (`--ink-*`, `--chalk-*`, `--cobalt-*`, `--sage-*`, `--clay-*`, `--ochre-*`, `--steel-*`).
+All CSS custom properties and Tailwind CSS v4 `@theme` tokens live in `src/styles/global.css`. Components consume semantic Tailwind utilities (`bg-canvas`, `text-foreground`, `text-secondary`, `text-muted`, `border-rule`, etc.), never raw scale tokens (`--ink-*`, `--chalk-*`, `--almagre-*`, `--sage-*`, `--rose-*`, `--ochre-*`, `--steel-*`).
 
 ## Color System
 
@@ -18,26 +18,26 @@ All CSS custom properties and Tailwind CSS v4 `@theme` tokens live in `src/style
 
 | Token                    | Dark (`:root`) | Light (`data-theme='light'`) | Role                                              |
 | ------------------------ | -------------- | ---------------------------- | ------------------------------------------------- |
-| `--color-canvas`         | `#080b14`      | `#f4f7ff`                    | Page background                                   |
-| `--color-surface-inset`  | `#0b0f1a`      | `#e6ecfa`                    | Cards, sidebar, code blocks, callouts, search     |
-| `--color-surface`        | `#0f1422`      | `#d9e2f6`                    | Interactive hover surface, nested containers      |
-| `--color-surface-raised` | `#151b2c`      | `#ffffff`                    | Icon wells, Mermaid nodes, raised states          |
-| `--color-rule`           | `#252e47`      | `#cbd5ec`                    | Hairline borders and structural dividers          |
-| `--color-rule-strong`    | `#3a4566`      | `#8e9bc0`                    | Button borders, hover borders, table headers      |
-| `--color-foreground`     | `#eaf0ff`      | `#080b14`                    | Primary headings and strong text                  |
-| `--color-secondary`      | `#b4bfdb`      | `#2a3350`                    | Body prose, lead paragraphs                       |
-| `--color-muted`          | `#7f8baa`      | `#4d5875`                    | Metadata, eyebrows, labels, inactive nav links    |
-| `--color-accent`         | `#6b8aff`      | `#2f4be0`                    | Active nav links, icons, inline code, links hover |
-| `--color-accent-fill`    | `#6b8aff`      | `#2f4be0`                    | Primary button fill, text selection fill          |
-| `--color-on-accent`      | `#080b14`      | `#f4f7ff`                    | Text on `--color-accent-fill`                     |
+| `--color-canvas`         | `#141212`      | `#f7f4f2`                    | Page background                                   |
+| `--color-surface-inset`  | `#1b1918`      | `#eee9e6`                    | Cards, sidebar, code blocks, callouts, search     |
+| `--color-surface`        | `#211e1d`      | `#e5dfdb`                    | Interactive hover surface, nested containers      |
+| `--color-surface-raised` | `#272423`      | `#ffffff`                    | Icon wells, Mermaid nodes, raised states          |
+| `--color-rule`           | `#38322f`      | `#dbd4cf`                    | Hairline borders and structural dividers          |
+| `--color-rule-strong`    | `#574e4a`      | `#a89d97`                    | Button borders, hover borders, table headers      |
+| `--color-foreground`     | `#f1ece9`      | `#1c1817`                    | Primary headings and strong text                  |
+| `--color-secondary`      | `#cbc3be`      | `#443d3a`                    | Body prose, lead paragraphs                       |
+| `--color-muted`          | `#9d938d`      | `#665d58`                    | Metadata, eyebrows, labels, inactive nav links    |
+| `--color-accent`         | `#e8563a`      | `#b23a20`                    | Active nav links, icons, links hover |
+| `--color-accent-fill`    | `#e8563a`      | `#b23a20`                    | Primary button fill, text selection fill          |
+| `--color-on-accent`      | `#141212`      | `#ffffff`                    | Text on `--color-accent-fill`                     |
 
 ### Status tokens
 
 | Token             | Dark      | Light     | Role                                           |
 | ----------------- | --------- | --------- | ---------------------------------------------- |
 | `--color-success` | `#a3b88c` | `#3f6b35` | `fundamento` level badge, `// Good` code lines |
-| `--color-danger`  | `#e08a6d` | `#a63d24` | `// Bad` code lines, errors                    |
-| `--color-warning` | `#e0b866` | `#85600f` | `avanzado` level badge                         |
+| `--color-danger`  | `#f08ca0` | `#a02348` | `// Bad` code lines, errors                    |
+| `--color-warning` | `#e0b866` | `#785508` | `avanzado` level badge                         |
 | `--color-info`    | `#93b4c8` | `#2f5f7a` | `intermedio` level badge                       |
 
 Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `color-mix(in srgb, <tone> var(--tint-strength), ...)`.
@@ -45,8 +45,14 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 ### Canvas discipline
 
 - Keep the canvas clean — no grid overlays or background textures.
-- A single subtle radial wash (`.ambient`) may ground top-level hero sections.
-- Interactive containers may use the subtle top hairline highlight (`.sheen`).
+- No gradients or glows on surfaces, heroes or cards. Hover states change the border or the surface step.
+- `--color-danger` is rose, not red, so errors and `// Bad` lines never read as the Almagre accent. Inline code uses the foreground color for the same reason.
+
+### Brand assets
+
+- Logos are files in `public/brand/`, one per theme, never shapes or text written in code. `ThemedLogo.astro` picks the file; render at the native size or a whole multiple.
+- `public/icon.svg` is the only source for the favicon and the PNG icons. The Open Graph image uses the Eskala Book logo.
+- `EskalaSignature.astro` is the family signature. It appears in the footer with "por Elmer Jacobo" and in the sidebar footer alone. Its ochre step is the only ochre brand color on the site.
 
 ## Typography
 
@@ -101,9 +107,9 @@ Corners follow a concentric scale — avoid `9999px` pill radii on buttons, badg
 
 ## Icons, Code, Diagrams & Search
 
-- **Icons:** Lucide via `@lucide/astro`, imported individually (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (default `size: 18`, `strokeWidth: 1.75` from `src/config/icons.ts`). Never use emoji or Unicode symbols as UI icons. Technology sections use monochrome brand logos from `simple-icons` (`siReact`, ...), passed to the same `Icon.astro` and filled with `currentColor`; keep Lucide for generic concepts.
+- **Icons:** Lucide via `@lucide/astro`, imported individually (`@lucide/astro/icons/<name>`) and rendered through `src/components/Icon.astro` (default `size: 18`, `strokeWidth: 1.75` from `src/config/icons.ts`). Never use emoji or Unicode symbols as UI icons. Technology sections use brand logos from `simple-icons` (`siReact`, ...), passed to the same `Icon.astro` and painted in their official color, never in the accent; black logos (Next.js) follow the text color; keep Lucide for generic concepts.
 - **Code blocks:** Shiki (`vesper` dark, `github-light` light) on `--color-surface-inset`. Comment lines beginning with `// Bad` or `// Good` are highlighted with `--color-danger` / `--color-success` by `src/lib/shiki-transformers.ts`.
-- **Diagrams:** Mermaid (`astro-mermaid`) styled uniformly in `src/styles/global.css` across `flowchart`, `sequenceDiagram` and `stateDiagram-v2` (cool ink baseline, subtle cobalt emphasis on decision diamonds, semantic optional node classes `:::ok`, `:::err`, `:::info`). Prefer `flowchart TD` for chains of 4+ steps so diagrams stay readable inline; `src/components/DiagramZoom.astro` adds a hover-revealed expand button (`Maximize2`) opening a native `<dialog>` lightbox.
+- **Diagrams:** Mermaid (`astro-mermaid`) styled uniformly in `src/styles/global.css` across `flowchart`, `sequenceDiagram` and `stateDiagram-v2` (neutral baseline, subtle accent emphasis on decision diamonds, semantic optional node classes `:::ok`, `:::err`, `:::info`). Prefer `flowchart TD` for chains of 4+ steps so diagrams stay readable inline; `src/components/DiagramZoom.astro` adds a hover-revealed expand button (`Maximize2`) opening a native `<dialog>` lightbox.
 - **Search:** Native `<dialog>` modal (`src/components/Search.astro`) styled with Tailwind semantic utilities and powered by Pagefind's headless JS API (`/pagefind/pagefind.js`), with section/level filters (`data-pagefind-filter` in `NoteLayout.astro`), recent searches persisted in `localStorage` and keyboard navigation (`⌘K`, `↑`/`↓`, `↵`, `Esc`).
 
 ## Motion
