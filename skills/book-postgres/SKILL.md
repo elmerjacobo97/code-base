@@ -1,5 +1,5 @@
 ---
-name: postgres-standards
+name: book-postgres
 description: Apply and audit opinionated PostgreSQL standards from Eskala Book when designing schemas, writing SQL queries, creating migrations, tuning indexes or EXPLAIN plans, handling transactions/locks, configuring Row Level Security (RLS), or setting up connection pooling (PgBouncer/Supavisor, Supabase, Prisma, Drizzle, Laravel, Node). Use for PostgreSQL schema design, SQL reviews, migration safety checks, and database performance audits (revisión de PostgreSQL, buenas prácticas SQL, migraciones seguras, RLS).
 ---
 

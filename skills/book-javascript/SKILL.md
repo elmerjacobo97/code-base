@@ -1,11 +1,11 @@
 ---
-name: javascript-standards
-description: Apply and audit opinionated JavaScript and Web/Node runtime standards from Eskala Book when writing, refactoring, or reviewing .js/.mjs/.cjs files or runtime logic in .ts/.tsx (async/await, fetch, AbortController, DOM events, Intl/dates, immutability, Map/Set, ES modules, bundle size). Complements typescript-standards without duplicating type rules. Use for JavaScript/runtime code reviews, PR audits, and implementation (revisión de JavaScript, buenas prácticas JS, auditar runtime JS).
+name: book-javascript
+description: Apply and audit opinionated JavaScript and Web/Node runtime standards from Eskala Book when writing, refactoring, or reviewing .js/.mjs/.cjs files or runtime logic in .ts/.tsx (async/await, fetch, AbortController, DOM events, Intl/dates, immutability, Map/Set, ES modules, bundle size). Complements book-typescript without duplicating type rules. Use for JavaScript/runtime code reviews, PR audits, and implementation (revisión de JavaScript, buenas prácticas JS, auditar runtime JS).
 ---
 
 # JavaScript Runtime Standards (Eskala Book)
 
-Opinionated JavaScript and Web/Node runtime standards distilled from [Eskala Book](https://book.eskala.dev/javascript/). Applies to `.js`/`.mjs`/`.cjs` and to the runtime behavior of `.ts`/`.tsx` files (without duplicating the static-type rules in `typescript-standards`). Reply in the same language as the user.
+Opinionated JavaScript and Web/Node runtime standards distilled from [Eskala Book](https://book.eskala.dev/javascript/). Applies to `.js`/`.mjs`/`.cjs` and to the runtime behavior of `.ts`/`.tsx` files (without duplicating the static-type rules in `book-typescript`). Reply in the same language as the user.
 
 ## Rules source
 

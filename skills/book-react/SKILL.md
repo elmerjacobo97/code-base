@@ -1,5 +1,5 @@
 ---
-name: react-standards
+name: book-react
 description: Apply and audit opinionated React 19 standards from Eskala Book when writing, refactoring, or reviewing React components (.tsx/.jsx), hooks, Effects, forms and Actions, Suspense and transitions, the React Compiler, and Server Components / Server Functions ('use client', 'use server'). Use for React implementation, code reviews, and PR audits (revisión de React, buenas prácticas React, auditar componentes, hooks, Server Actions).
 ---
 

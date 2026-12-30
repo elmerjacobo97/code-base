@@ -1,5 +1,5 @@
 ---
-name: git-standards
+name: book-git
 description: Advise on and audit Git usage with opinionated standards from Eskala Book when resolving conflicts, choosing between merge and rebase, undoing changes, recovering lost work (reflog, bisect), using worktrees, configuring Git or hooks, handling leaked secrets or large repositories, or reviewing existing commits and history (resolver conflictos, deshacer cambios, recuperar commits, rebase, auditar historial, secretos filtrados). Also use when staging, committing, writing commit messages, or pushing, unless another available skill already runs the user's commit, push, or PR/MR workflow; in that case, use that one.
 ---
 

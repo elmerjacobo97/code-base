@@ -30,19 +30,19 @@ Las reglas prácticas de cada sección (buenas prácticas, seguridad/rendimiento
 npx skills@latest add elmerjacobo97/eskala-book
 ```
 
-| Skill                   | Alcance                                                           | Reglas web              |
-| ----------------------- | ----------------------------------------------------------------- | ----------------------- |
-| `javascript-standards`  | Runtime JS/Web en `.js`/`.mjs` y lógica runtime de `.ts`/`.tsx`   | `/rules/javascript.md`  |
-| `typescript-standards`  | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json`  | `/rules/typescript.md`  |
-| `css-standards`         | CSS moderno: layout, `@layer`, tokens, rendimiento y WCAG         | `/rules/css.md`         |
-| `tailwind-standards`    | Tailwind CSS v4 (y v3): `@theme`, scanner, `cn()` y accesibilidad | `/rules/tailwindcss.md` |
-| `react-standards`       | React 19: Efectos, Compiler, Actions y Server Functions           | `/rules/react.md`       |
-| `nextjs-standards`      | Next.js 16: Cache Components, Server Actions, seguridad y Proxy   | `/rules/nextjs.md`      |
-| `accessibility-standards` | Accesibilidad web (WCAG 2.2 AA): HTML, ARIA, teclado, formularios | `/rules/accesibilidad.md` |
-| `laravel-standards`     | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests   | `/rules/laravel.md`     |
-| `postgres-standards`    | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`  |
-| `git-standards`         | Git: commits, rebase, conflictos, rescate, worktrees y secretos   | `/rules/git.md`         |
-| `engineering-standards` | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO    | `/rules/conceptos.md`   |
+| Skill                | Alcance                                                           | Reglas web                |
+| -------------------- | ----------------------------------------------------------------- | ------------------------- |
+| `book-javascript`    | Runtime JS/Web en `.js`/`.mjs` y lógica runtime de `.ts`/`.tsx`   | `/rules/javascript.md`    |
+| `book-typescript`    | Escritura y auditoría de `.ts`/`.tsx`, `.d.ts` y `tsconfig.json`  | `/rules/typescript.md`    |
+| `book-css`           | CSS moderno: layout, `@layer`, tokens, rendimiento y WCAG         | `/rules/css.md`           |
+| `book-tailwind`      | Tailwind CSS v4 (y v3): `@theme`, scanner, `cn()` y accesibilidad | `/rules/tailwindcss.md`   |
+| `book-react`         | React 19: Efectos, Compiler, Actions y Server Functions           | `/rules/react.md`         |
+| `book-nextjs`        | Next.js 16: Cache Components, Server Actions, seguridad y Proxy   | `/rules/nextjs.md`        |
+| `book-accessibility` | Accesibilidad web (WCAG 2.2 AA): HTML, ARIA, teclado, formularios | `/rules/accesibilidad.md` |
+| `book-laravel`       | Laravel (PHP): Eloquent, Policies, Form Requests, colas y tests   | `/rules/laravel.md`       |
+| `book-postgres`      | PostgreSQL: modelado, índices, EXPLAIN, locks, migraciones y RLS  | `/rules/postgresql.md`    |
+| `book-git`           | Git: commits, rebase, conflictos, rescate, worktrees y secretos   | `/rules/git.md`           |
+| `book-engineering`   | Arquitectura, código limpio, APIs HTTP, seguridad, caché y SEO    | `/rules/conceptos.md`     |
 
 Cada skill funciona offline: `references/index.md` lista los temas y `references/rules/<tema>.md` contiene las reglas de cada uno, para que el agente abra solo los que necesita. El sitio publica todas las reglas de una sección en un solo archivo en `/rules/<sección>.md`. Al editar notas, ejecuta `pnpm skills:sync` para mantener ambos sincronizados.
 

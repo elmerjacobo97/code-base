@@ -1,5 +1,5 @@
 ---
-name: nextjs-standards
+name: book-nextjs
 description: Apply and audit opinionated Next.js 16 App Router standards from Eskala Book when writing, refactoring, or reviewing Next.js code (app/ routes, layouts, Server and Client Components, 'use cache' and Cache Components, revalidateTag/updateTag, Server Actions, Route Handlers, proxy.ts, metadata, next/image, next/font, next.config). Use for Next.js implementation, code reviews, and PR audits (revisión de Next.js, buenas prácticas Next.js, auditar Server Actions, caché de Next).
 ---
 

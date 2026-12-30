@@ -23,76 +23,76 @@ export const skillPacks: readonly SkillPack[] = [
 	{
 		section: 'javascript',
 		label: 'JavaScript',
-		skillName: 'javascript-standards',
+		skillName: 'book-javascript',
 		summary:
 			'Buenas prácticas, seguridad y checklists de runtime JavaScript/Web (async, fetch, DOM, fechas, colecciones y módulos) para agentes.',
 	},
 	{
 		section: 'typescript',
 		label: 'TypeScript',
-		skillName: 'typescript-standards',
+		skillName: 'book-typescript',
 		summary: 'Buenas prácticas, seguridad y checklists de revisión de TypeScript para agentes.',
 	},
 	{
 		section: 'css',
 		label: 'CSS',
-		skillName: 'css-standards',
+		skillName: 'book-css',
 		summary:
 			'Buenas prácticas, rendimiento y checklists de CSS moderno: layout, @layer, stacking contexts, container queries, tokens y accesibilidad.',
 	},
 	{
 		section: 'tailwindcss',
 		label: 'Tailwind CSS',
-		skillName: 'tailwind-standards',
+		skillName: 'book-tailwind',
 		summary:
 			'Estándares de Tailwind CSS v4 (y compatibilidad v3): @theme, scanner estático, cn(), variantes, tokens semánticos y accesibilidad.',
 	},
 	{
 		section: 'react',
 		label: 'React',
-		skillName: 'react-standards',
+		skillName: 'book-react',
 		summary:
 			'Estándares de React 19: componentes puros, estado derivado, Efectos, React Compiler, Suspense, Actions, Server Functions seguras, datos sin waterfalls, bundle, testing y accesibilidad.',
 	},
 	{
 		section: 'nextjs',
 		label: 'Next.js',
-		skillName: 'nextjs-standards',
+		skillName: 'book-nextjs',
 		summary:
 			'Estándares de Next.js 16 App Router: Server/Client Components, Cache Components, revalidación, Server Actions y Route Handlers seguros, Proxy, metadata, imágenes y despliegue.',
 	},
 	{
 		section: 'accesibilidad',
 		label: 'Accesibilidad',
-		skillName: 'accessibility-standards',
+		skillName: 'book-accessibility',
 		summary:
 			'Estándares de accesibilidad web (WCAG 2.2 AA): HTML semántico, ARIA y nombres accesibles, teclado y foco, formularios y errores, diálogos, contraste, movimiento y UX claro.',
 	},
 	{
 		section: 'laravel',
 		label: 'Laravel',
-		skillName: 'laravel-standards',
+		skillName: 'book-laravel',
 		summary:
 			'Buenas prácticas, seguridad y checklists de Laravel (PHP): Eloquent, transacciones, Policies, Form Requests, Sanctum, colas y testing.',
 	},
 	{
 		section: 'postgresql',
 		label: 'PostgreSQL',
-		skillName: 'postgres-standards',
+		skillName: 'book-postgres',
 		summary:
 			'Estándares de PostgreSQL: modelado, tipos, índices, EXPLAIN ANALYZE, transacciones/locks, migraciones sin downtime, RLS y pooling.',
 	},
 	{
 		section: 'git',
 		label: 'Git',
-		skillName: 'git-standards',
+		skillName: 'book-git',
 		summary:
 			'Estándares de Git moderno: commits atómicos, ramas, rebase y conflictos, force push seguro, rescate con reflog y bisect, worktrees, hooks y secretos.',
 	},
 	{
 		section: 'conceptos',
 		label: 'Ingeniería web',
-		skillName: 'engineering-standards',
+		skillName: 'book-engineering',
 		summary:
 			'Arquitectura, código limpio, diseño de APIs HTTP, seguridad web (OWASP), rendimiento/caché y SEO técnico para cualquier stack.',
 	},

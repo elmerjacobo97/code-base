@@ -1,5 +1,5 @@
 ---
-name: accessibility-standards
+name: book-accessibility
 description: Apply and audit opinionated web accessibility standards (WCAG 2.2 level AA) from Eskala Book when generating, writing, or reviewing user interfaces — HTML structure, buttons/links/icons, forms and error messages, ARIA and accessible names, keyboard and focus, dialogs and live regions, color and contrast, motion, and clear UX copy. Use it for any UI work (components, pages, landing pages, forms, modals), AI-generated interfaces, accessibility audits, and PR reviews (accesibilidad, a11y, revisión de accesibilidad, lector de pantalla, contraste, aria-label).
 ---
 

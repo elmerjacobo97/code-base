@@ -1,6 +1,6 @@
 ---
-name: tailwind-standards
-description: Apply and audit opinionated Tailwind CSS standards (v4 CSS-first and v3 compatibility) from Eskala Book when writing, refactoring, or reviewing Tailwind utility classes, @theme tokens, @utility, cn() helpers, responsive/container layouts, dark mode, or UI accessibility. Complements css-standards without duplicating raw CSS fundamentals. Use for Tailwind implementation, UI refactoring, and PR audits (revisión de Tailwind, buenas prácticas Tailwind CSS, auditar clases Tailwind).
+name: book-tailwind
+description: Apply and audit opinionated Tailwind CSS standards (v4 CSS-first and v3 compatibility) from Eskala Book when writing, refactoring, or reviewing Tailwind utility classes, @theme tokens, @utility, cn() helpers, responsive/container layouts, dark mode, or UI accessibility. Complements book-css without duplicating raw CSS fundamentals. Use for Tailwind implementation, UI refactoring, and PR audits (revisión de Tailwind, buenas prácticas Tailwind CSS, auditar clases Tailwind).
 ---
 
 # Tailwind CSS Standards (Eskala Book)

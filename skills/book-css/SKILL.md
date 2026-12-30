@@ -1,5 +1,5 @@
 ---
-name: css-standards
+name: book-css
 description: Apply and audit opinionated modern CSS standards from Eskala Book when writing, refactoring, or reviewing .css files, Astro/Vue/Svelte style blocks, design tokens, layouts, animations, or visual accessibility (Flexbox, Grid/subgrid, @layer, stacking contexts, container queries, custom properties, WCAG focus/contrast, prefers-reduced-motion). Framework-agnostic CSS standards (complements future Tailwind/framework skills). Use for CSS implementation, layout debugging, and UI code reviews (revisión de CSS, buenas prácticas CSS, auditar estilos).
 ---
 

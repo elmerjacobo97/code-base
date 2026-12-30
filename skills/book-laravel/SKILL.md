@@ -1,5 +1,5 @@
 ---
-name: laravel-standards
+name: book-laravel
 description: Apply and audit opinionated Laravel (PHP) standards from Eskala Book when writing, refactoring, or reviewing Laravel PHP applications (controllers, Form Requests, Policies, Eloquent models, migrations, transactions, queues/jobs, Sanctum auth, API Resources, Pest/PHPUnit tests, bootstrap/app.php). Use for Laravel PHP implementation, code reviews, and PR audits (revisión de Laravel, buenas prácticas Laravel PHP, auditar código Laravel).
 ---
 

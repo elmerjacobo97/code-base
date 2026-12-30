@@ -1,6 +1,6 @@
 ---
-name: engineering-standards
-description: Apply and audit stack-agnostic software engineering and web standards from Eskala Book when designing architecture or module boundaries, building HTTP/REST APIs, hardening web security (OWASP), optimizing web performance/caching, or configuring technical SEO. Complements language and framework skills (typescript-standards, javascript-standards, laravel-standards). Use for architecture reviews, API design, security/performance/SEO audits, and clean code reviews (arquitectura, código limpio, diseño de APIs, seguridad web, rendimiento, SEO técnico).
+name: book-engineering
+description: Apply and audit stack-agnostic software engineering and web standards from Eskala Book when designing architecture or module boundaries, building HTTP/REST APIs, hardening web security (OWASP), optimizing web performance/caching, or configuring technical SEO. Complements language and framework skills (book-typescript, book-javascript, book-laravel). Use for architecture reviews, API design, security/performance/SEO audits, and clean code reviews (arquitectura, código limpio, diseño de APIs, seguridad web, rendimiento, SEO técnico).
 ---
 
 # Engineering & Web Standards (Eskala Book)

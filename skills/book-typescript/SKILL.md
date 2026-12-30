@@ -1,5 +1,5 @@
 ---
-name: typescript-standards
+name: book-typescript
 description: Apply and audit opinionated TypeScript standards from Eskala Book when writing, refactoring, or reviewing .ts/.tsx files, .d.ts declarations, runtime validation boundaries, or tsconfig.json. Use for TypeScript implementation, code reviews, PR audits, and tsconfig setup (revisión de TypeScript, buenas prácticas TS, auditar código TS).
 ---
 
