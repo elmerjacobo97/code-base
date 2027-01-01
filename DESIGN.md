@@ -1,7 +1,7 @@
 ---
 version: 1.0.0
 name: Eskala Book Design System
-description: Dark-default technical editorial system for a personal knowledge base — Eskala "Almagre" palette, semantic status tokens, Geist Pixel as the only typeface, concentric radii, and hairline border discipline.
+description: Dark-default technical editorial system for a personal knowledge base — Eskala "Almagre" palette, semantic status tokens, Geist Pixel / Sans / Mono typography, concentric radii, and hairline border discipline.
 ---
 
 ## Overview
@@ -56,22 +56,25 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 
 ## Typography
 
-One self-hosted typeface for everything, `Geist Pixel` (`src/styles/fonts.css`), including code and Mermaid diagrams. Do not add another one:
+Three self-hosted typefaces of one family (`src/styles/fonts.css`), shared across Eskala products. Do not add another one. The rule: **Pixel to look at, Sans to read, Mono for what gets typed or copied.**
 
-- **`--font-sans`** is the single source; `--font-mono` only points at it, so `<pre>`, `<code>`, and `<kbd>` do not fall back to a system font.
+- **`--font-pixel`** (`Geist Pixel` Square): titles and standout figures rendered at `24px` or larger (`display`, `h1`, `h2`, `.prose h2`), never smaller. Single weight (`500`), never synthesize bold (`font-synthesis: none` on `html`).
+- **`--font-sans`** (`Geist`): everything else, inherited from `<body>` — article prose, `h3` and card titles, sidebar, menus, buttons, forms, tables, labels, badges, metadata, and Mermaid diagram labels. Real weights `400`, `500`, `600` (plus real italic for prose `<em>`).
+- **`--font-mono`** (`Geist Mono`): only commands, code (`<pre>`, `<code>`), keys (`<kbd>`), skill IDs, endpoint paths, and things people type or copy. Never use Mono for dates, counts, percentages, or ordinary metadata — use Sans with `tabular-nums` there.
 - Labels use sentence case and normal letter spacing: no uppercase text.
-- Counts use `font-variant-numeric: tabular-nums`.
+- Counts, reading times, dates, and zoom percentages use `font-variant-numeric: tabular-nums` in Sans.
+- Share images (`src/lib/og-image.ts`) follow the same rule using static `.woff2` files (`GeistPixel-Square.woff2` for the title, `Geist-Regular.woff2` for eyebrow, description, and footer), since Satori does not interpolate variable font axes.
 
-| Token            | Size                                 | Role                                                             |
-| ---------------- | ------------------------------------ | ---------------------------------------------------------------- |
-| `--text-display` | `clamp(2.75rem, 7vw, 6rem)`          | Home hero `<h1>`                                                 |
-| `--text-h1`      | `clamp(2rem, 4vw, 3.25rem)`          | Note page `<h1>`                                                 |
-| `--text-h2`      | `clamp(1.375rem, 2.2vw, 1.875rem)`   | Prose `<h2>`, Home section headings                              |
-| `--text-h3`      | `clamp(1.125rem, 1.45vw, 1.375rem)`  | Section card titles, prose `<h3>`                                |
-| `--text-lead`    | `clamp(1.0625rem, 1.5vw, 1.3125rem)` | Taglines and note descriptions                                   |
-| `--text-body`    | `clamp(0.9375rem, 1vw, 1.0625rem)`   | Standard prose (`line-height: 1.65`)                             |
-| `--text-meta`    | `0.875rem` (14px)                    | Buttons, quick links                                             |
-| `--text-micro`   | `0.8125rem` (13px)                   | Labels, badges, dates, footer meta                               |
+| Token            | Size                                 | Family / Weight         | Role                                                             |
+| ---------------- | ------------------------------------ | ----------------------- | ---------------------------------------------------------------- |
+| `--text-display` | `clamp(2.75rem, 7vw, 6rem)`          | Geist Pixel (`500`)     | Home hero `<h1>` (44px–96px)                                     |
+| `--text-h1`      | `clamp(2rem, 4vw, 3.25rem)`          | Geist Pixel (`500`)     | Note, Skills, and 404 page `<h1>` (32px–52px)                    |
+| `--text-h2`      | `clamp(1.5rem, 2.2vw, 1.875rem)`     | Geist Pixel (`500`)     | Prose `<h2>`, Home and Skills section headings (24px–30px)       |
+| `--text-h3`      | `clamp(1.125rem, 1.45vw, 1.375rem)`  | Geist Sans (`600`)      | Section card titles, prose `<h3>`, related notes heading         |
+| `--text-lead`    | `clamp(1.0625rem, 1.5vw, 1.3125rem)` | Geist Sans (`400`)      | Taglines and note descriptions                                   |
+| `--text-body`    | `clamp(0.9375rem, 1vw, 1.0625rem)`   | Geist Sans (`400`)      | Standard prose (`line-height: 1.65`)                             |
+| `--text-meta`    | `0.875rem` (14px)                    | Geist Sans (`400`/`600`)| Buttons, quick links, search titles                              |
+| `--text-micro`   | `0.8125rem` (13px)                   | Geist Sans (`400`/`500`)| Labels, badges, dates, footer meta                               |
 
 ## Concentric Radius Hierarchy
 

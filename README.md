@@ -76,7 +76,7 @@ src/
     rules/[section].md.ts # distilled rules endpoint for agents
     404.astro
   styles/              # global.css (tokens, prose) + fonts.css (@font-face)
-  fonts/               # Geist Pixel, the only typeface, OFL
+  fonts/               # Geist Pixel, Sans & Mono (self-hosted, SIL OFL 1.1)
 skills/                # installable agent skills (npx skills@latest add ...)
 scripts/check-links.ts # finds broken internal links in dist/
 scripts/sync-skills.ts # regenerates skills/*/references/ from notes
@@ -115,4 +115,4 @@ Vercel (`vercel.json`): build `pnpm build`, output `dist/`, barra final en las U
 
 ## Licencia
 
-[MIT](LICENSE). La fuente Geist Pixel conserva su licencia OFL (`src/fonts/geist-pixel/OFL.txt`).
+[MIT](LICENSE). Las fuentes Geist (Pixel, Sans y Mono) conservan su licencia SIL OFL 1.1 (`src/fonts/*/OFL.txt`).
