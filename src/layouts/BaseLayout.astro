@@ -4,7 +4,8 @@ import '@/styles/global.css';
 import SeoHead, { type SeoProps } from '@/components/SeoHead.astro';
 import ThemeInit from '@/components/ThemeInit.astro';
 import { site } from '@/config/site';
-import pixelFontUrl from '@/fonts/geist-pixel/GeistPixelVF.woff2?url';
+import pixelFontUrl from '@/fonts/geist-pixel/GeistPixel-Square.woff2?url';
+import sansFontUrl from '@/fonts/geist-sans/Geist-Variable.woff2?url';
 
 type Props = SeoProps;
 ---
@@ -18,7 +19,8 @@ type Props = SeoProps;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<SeoHead {...Astro.props} />
-		<!-- Preload to avoid font swaps (and so Mermaid measures labels with the final font). -->
+		<!-- Preload above-the-fold fonts (Sans for body/Mermaid, Pixel for page headings). -->
+		<link rel="preload" href={sansFontUrl} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={pixelFontUrl} as="font" type="font/woff2" crossorigin />
 		<ThemeInit />
 		<ClientRouter />

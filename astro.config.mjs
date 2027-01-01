@@ -7,7 +7,7 @@ import mermaid from 'astro-mermaid';
 import { site } from './src/config/site.ts';
 import { markBadAndGoodLines } from './src/lib/shiki-transformers.ts';
 
-const diagramFont = "'Geist Pixel', ui-monospace, monospace";
+const diagramFont = "'Geist', ui-sans-serif, system-ui, sans-serif";
 
 // https://astro.build/config
 export default defineConfig({

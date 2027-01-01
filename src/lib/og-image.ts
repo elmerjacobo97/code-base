@@ -8,7 +8,7 @@ import { site } from '@/config/site';
 
 const CACHE_DIR = 'node_modules/.cache/eskala-book-og';
 // Bump on every change to the layout, colors or fonts: the cache key only covers the content.
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 
 // Same palette and fonts as the site (src/styles/global.css), resolved for the generator.
 const colors = {
@@ -20,8 +20,13 @@ const colors = {
 	accent: '#e8563a',
 };
 
-const fontsPromise = readFile('src/fonts/geist-pixel/GeistPixelVF.woff2').then((pixel) => [
-	{ name: 'Geist Pixel', data: pixel, weight: 400 as const, style: 'normal' as const },
+// Satori does not interpolate variable font axes, so share images load static font files.
+const fontsPromise = Promise.all([
+	readFile('src/fonts/geist-sans/Geist-Regular.woff2'),
+	readFile('src/fonts/geist-pixel/GeistPixel-Square.woff2'),
+]).then(([sans, pixel]) => [
+	{ name: 'Geist', data: sans, weight: 400 as const, style: 'normal' as const },
+	{ name: 'Geist Pixel', data: pixel, weight: 500 as const, style: 'normal' as const },
 ]);
 
 export interface OgImageContent {
@@ -75,7 +80,13 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandLog
 					: []),
 				element(
 					'div',
-					{ fontSize: title.length > 28 ? 68 : 84, lineHeight: 1.05, letterSpacing: -1 },
+					{
+						fontFamily: 'Geist Pixel',
+						fontWeight: 500,
+						fontSize: title.length > 28 ? 68 : 84,
+						lineHeight: 1.05,
+						letterSpacing: -1,
+					},
 					title,
 				),
 				element(
@@ -110,7 +121,7 @@ function layout({ title, description, eyebrow, level }: OgImageContent, brandLog
 			display: 'flex',
 			background: colors.canvas,
 			color: colors.text,
-			fontFamily: 'Geist Pixel',
+			fontFamily: 'Geist',
 		},
 		[content],
 	);

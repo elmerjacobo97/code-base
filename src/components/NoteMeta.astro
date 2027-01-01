@@ -25,10 +25,10 @@ const chipClasses =
 
 const toneClasses: Record<'success' | 'info' | 'warning', string> = {
 	success:
-		'border-[color-mix(in_srgb,var(--color-success)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-success)_var(--tint-strength),var(--color-surface-inset))] font-bold text-success',
-	info: 'border-[color-mix(in_srgb,var(--color-info)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-info)_var(--tint-strength),var(--color-surface-inset))] font-bold text-info',
+		'border-[color-mix(in_srgb,var(--color-success)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-success)_var(--tint-strength),var(--color-surface-inset))] font-medium text-success',
+	info: 'border-[color-mix(in_srgb,var(--color-info)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-info)_var(--tint-strength),var(--color-surface-inset))] font-medium text-info',
 	warning:
-		'border-[color-mix(in_srgb,var(--color-warning)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-warning)_var(--tint-strength),var(--color-surface-inset))] font-bold text-warning',
+		'border-[color-mix(in_srgb,var(--color-warning)_40%,var(--color-rule))] bg-[color-mix(in_srgb,var(--color-warning)_var(--tint-strength),var(--color-surface-inset))] font-medium text-warning',
 };
 ---
 
@@ -43,7 +43,7 @@ const toneClasses: Record<'success' | 'info' | 'warning', string> = {
 				</span>
 			)}
 			{readingMinutes && (
-				<span class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted">
+				<span class="inline-flex items-center gap-1.5 p-1 text-micro text-muted tabular-nums">
 					<Icon icon={Clock} size={13} />
 					{readingMinutes} min de lectura
 				</span>
@@ -51,7 +51,7 @@ const toneClasses: Record<'success' | 'info' | 'warning', string> = {
 			{updatedOn && (
 				<time
 					datetime={updatedOn.toISOString()}
-					class="inline-flex items-center gap-1.5 p-1 font-mono text-micro text-muted"
+					class="inline-flex items-center gap-1.5 p-1 text-micro text-muted tabular-nums"
 				>
 					<Icon icon={CalendarCheck} size={13} />
 					Revisado {updatedOnLabel}

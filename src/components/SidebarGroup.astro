@@ -21,7 +21,7 @@ function containsHref(item: NavGroup, href: string): boolean {
 
 const isOpen = !isNested && containsHref(group, currentHref);
 const linkClasses =
-	'relative block py-1.5 pr-6 pl-6.5 text-[0.9rem] leading-[1.45] text-muted no-underline transition-colors hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-accent aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-2.25 aria-[current=page]:before:left-2 aria-[current=page]:before:w-0.5 aria-[current=page]:before:rounded-xs aria-[current=page]:before:bg-accent';
+	'relative block py-1.5 pr-6 pl-6.5 text-[0.9rem] leading-[1.45] text-muted no-underline transition-colors hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-accent aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-2.25 aria-[current=page]:before:left-2 aria-[current=page]:before:w-0.5 aria-[current=page]:before:rounded-xs aria-[current=page]:before:bg-accent';
 ---
 
 {
@@ -51,7 +51,7 @@ const linkClasses =
 			class="group/section border-t border-rule py-3.5 first-of-type:border-t-0 first-of-type:pt-2"
 			open={isOpen}
 		>
-			<summary class="flex cursor-pointer list-none items-center gap-2.5 py-1 text-[0.95rem] font-bold text-foreground [&::-webkit-details-marker]:hidden">
+			<summary class="flex cursor-pointer list-none items-center gap-2.5 py-1 text-[0.95rem] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
 				{group.icon && <Icon icon={group.icon} size={16} class="shrink-0 text-accent" />}
 				<span class="flex-1">{group.label}</span>
 				<Icon

@@ -62,7 +62,7 @@ const aiEndpoints = [
 				class="mx-auto grid max-w-page grid-cols-1 items-start gap-x-12 gap-y-10 px-gutter lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end"
 			>
 				<div>
-					<h1 class="text-h1 leading-[1.02] font-bold tracking-[-0.025em]">
+					<h1 class="font-pixel text-h1 leading-[1.08] font-medium tracking-[-0.01em]">
 						{pageTitle}
 					</h1>
 					<p class="mt-4 max-w-[48ch] text-lead leading-[1.48] text-secondary">
@@ -100,7 +100,7 @@ const aiEndpoints = [
 						<button
 							type="button"
 							data-copy-text={skillsInstallCommand}
-							class="group/copy inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3.5 text-micro font-bold text-on-accent transition-opacity hover:opacity-90 data-copied:bg-surface data-copied:text-success"
+							class="group/copy inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3.5 text-micro font-semibold text-on-accent transition-opacity hover:opacity-90 data-copied:bg-surface data-copied:text-success"
 						>
 							<Icon icon={Copy} size={13} class="shrink-0 group-data-copied/copy:hidden" />
 							<Icon icon={Check} size={13} class="hidden shrink-0 group-data-copied/copy:block" />
@@ -118,7 +118,7 @@ const aiEndpoints = [
 			aria-labelledby="packs-heading"
 		>
 			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-				<h2 id="packs-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+				<h2 id="packs-heading" class="font-pixel text-h2 leading-[1.16] font-medium tracking-[-0.01em]">
 					Packs destilados
 				</h2>
 				<p class="text-[0.95rem] text-muted">
@@ -137,7 +137,7 @@ const aiEndpoints = [
 											<Icon icon={pack.icon} size={20} />
 										</span>
 										<div class="min-w-0">
-											<h3 class="truncate text-h3 leading-[1.2] font-bold tracking-[-0.015em]">
+											<h3 class="truncate text-h3 leading-[1.28] font-semibold tracking-[-0.01em]">
 												{pack.label}
 											</h3>
 											<p class="mt-0.5 truncate font-mono text-micro text-muted">
@@ -186,7 +186,7 @@ const aiEndpoints = [
 									target="_blank"
 									rel="noreferrer"
 									data-astro-reload
-									class="inline-flex items-center justify-center gap-1 bg-surface-inset p-3 font-mono text-micro text-secondary no-underline transition-colors hover:bg-surface hover:text-accent"
+									class="inline-flex items-center justify-center gap-1 bg-surface-inset p-3 text-micro text-secondary no-underline transition-colors hover:bg-surface hover:text-accent"
 									title={`Abrir ${pack.rulesHref}`}
 								>
 									<span>Raw .md</span>
@@ -205,7 +205,7 @@ const aiEndpoints = [
 			aria-labelledby="endpoints-heading"
 		>
 			<header class="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-				<h2 id="endpoints-heading" class="text-h2 leading-[1.12] font-bold tracking-[-0.02em]">
+				<h2 id="endpoints-heading" class="font-pixel text-h2 leading-[1.16] font-medium tracking-[-0.01em]">
 					Endpoints Markdown y LLMs
 				</h2>
 				<p class="text-[0.95rem] text-muted">
@@ -222,7 +222,7 @@ const aiEndpoints = [
 							<span class="mb-1 inline-flex text-accent">
 								<Icon icon={endpoint.icon} size={18} />
 							</span>
-							<h3 class="text-base leading-[1.3] font-bold">{endpoint.title}</h3>
+							<h3 class="text-base leading-[1.3] font-semibold">{endpoint.title}</h3>
 							<p class="flex-1 text-[0.9rem] leading-[1.55] text-muted">{endpoint.body}</p>
 							<div class="mt-2 flex items-center justify-between gap-3 border-t border-rule pt-3">
 								<a

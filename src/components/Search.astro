@@ -185,7 +185,7 @@ import Icon from './Icon.astro';
 				cerrar
 			</span>
 		</div>
-		<span class="font-mono text-micro text-muted">Pagefind</span>
+		<span class="text-micro text-muted">Pagefind</span>
 	</footer>
 </dialog>
 
@@ -449,13 +449,13 @@ import Icon from './Icon.astro';
 			textWrap.className = 'min-w-0 flex-1';
 
 			const titleEl = document.createElement('p');
-			titleEl.className = 'truncate text-meta font-bold text-foreground group-aria-selected/item:text-accent';
+			titleEl.className = 'truncate text-meta font-semibold text-foreground group-aria-selected/item:text-accent';
 			titleEl.textContent = item.title;
 			textWrap.append(titleEl);
 
 			if (item.section) {
 				const sectionEl = document.createElement('p');
-				sectionEl.className = 'truncate font-mono text-micro text-muted';
+				sectionEl.className = 'truncate text-micro text-muted';
 				sectionEl.textContent = item.section;
 				textWrap.append(sectionEl);
 			}
@@ -588,7 +588,7 @@ import Icon from './Icon.astro';
 
 			const labelEl = document.createElement('span');
 			labelEl.className =
-				'min-w-0 flex-1 truncate text-meta font-bold group-aria-selected/item:text-accent';
+				'min-w-0 flex-1 truncate text-meta font-semibold group-aria-selected/item:text-accent';
 			labelEl.textContent = action.label;
 			button.append(labelEl);
 
@@ -691,13 +691,13 @@ import Icon from './Icon.astro';
 
 			const titleEl = document.createElement('p');
 			titleEl.className =
-				'truncate text-meta font-bold text-foreground group-aria-selected/item:text-accent';
+				'truncate text-meta font-semibold text-foreground group-aria-selected/item:text-accent';
 			titleEl.textContent = title;
 			header.append(titleEl);
 
 			if (section) {
 				const pathEl = document.createElement('span');
-				pathEl.className = 'shrink-0 font-mono text-micro text-muted';
+				pathEl.className = 'shrink-0 text-micro text-muted';
 				pathEl.textContent = section;
 				header.append(pathEl);
 			}

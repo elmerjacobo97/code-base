@@ -10,7 +10,7 @@ interface Props {
 const { headings, flushBorder = false } = Astro.props;
 
 const baseLinkClasses =
-	'block border-l-2 border-transparent py-1.5 text-[0.85rem] leading-[1.4] text-muted no-underline transition-colors hover:border-l-rule-strong hover:text-foreground aria-[current=location]:border-l-accent aria-[current=location]:font-bold aria-[current=location]:text-accent';
+	'block border-l-2 border-transparent py-1.5 text-[0.85rem] leading-[1.4] text-muted no-underline transition-colors hover:border-l-rule-strong hover:text-foreground aria-[current=location]:border-l-accent aria-[current=location]:font-medium aria-[current=location]:text-accent';
 
 function linkIndentClasses(depth: number): string {
 	if (flushBorder) return depth === 3 ? 'ml-0 pl-8' : 'ml-0 pl-5';
